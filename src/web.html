@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5df">
+<title>Chuchi y Pipa · El jardín de los dos</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#463450;--line:#574064;--grape:#b49ae8;--lilac:#d1bafa}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;color:var(--ink);font:16px/1.45 'Arial Rounded MT Bold',ui-rounded,system-ui,sans-serif;background:radial-gradient(circle,#ecdabf 1px,transparent 1.6px) center/20px 20px,#fff6e4}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.1}
+button:focus-visible,select:focus-visible{outline:3px solid #2968b8;outline-offset:3px}
+main{width:min(94vw,1060px,calc((100svh - 110px)*1.32));container-type:inline-size;margin:12px auto}
+.shell{position:relative;padding:7cqw 3.8cqw 3.6cqw;background:linear-gradient(160deg,#e1cbff 5%,#d1bafa 60%,#c2a8f4);border:.45cqw solid var(--line);border-radius:7cqw;box-shadow:inset 0 .58cqw #f7eaff,inset 0 -1cqw #ac8bda,0 .78cqw #9070b8,0 1.2cqw var(--line),0 2.4cqw 0 #d9b78660,0 3cqw 4cqw #b3836729;isolation:isolate}
+.ear{position:absolute;top:-3.85cqw;width:12cqw;height:8cqw;left:8cqw;z-index:-1;overflow:hidden}
+.ear:before,.ear:after{content:'';position:absolute;top:1.3cqw;left:1.6cqw;width:8cqw;height:8cqw;transform:rotate(45deg);border-radius:2cqw;background:#e1cbff;border:.45cqw solid var(--line);box-shadow:inset .5cqw .5cqw #f7eaff}
+.ear:after{top:3.5cqw;left:2.55cqw;border:0;background:#ffaca7;width:7cqw;height:7cqw;box-shadow:inset .4cqw .4cqw #ed898d;border-radius:1cqw}
+.ear{clip-path:inset(0 0 3.1cqw)}
+.ear.right{left:auto;right:8cqw;transform:scaleX(-1)}
+header{height:7cqw;position:absolute;top:0;left:5cqw;right:5cqw;display:flex;align-items:center;justify-content:space-between}
+.power{width:7cqw;display:flex;gap:.8cqw;align-items:center}
+.power:before{content:'';width:1.2cqw;height:1.2cqw;border:.27cqw solid #68537d;background:#a4f8a7;box-shadow:0 .2cqw #f4e3ff,inset .2cqw .26cqw #f2ffdc;border-radius:50%}
+.power:after{content:'';width:3.4cqw;height:.68cqw;border-radius:1cqw;background:#a586d9;box-shadow:0 .18cqw #f3deff}
+.speaker{display:flex;gap:.65cqw;width:7cqw;justify-content:end;align-items:center}
+.speaker i{display:block;width:.68cqw;height:2.65cqw;background:#815fa6;box-shadow:inset 0 .34cqw #5f457a,0 .2cqw #f5e3ff;border-radius:1cqw;transform:rotate(15deg)}
+.speaker i:first-child,.speaker i:last-child{height:1.8cqw}
+h1{font:1000 3.8cqw/.95 'Arial Rounded MT Bold','Arial Black',system-ui,sans-serif;letter-spacing:-.13cqw;margin:0;color:#ffbb56;-webkit-text-stroke:.56cqw #503350;paint-order:stroke fill;filter:drop-shadow(0 .26cqw #503350) drop-shadow(0 .16cqw #ffebff);transform:rotate(-1deg)}
+h1 span{color:#ff90b7}h1 em{font-size:.77em;font-style:normal;color:#fff4d5}
+.frame{padding:1cqw;border-radius:2.6cqw;background:#42334c;box-shadow:0 .28cqw #f3ddff,0 -.28cqw #9779bf}
+#screen{position:relative;aspect-ratio:480/272;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;border-radius:1.65cqw}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.hit{position:absolute;padding:0;outline-offset:-4px!important;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:12%}
+.hit:disabled{cursor:default}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1.8cqw,20px);margin-top:calc(2.6cqw + 16px)}
+nav button{font-weight:650;font-size:clamp(12px,1.7cqw,16px);min-height:44px;padding:8px clamp(4px,1.4cqw,16px);border-radius:22px}
+nav button:hover{background:#fffcf2;box-shadow:0 2px 0 #decaaf}
+svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#audio[aria-pressed=false] svg path:last-child{display:none}
+dialog{max-width:min(440px,93vw);max-height:90svh;padding:24px;color:var(--ink);background:#fffaf0;border:3px solid var(--line);border-radius:26px;box-shadow:0 5px var(--line);font-family:system-ui,sans-serif;font-size:15px}
+dialog::backdrop{background:#33243f88}
+h2{font-size:22px;margin:0 0 14px}
+p{margin:10px 0}dialog button{background:#dfcaff;border-radius:24px;min-height:42px;padding:8px 16px;font-weight:bold}
+form{margin-top:20px;display:flex;justify-content:end}
+summary{cursor:pointer}details{margin-top:16px}details button{background:#ffded2}
+label{display:flex;justify-content:space-between;align-items:center;margin:14px 0;gap:8px}select{background:white;border:1px solid #937697;border-radius:10px;padding:5px}
+input{width:22px;height:22px;accent-color:#7850a8}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.zoom{background:#201a27;color:#fff5da}
+.zoom main{width:min(100vw,calc((100svh - 54px)*1.7647));margin:0}
+.zoom .shell,.zoom .frame{border:none;padding:0;border-radius:0;box-shadow:none;background:none}
+.zoom #screen{border-radius:0}
+.zoom header,.zoom .ear{display:none}
+.zoom nav{margin-top:4px}.zoom nav button:hover{color:var(--ink)}
+@media(max-width:600px){main{width:97vw}nav button{flex-direction:column;gap:4px;padding:6px;min-width:19vw}nav{gap:1vw}body{background-size:14px 14px}}
+@media(max-height:540px) and (orientation:landscape){main{width:min(93vw,calc((100svh - 67px)*1.44));margin:0}nav{margin-top:2cqw}nav button{font-size:12px;flex-direction:row;min-width:0}}
+</style>
+<main>
+<section class="shell">
+<div class="ear"></div><div class="ear right"></div>
+<header><div class="power"></div><h1>Chuchi <em>y</em> <span>Pipa</span></h1><div class="speaker"><i></i><i></i><i></i><i></i><i></i></div></header>
+<div class="frame"><div id="screen" role="group" aria-label="El jardín de los dos">
+<canvas id="display" width="480" height="272">El jardín de Chuchi y Pipa</canvas>
+<div class="sr" id="status" role="status"></div>
+</div></div></section>
+<nav aria-label="Simulador">
+<button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 2.5M12 17v.1"/></svg>Cómo jugar</button>
+<button id="audio" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg><span id="audioname">Sonido</span></button>
+<button id="test"><svg viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Pruebas</button>
+<button id="zoom"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span id="zoomname">Ampliar</span></button>
+</nav>
+<p id="storage" hidden>Este navegador no permite guardar la partida.</p>
+</main>
+<dialog id="helppanel" aria-labelledby="how">
+<h2 id="how">El jardín de los dos</h2>
+<p>Chuchi y Pipa son hermanos. Ayúdales a conseguir tres corazones para que florezca su planta. Puedes empezar por el juego que quieras.</p>
+<p><b>Merienda.</b> Elige quién reparte las fresas. Toca al otro para darle la suya.</p>
+<p><b>Pelota.</b> Elige quién lanza y toca a quien recibe la pelota. Haz tres pases sin prisa.</p>
+<p><b>Mimos.</b> Elige quién necesita cariño. Su hermano le cantará. Toca a los gatitos en el orden de los dibujos, de izquierda a derecha. Pulsa Repetir para oírlo otra vez.</p>
+<p>Cada juego da un corazón por día. Cuando florezca la planta, abre <b>Recuerdos</b> para recordar quién ayudó a quién o pulsa <b>Otro día</b> para descubrir otra flor. El día cambia solo cuando tú lo decides.</p>
+<form method="dialog"><button>A jugar</button></form>
+</dialog>
+<dialog id="testpanel" aria-labelledby="bench">
+<h2 id="bench">Pruebas de pantalla</h2>
+<p>480 × 272 · RGB565 · Un punto táctil</p>
+<p>Estos ajustes simulan condiciones de juego en la web. La velocidad y el retardo reales se medirán en la DWIN.</p>
+<label>Cadencia de animación<select id="speed"><option value="120">120 ms · 8,3 fps</option><option value="160">160 ms · 6,25 fps</option><option value="200">200 ms · 5 fps</option></select></label>
+<label>Retardo al soltar<select id="delay"><option value="0">Sin añadir</option><option value="40">+40 ms</option><option value="120">+120 ms</option><option value="240">+240 ms</option></select></label>
+<label>Mostrar zonas táctiles<input id="boxes" type="checkbox"></label>
+<p>Se guardan el día, los corazones y los recuerdos en este navegador. Los ajustes de prueba se restablecen al recargar.</p>
+<details><summary>Reiniciar la partida</summary><p>Se perderán el día y los corazones actuales.</p><button id="reset">Borrar y volver al día 1</button></details>
+<form method="dialog"><button>Volver al juego</button></form>
+</dialog>
+<script>/*CODE*/</script>
+</html>

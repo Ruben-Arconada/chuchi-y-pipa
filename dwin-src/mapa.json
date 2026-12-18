@@ -1,0 +1,1278 @@
+{
+  "zonas_xywh": [
+    [
+      52,
+      58,
+      140,
+      152
+    ],
+    [
+      288,
+      58,
+      140,
+      152
+    ],
+    [
+      6,
+      216,
+      152,
+      50
+    ],
+    [
+      164,
+      216,
+      152,
+      50
+    ],
+    [
+      322,
+      216,
+      152,
+      50
+    ],
+    [
+      202,
+      108,
+      76,
+      100
+    ]
+  ],
+  "recursos": [
+    {
+      "bmp": "000.bmp",
+      "id": "meadow",
+      "w": 480,
+      "h": 272
+    },
+    {
+      "bmp": "001.bmp",
+      "id": "0idle",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "002.bmp",
+      "id": "0up",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "003.bmp",
+      "id": "0blink",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "004.bmp",
+      "id": "0joy",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "005.bmp",
+      "id": "0wave",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "006.bmp",
+      "id": "1idle",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "007.bmp",
+      "id": "1up",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "008.bmp",
+      "id": "1blink",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "009.bmp",
+      "id": "1joy",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "010.bmp",
+      "id": "1wave",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "011.bmp",
+      "id": "fruit",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "012.bmp",
+      "id": "ball",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "013.bmp",
+      "id": "love",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "014.bmp",
+      "id": "sun",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "015.bmp",
+      "id": "pot0",
+      "w": 68,
+      "h": 80
+    },
+    {
+      "bmp": "016.bmp",
+      "id": "pot1",
+      "w": 68,
+      "h": 80
+    },
+    {
+      "bmp": "017.bmp",
+      "id": "pot2",
+      "w": 68,
+      "h": 80
+    },
+    {
+      "bmp": "018.bmp",
+      "id": "pot3",
+      "w": 68,
+      "h": 80
+    },
+    {
+      "bmp": "019.bmp",
+      "id": "pot4",
+      "w": 68,
+      "h": 80
+    },
+    {
+      "bmp": "020.bmp",
+      "id": "pot5",
+      "w": 68,
+      "h": 80
+    },
+    {
+      "bmp": "021.bmp",
+      "id": "prompt",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "022.bmp",
+      "id": "sunBox",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "023.bmp",
+      "id": "hearts",
+      "w": 94,
+      "h": 32
+    },
+    {
+      "bmp": "024.bmp",
+      "id": "orange",
+      "w": 88,
+      "h": 24
+    },
+    {
+      "bmp": "025.bmp",
+      "id": "purple",
+      "w": 88,
+      "h": 24
+    },
+    {
+      "bmp": "026.bmp",
+      "id": "counter",
+      "w": 72,
+      "h": 28
+    },
+    {
+      "bmp": "027.bmp",
+      "id": "peach",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "028.bmp",
+      "id": "blue",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "029.bmp",
+      "id": "rose",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "030.bmp",
+      "id": "ivory",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "031.bmp",
+      "id": "green",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "032.bmp",
+      "id": "empty",
+      "w": 24,
+      "h": 22
+    },
+    {
+      "bmp": "033.bmp",
+      "id": "full",
+      "w": 24,
+      "h": 22
+    },
+    {
+      "bmp": "034.bmp",
+      "id": "small",
+      "w": 20,
+      "h": 18
+    },
+    {
+      "bmp": "035.bmp",
+      "id": "star",
+      "w": 16,
+      "h": 18
+    },
+    {
+      "bmp": "036.bmp",
+      "id": "arrow",
+      "w": 28,
+      "h": 18
+    },
+    {
+      "bmp": "037.bmp",
+      "id": "note0",
+      "w": 36,
+      "h": 38
+    },
+    {
+      "bmp": "038.bmp",
+      "id": "note1",
+      "w": 36,
+      "h": 38
+    },
+    {
+      "bmp": "039.bmp",
+      "id": "p¿Qué hacemos juntos?",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "040.bmp",
+      "id": "pChuchi te saluda",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "041.bmp",
+      "id": "p¡Me cantó Pipa!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "042.bmp",
+      "id": "p¡Gracias por la fresa, Pipa!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "043.bmp",
+      "id": "p¡Consigue tres corazones!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "044.bmp",
+      "id": "p¡Faltan dos corazones!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "045.bmp",
+      "id": "p¡Solo falta un corazón!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "046.bmp",
+      "id": "pPipa te saluda",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "047.bmp",
+      "id": "p¡Gracias por la fresa, Chuchi!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "048.bmp",
+      "id": "p¡Me cantó Chuchi!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "049.bmp",
+      "id": "p¡Ha florecido Rosa!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "050.bmp",
+      "id": "p¡Tres juegos, una flor!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "051.bmp",
+      "id": "p¡Ha florecido Sol!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "052.bmp",
+      "id": "p¡Ha florecido Lila!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "053.bmp",
+      "id": "pChuchi repartió las fresas",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "054.bmp",
+      "id": "pPipa repartió las fresas",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "055.bmp",
+      "id": "pChuchi lanzó primero",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "056.bmp",
+      "id": "pPipa lanzó primero",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "057.bmp",
+      "id": "pPipa cantó para Chuchi",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "058.bmp",
+      "id": "pChuchi cantó para Pipa",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "059.bmp",
+      "id": "p¿Quién reparte la fruta?",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "060.bmp",
+      "id": "p¿Quién lanza primero?",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "061.bmp",
+      "id": "p¿Quién necesita mimos?",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "062.bmp",
+      "id": "pDale la otra a Chuchi",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "063.bmp",
+      "id": "p¡También quiere Chuchi!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "064.bmp",
+      "id": "pDale la otra a Pipa",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "065.bmp",
+      "id": "p¡También quiere Pipa!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "066.bmp",
+      "id": "p¡Una para cada uno!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "067.bmp",
+      "id": "p¡Va para Chuchi!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "068.bmp",
+      "id": "p¡Va para Pipa!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "069.bmp",
+      "id": "p¡Toca a Chuchi!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "070.bmp",
+      "id": "pLa tiene Chuchi",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "071.bmp",
+      "id": "p¡Toca a Pipa!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "072.bmp",
+      "id": "pLa tiene Pipa",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "073.bmp",
+      "id": "pPipa te enseña la canción",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "074.bmp",
+      "id": "pChuchi te enseña la canción",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "075.bmp",
+      "id": "pRepite la canción",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "076.bmp",
+      "id": "pOtra vez, sin prisa",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "077.bmp",
+      "id": "p¡Los dos cantan juntos!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "078.bmp",
+      "id": "p¡Qué rico compartir!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "079.bmp",
+      "id": "p¡Tres pases seguidos!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "080.bmp",
+      "id": "p¡Qué bien suena!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "081.bmp",
+      "id": "Chuchi",
+      "w": 88,
+      "h": 24
+    },
+    {
+      "bmp": "082.bmp",
+      "id": "Pipa",
+      "w": 88,
+      "h": 24
+    },
+    {
+      "bmp": "083.bmp",
+      "id": "day1",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "084.bmp",
+      "id": "day2",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "085.bmp",
+      "id": "day3",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "086.bmp",
+      "id": "day4",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "087.bmp",
+      "id": "day5",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "088.bmp",
+      "id": "day6",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "089.bmp",
+      "id": "day7",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "090.bmp",
+      "id": "day8",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "091.bmp",
+      "id": "day9",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "092.bmp",
+      "id": "day10",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "093.bmp",
+      "id": "day11",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "094.bmp",
+      "id": "day12",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "095.bmp",
+      "id": "day13",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "096.bmp",
+      "id": "day14",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "097.bmp",
+      "id": "day15",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "098.bmp",
+      "id": "day16",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "099.bmp",
+      "id": "day17",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "100.bmp",
+      "id": "day18",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "101.bmp",
+      "id": "day19",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "102.bmp",
+      "id": "day20",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "103.bmp",
+      "id": "day21",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "104.bmp",
+      "id": "day22",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "105.bmp",
+      "id": "day23",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "106.bmp",
+      "id": "day24",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "107.bmp",
+      "id": "day25",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "108.bmp",
+      "id": "day26",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "109.bmp",
+      "id": "day27",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "110.bmp",
+      "id": "day28",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "111.bmp",
+      "id": "day29",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "112.bmp",
+      "id": "day30",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "113.bmp",
+      "id": "day31",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "114.bmp",
+      "id": "day32",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "115.bmp",
+      "id": "day33",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "116.bmp",
+      "id": "day34",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "117.bmp",
+      "id": "day35",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "118.bmp",
+      "id": "day36",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "119.bmp",
+      "id": "day37",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "120.bmp",
+      "id": "day38",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "121.bmp",
+      "id": "day39",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "122.bmp",
+      "id": "day40",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "123.bmp",
+      "id": "day41",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "124.bmp",
+      "id": "day42",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "125.bmp",
+      "id": "day43",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "126.bmp",
+      "id": "day44",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "127.bmp",
+      "id": "day45",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "128.bmp",
+      "id": "day46",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "129.bmp",
+      "id": "day47",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "130.bmp",
+      "id": "day48",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "131.bmp",
+      "id": "day49",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "132.bmp",
+      "id": "day50",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "133.bmp",
+      "id": "day51",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "134.bmp",
+      "id": "day52",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "135.bmp",
+      "id": "day53",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "136.bmp",
+      "id": "day54",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "137.bmp",
+      "id": "day55",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "138.bmp",
+      "id": "day56",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "139.bmp",
+      "id": "day57",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "140.bmp",
+      "id": "day58",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "141.bmp",
+      "id": "day59",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "142.bmp",
+      "id": "day60",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "143.bmp",
+      "id": "day61",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "144.bmp",
+      "id": "day62",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "145.bmp",
+      "id": "day63",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "146.bmp",
+      "id": "day64",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "147.bmp",
+      "id": "day65",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "148.bmp",
+      "id": "day66",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "149.bmp",
+      "id": "day67",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "150.bmp",
+      "id": "day68",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "151.bmp",
+      "id": "day69",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "152.bmp",
+      "id": "day70",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "153.bmp",
+      "id": "day71",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "154.bmp",
+      "id": "day72",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "155.bmp",
+      "id": "day73",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "156.bmp",
+      "id": "day74",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "157.bmp",
+      "id": "day75",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "158.bmp",
+      "id": "day76",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "159.bmp",
+      "id": "day77",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "160.bmp",
+      "id": "day78",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "161.bmp",
+      "id": "day79",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "162.bmp",
+      "id": "day80",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "163.bmp",
+      "id": "day81",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "164.bmp",
+      "id": "day82",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "165.bmp",
+      "id": "day83",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "166.bmp",
+      "id": "day84",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "167.bmp",
+      "id": "day85",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "168.bmp",
+      "id": "day86",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "169.bmp",
+      "id": "day87",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "170.bmp",
+      "id": "day88",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "171.bmp",
+      "id": "day89",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "172.bmp",
+      "id": "day90",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "173.bmp",
+      "id": "day91",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "174.bmp",
+      "id": "day92",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "175.bmp",
+      "id": "day93",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "176.bmp",
+      "id": "day94",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "177.bmp",
+      "id": "day95",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "178.bmp",
+      "id": "day96",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "179.bmp",
+      "id": "day97",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "180.bmp",
+      "id": "day98",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "181.bmp",
+      "id": "day99",
+      "w": 88,
+      "h": 32
+    },
+    {
+      "bmp": "182.bmp",
+      "id": "sunS",
+      "w": 24,
+      "h": 24
+    },
+    {
+      "bmp": "183.bmp",
+      "id": "bMerienda",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "184.bmp",
+      "id": "bPelota",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "185.bmp",
+      "id": "bMimos",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "186.bmp",
+      "id": "bRecuerdos",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "187.bmp",
+      "id": "bCelebrar",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "188.bmp",
+      "id": "bOtro día",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "189.bmp",
+      "id": "bVolver",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "190.bmp",
+      "id": "c1 de 3",
+      "w": 72,
+      "h": 28
+    },
+    {
+      "bmp": "191.bmp",
+      "id": "bSiguiente",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "192.bmp",
+      "id": "c2 de 3",
+      "w": 72,
+      "h": 28
+    },
+    {
+      "bmp": "193.bmp",
+      "id": "c3 de 3",
+      "w": 72,
+      "h": 28
+    },
+    {
+      "bmp": "194.bmp",
+      "id": "cToca a uno",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "195.bmp",
+      "id": "cUna para cada uno",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "196.bmp",
+      "id": "cPases: 0 de 3",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "197.bmp",
+      "id": "cPases: 1 de 3",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "198.bmp",
+      "id": "cPases: 2 de 3",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "199.bmp",
+      "id": "cPases: 3 de 3",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "200.bmp",
+      "id": "cEscucha…",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "201.bmp",
+      "id": "c0 de 3",
+      "w": 72,
+      "h": 28
+    },
+    {
+      "bmp": "202.bmp",
+      "id": "bRepetir",
+      "w": 152,
+      "h": 50
+    },
+    {
+      "bmp": "203.bmp",
+      "id": "c¡A dúo!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "204.bmp",
+      "id": "c+1 corazón",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "205.bmp",
+      "id": "c¡Otra vez!",
+      "w": 230,
+      "h": 32
+    }
+  ]
+}
