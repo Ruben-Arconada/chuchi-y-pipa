@@ -277,3 +277,53 @@ def extras():
   o(a,y,10,11,ink);o(a+2,y+2,6,7,cream)
   r(a+3,y+4,3,2,'#ffafbb')
  save('embrace')
+
+def desktop():
+ # All extra assets follow the existing game sprites, preserving their IDs.
+ def raised(w,h,key,face,edge,highlight):
+  new(w,h)
+  box(0,0,w,h,7,ink);box(1,1,w-2,h-2,6,edge)
+  box(1,1,w-2,h-5,6,highlight);box(2,3,w-4,h-7,5,face)
+  r(4,2,6,1,white)
+  save(key)
+ rose=('#ffbed4','#de78a4','#ffe6f3')
+ blue=('#a4e7ff','#5bb6d7','#e3ffff')
+ yellow=('#ffe2a5','#ea9363','#fff6cf')
+ mint=('#aff2ca','#5abe97','#e9ffdd')
+ ivory=('#fff9e4','#d6ae9f','#fffefd')
+ raised(22,22,'house',*yellow)
+ # Little cottage with a pink roof.
+ box(5,9,12,9,1,ink);r(6,10,10,7,white)
+ r(14,4,2,5,ink)
+ p([(2,10),(10,3),(11,3),(19,10),(19,12),(16,12),(11,8),(10,8),(5,12),(2,12)],ink)
+ p([(4,10),(10,5),(11,5),(17,10),(16,10),(11,7),(10,7),(5,10)],'#ff688e')
+ box(9,12,4,5,1,ink);r(10,13,2,4,'#e56a87')
+ r(7,12,1,2,'#83cef1');r(14,12,1,2,'#83cef1')
+ save('house')
+ raised(98,89,'tileGame',*rose);raised(98,89,'tileCalc',*blue)
+ # A pocket calculator icon.
+ new(40,50)
+ box(1,0,38,50,6,ink);box(3,2,34,46,5,'#9475c8');box(3,2,34,43,5,'#ecd7ff')
+ box(6,5,28,12,3,ink);box(8,7,24,8,2,'#e1ffed')
+ for x in (11,24):r(x,9,2,3,ink)
+ r(16,12,5,1,ink);r(15,11,1,1,ink);r(21,11,1,1,ink)
+ for yy in (19,27,35):
+  for xx in (6,16,26):
+   if xx==26 and yy==35:continue
+   height=15 if xx==26 and yy==27 else 7
+   box(xx,yy,8,height,2,ink);box(xx+1,yy+1,6,height-2,1,'#ff93b9' if xx==26 else '#fff4bd' if yy==19 else white)
+   if height==15:
+    r(xx+2,yy+5,4,1,ink);r(xx+2,yy+8,4,1,ink)
+ save('pocket')
+ new(240,136)
+ r(0,0,240,136,'#a793d8')
+ for yy in range(1,136,6):
+  for xx in range(1+yy%4,240,6):r(xx,yy,1,1,'#c9b8ee')
+ box(28,3,208,28,6,ink);box(29,4,206,26,5,'#ccd5a5');box(29,6,206,24,5,'#f3ffe2')
+ save('desk')
+ for name,palette in [('number',ivory),('operation',yellow),('reset',rose),('erase',blue)]:
+  raised(44,23,name,*palette)
+ raised(91,23,'zero',*ivory);raised(44,48,'equals',*mint)
+ d2=ImageDraw.Draw(assets['erase'])
+ d2.line([(29,20),(39,10),(58,10),(58,30),(39,30),(29,20)],fill=ink,width=3,joint='curve')
+ for i in (-1,1):d2.line([(47+i*4,16),(47-i*4,24)],fill=ink,width=3)

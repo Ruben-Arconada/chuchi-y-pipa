@@ -26,6 +26,12 @@ La [página 6](https://whiteelectronics.pl/img/cms/T5UID1ApplicationGuide.pdf#pa
 | 4 · Derecha | 322 | 216 | 152 | 50 |
 | 5 · Planta | 202 | 108 | 76 | 100 |
 
+## Menú y calculadora
+
+La casita ocupa el rectángulo (2, 2, 48, 50) en el jardín y la calculadora. Al abrir el menú se suspende la actividad del jardín. `dwin-src/mapa.json` incluye la casita, los dos accesos del menú y las 18 teclas de la calculadora en `inicio_xywh`, `menu_xywh` y `calculadora_xywh`. Activar solo las áreas de la aplicación visible. El marco con orejas queda fuera de los 480 × 272 píxeles.
+
+Las imágenes del menú y del teclado están preparadas como recursos de entrada. La expresión y el resultado se dibujan en tiempo real en el navegador. La adaptación física necesita campos de texto, los signos, la coma decimal y los mensajes de error. Falta trasladar al dispositivo la lógica de `src/calc.js`, la navegación y la pausa. El contador de día en la web reutiliza el rótulo original sin el sol para dejar espacio a la casita.
+
 ## Recursos y lógica pendientes de integrar
 
 `dwin-src/mapa.json` identifica los BMP por su nombre lógico y contiene las zonas de entrada. El 000 es el fondo. Los demás son entradas para construir bibliotecas de iconos, incluidos rótulos rasterizados en español. La paleta es RGB565 almacenada como BMP de 24 bits. El negro puro marca el exterior de los iconos. Verificar el recorte y la transparencia tras la conversión. Los cinco WAV son PCM mono a 32 kHz y 16 bits. Los números de estos archivos son internos del borrador y no reservan direcciones de memoria.

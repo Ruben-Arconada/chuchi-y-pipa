@@ -2,6 +2,14 @@
 
 Abre [el juego en el móvil](https://ruben-arconada.github.io/chuchi-y-pipa/) o usa [index.html](index.html) en un navegador moderno. El archivo funciona solo, incluso sin red. En un teléfono, gira la pantalla y elige **Ampliar**. Para una web estática basta con publicar ese archivo en la raíz del sitio. El resto del proyecto sirve para editar, probar y preparar la adaptación a la DWIN.
 
+## Mi ordenador
+
+La página se abre en el jardín. La casita de la esquina superior izquierda abre **Mi ordenador**. Toca **Chuchi y Pipa** o **Calculadora**. El juego queda en pausa, incluso a mitad de un lanzamiento. Los cálculos y la acción en curso se conservan mientras sigas en la página. Al recargar se recupera el progreso guardado al terminar los juegos.
+
+La calculadora admite suma, resta, multiplicación, división, coma decimal y teclado. Pulsa **⌫** para corregir y **C** para empezar de nuevo. Calcula de izquierda a derecha, como una calculadora de bolsillo. Muestra hasta diez caracteres y redondea los resultados para que quepan.
+
+El marco reproduce las dos orejas de Chuchi a la izquierda y las dos de Pipa a la derecha. En móviles, la huella y la flor pasan abajo para ampliar el área de juego. **Ampliar** oculta el marco y mantiene la casita en pantalla.
+
 ## Una partida
 
 Chuchi es un conejito rosa y Pipa es su hermana gatita. Cada uno tiene su voz y ambos pueden iniciar cada juego. Elige el orden de las actividades.
@@ -21,6 +29,7 @@ El navegador guarda el día, los corazones y los papeles de cada hermano al term
 
 ## Archivos de trabajo
 
+- `src/desktop.js` describe las aplicaciones y las teclas. `src/calc.js` calcula los resultados. Ejecuta `node src/calc.test.cjs` para comprobarlos.
 - `src/game.js` contiene las reglas por turnos y el mapa táctil. `src/web.js` se encarga de la entrada, los gráficos, el guardado y el sonido web.
 - `src/art.py` dibuja el escenario, los personajes y sus poses. `src/build.py` genera el HTML y los recursos de entrada para el editor. `src/catalog.js` enumera las etiquetas de pantalla.
 - `dwin-src/` contiene BMP y WAV sin compilar. **No copiar a la microSD.**
@@ -28,4 +37,4 @@ El navegador guarda el día, los corazones y los papeles de cada hermano al term
 
 Para regenerar los archivos hacen falta Node.js, Python 3 con Pillow y una tipografía redondeada local. Ejecuta `python3 src/build.py` desde esta carpeta. De forma predeterminada usa Arial Rounded Bold en macOS. Se puede indicar otra fuente TTF mediante la variable de entorno `PIPA_FONT`. Jugar no requiere instalar nada.
 
-Para repetir las comprobaciones en Chrome, sirve la página en localhost y ábrela con Playwright CLI en una sesión nueva. Crea la carpeta `output/playwright` y ejecuta `playwright-cli run-code --filename tests/hug.js`, `playwright-cli run-code --filename tests/round.js` y después `playwright-cli run-code --filename tests/touch.js`. El primer recorrido supone una partida nueva. El segundo utiliza la emulación táctil de Chromium.
+Para repetir las comprobaciones en Chrome, sirve la página en localhost y ábrela con Playwright CLI en una sesión nueva. Crea la carpeta `output/playwright` y ejecuta `playwright-cli run-code --filename tests/desktop.js`, `playwright-cli run-code --filename tests/hug.js`, `playwright-cli run-code --filename tests/round.js` y después `playwright-cli run-code --filename tests/touch.js`. Empieza con una partida nueva. Los recorridos de escritorio y de tacto utilizan la emulación táctil de Chromium.

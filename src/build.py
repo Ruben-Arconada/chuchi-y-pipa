@@ -2,10 +2,10 @@
 import os,json,base64,io,subprocess
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-from art import assets as A, ink, extras
+from art import assets as A, ink, extras, desktop
 os.chdir(Path(__file__).parent.parent)
 read=lambda f:Path('src',f).read_text()
-catalog=json.loads(subprocess.check_output(['node','-e',read('game.js')+read('catalog.js')]))
+catalog=json.loads(subprocess.check_output(['node','-e',read('game.js')+read('desktop.js')+read('catalog.js')]))
 fontpath=os.getenv('PIPA_FONT','/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf')
 def title(key,bg,t,sz,limit,offset=0,dy=-1,color=ink):
  a=A[bg].copy()
@@ -33,12 +33,24 @@ for label in catalog['labels']:
 for t in catalog['prompts']:
  if hug_text(t):message(t)
 extras()
+desktop()
+title('menuTitle','prompt','Mi ordenador',20,208)
+for key,bg,label in [('game','tileGame','Chuchi y Pipa'),('calc','tileCalc','Calculadora')]:
+ title('app'+key,bg,label,22,179,dy=50)
+for key,rect in catalog['keypad']:
+ if key=='⌫':continue
+ bg={'C':'reset','=':'equals','0':'zero'}.get(key,'operation' if key in '+−×÷' else 'number')
+ if key=='−':
+  A['key−']=A[bg].copy()
+  ImageDraw.Draw(A['key−']).rounded_rectangle((36,18,51,21),radius=2,fill=ink)
+ else:title('key'+key,bg,key,29,60,dy=-3)
+for bg in ('tileGame','tileCalc','number','operation','reset','zero','equals'):del A[bg]
 # Limit the artwork to the target RGB565 palette. No translucent pixels.
 def rgb565(pic):
  r,g,b,a=pic.split()
  return Image.merge('RGBA',[v.point(lambda n:round(round(n*m/255)*255/m)) for v,m in [(r,31),(g,63),(b,31)]]+[a.point(lambda n:255 if n>127 else 0)])
 out=Path('dwin-src');out.mkdir(exist_ok=True)
-manifest={};atlas=Image.new('RGBA',(1024,1800))
+manifest={};atlas=Image.new('RGBA',(1024,2500))
 x=y=height=0
 for i,(k,pic) in enumerate(A.items()):
  pic=rgb565(pic);w,h=pic.size
@@ -48,11 +60,11 @@ for i,(k,pic) in enumerate(A.items()):
  x+=w;height=max(height,h)
  bmp=Image.new('RGB',(w,h));bmp.paste(pic,mask=pic.getchannel('A'))
  bmp.save(out/('%03d.bmp'%i))
-(out/'mapa.json').write_text(json.dumps({'zonas_xywh':catalog['zones'],'recursos':[{'bmp':'%03d.bmp'%i,'id':k,'w':v[2],'h':v[3]} for i,(k,v) in enumerate(manifest.items())]},ensure_ascii=False,indent=2))
+(out/'mapa.json').write_text(json.dumps({'zonas_xywh':catalog['zones'],'inicio_xywh':catalog['homeZone'],'menu_xywh':catalog['shortcuts'],'calculadora_xywh':catalog['keypad'],'recursos':[{'bmp':'%03d.bmp'%i,'id':k,'w':v[2],'h':v[3]} for i,(k,v) in enumerate(manifest.items())]},ensure_ascii=False,indent=2))
 buf=io.BytesIO();atlas.crop((0,0,atlas.width,y+height)).save(buf,'PNG',optimize=True)
 favicon=io.BytesIO()
 A['love'].save(favicon,'PNG')
-html=read('web.html').replace('ICON_DATA',base64.b64encode(favicon.getvalue()).decode()).replace('/*CODE*/',read('game.js')+'\n'+read('web.js')).replace('ATLAS_DATA',json.dumps(manifest,ensure_ascii=False)).replace('BASE64',base64.b64encode(buf.getvalue()).decode())
+html=read('web.html').replace('ICON_DATA',base64.b64encode(favicon.getvalue()).decode()).replace('/*CODE*/','\n'.join(read(file) for file in ('game.js','desktop.js','calc.js','web.js'))).replace('ATLAS_DATA',json.dumps(manifest,ensure_ascii=False)).replace('BASE64',base64.b64encode(buf.getvalue()).decode())
 Path('index.html').write_text(html)
 print(len(A),'assets,',len(html),'bytes')
 

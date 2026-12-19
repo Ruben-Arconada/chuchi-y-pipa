@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff5df">
 <link rel="icon" href="data:image/png;base64,ICON_DATA">
-<title>Chuchi y Pipa · El jardín de los dos</title>
+<title>Chuchi y Pipa · Mi ordenador</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#463450;--line:#574064;--grape:#b49ae8;--lilac:#d1bafa}
@@ -12,31 +12,24 @@ body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center
 button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.1}
 button:focus-visible,select:focus-visible{outline:3px solid #2968b8;outline-offset:3px}
-main{width:min(94vw,1060px,calc((100svh - 110px)*1.32));container-type:inline-size;margin:12px auto}
-.shell{position:relative;padding:7cqw 3.8cqw 3.6cqw;background:linear-gradient(160deg,#e1cbff 5%,#d1bafa 60%,#c2a8f4);border:.45cqw solid var(--line);border-radius:7cqw;box-shadow:inset 0 .58cqw #f7eaff,inset 0 -1cqw #ac8bda,0 .78cqw #9070b8,0 1.2cqw var(--line),0 2.4cqw 0 #d9b78660,0 3cqw 4cqw #b3836729;isolation:isolate}
-.ear{position:absolute;top:-3.85cqw;width:12cqw;height:8cqw;left:8cqw;z-index:-1;overflow:hidden}
-.ear:before,.ear:after{content:'';position:absolute;top:1.3cqw;left:1.6cqw;width:8cqw;height:8cqw;transform:rotate(45deg);border-radius:2cqw;background:#e1cbff;border:.45cqw solid var(--line);box-shadow:inset .5cqw .5cqw #f7eaff}
-.ear:after{top:3.5cqw;left:2.55cqw;border:0;background:#ffaca7;width:7cqw;height:7cqw;box-shadow:inset .4cqw .4cqw #ed898d;border-radius:1cqw}
-.ear{clip-path:inset(0 0 3.1cqw)}
-.ear.right{left:auto;right:8cqw;transform:scaleX(-1)}
-header{height:7cqw;position:absolute;top:0;left:5cqw;right:5cqw;display:flex;align-items:center;justify-content:space-between}
-.power{width:7cqw;display:flex;gap:.8cqw;align-items:center}
-.power:before{content:'';width:1.2cqw;height:1.2cqw;border:.27cqw solid #68537d;background:#a4f8a7;box-shadow:0 .2cqw #f4e3ff,inset .2cqw .26cqw #f2ffdc;border-radius:50%}
-.power:after{content:'';width:3.4cqw;height:.68cqw;border-radius:1cqw;background:#a586d9;box-shadow:0 .18cqw #f3deff}
-.speaker{display:flex;gap:.65cqw;width:7cqw;justify-content:end;align-items:center}
-.speaker i{display:block;width:.68cqw;height:2.65cqw;background:#815fa6;box-shadow:inset 0 .34cqw #5f457a,0 .2cqw #f5e3ff;border-radius:1cqw;transform:rotate(15deg)}
-.speaker i:first-child,.speaker i:last-child{height:1.8cqw}
-h1{font:1000 3.8cqw/.95 'Arial Rounded MT Bold','Arial Black',system-ui,sans-serif;letter-spacing:-.13cqw;margin:0;color:#ff9ebe;-webkit-text-stroke:.56cqw #503350;paint-order:stroke fill;filter:drop-shadow(0 .26cqw #503350) drop-shadow(0 .16cqw #ffebff);transform:rotate(-1deg)}
-h1 span{color:#d5b6ff}h1 em{font-size:.77em;font-style:normal;color:#fff4d5}
+main{width:min(94vw,1160px,calc((100svh - 104px)*1.32));container-type:inline-size;margin:12px auto}
+.shell{position:relative;padding:19.1cqw 12cqw 12.2cqw;isolation:isolate}
+.shell svg{position:absolute;pointer-events:none;overflow:visible;stroke:none;fill:none}
+.shell .case{inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 1.1cqw 0 #c4945f38) drop-shadow(0 1.5cqw 1.5cqw #78485122)}
+.shell .stamp{width:7.8cqw;height:7.8cqw;top:calc(50% - .45cqw);fill:#ffabc1;stroke:#bf678d;stroke-width:.35;filter:drop-shadow(0 .21cqw 0 #f7e6ff)}
+.paw{left:2.55cqw}.flower{right:2.55cqw}
+h1{position:absolute;bottom:2.1cqw;left:0;right:0;height:9cqw;margin:0;display:flex;align-items:center;justify-content:center;gap:4.2cqw;font:900 4.65cqw/1 'Arial Rounded MT Bold',ui-rounded,system-ui,sans-serif;letter-spacing:-.13cqw;color:#fff4d9;-webkit-text-stroke:.52cqw #70508b;paint-order:stroke fill;filter:drop-shadow(0 .25cqw #78569a) drop-shadow(0 .24cqw #f2e1ff)}
+.shell h1 svg{position:static;width:5.1cqw;height:5.1cqw;fill:#ffa6bd;stroke:#99527d;stroke-width:.54}
 .frame{padding:1cqw;border-radius:2.6cqw;background:#42334c;box-shadow:0 .28cqw #f3ddff,0 -.28cqw #9779bf}
 #screen{position:relative;aspect-ratio:480/272;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;border-radius:1.65cqw}
 canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 .hit{position:absolute;padding:0;outline-offset:-4px!important;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:12%}
+.hit[hidden]{display:none}
 .hit:disabled{cursor:default}
 nav{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1.8cqw,20px);margin-top:calc(2.6cqw + 16px)}
 nav button{font-weight:650;font-size:clamp(12px,1.7cqw,16px);min-height:44px;padding:8px clamp(4px,1.4cqw,16px);border-radius:22px}
 nav button:hover{background:#fffcf2;box-shadow:0 2px 0 #decaaf}
-svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #audio[aria-pressed=false] svg path:last-child{display:none}
 dialog{max-width:min(440px,93vw);max-height:90svh;padding:24px;color:var(--ink);background:#fffaf0;border:3px solid var(--line);border-radius:26px;box-shadow:0 5px var(--line);font-family:system-ui,sans-serif;font-size:15px}
 dialog::backdrop{background:#33243f88}
@@ -51,15 +44,61 @@ input{width:22px;height:22px;accent-color:#7850a8}
 .zoom main{width:min(100vw,calc((100svh - 54px)*1.7647));margin:0}
 .zoom .shell,.zoom .frame{border:none;padding:0;border-radius:0;box-shadow:none;background:none}
 .zoom #screen{border-radius:0}
-.zoom header,.zoom .ear{display:none}
+.zoom .shell>svg,.zoom h1{display:none}
 .zoom nav{margin-top:4px}.zoom nav button:hover{color:var(--ink)}
-@media(max-width:600px){main{width:97vw}nav button{flex-direction:column;gap:4px;padding:6px;min-width:19vw}nav{gap:1vw}body{background-size:14px 14px}}
-@media(max-height:540px) and (orientation:landscape){main{width:min(93vw,calc((100svh - 67px)*1.44));margin:0}nav{margin-top:2cqw}nav button{font-size:12px;flex-direction:row;min-width:0}}
+@media(max-width:700px),(max-height:540px){
+ main{width:min(96vw,calc((100svh - 94px)*1.21))}
+ .case .badge{transform:translateY(-3.9px)}
+ .shell{padding:17.1cqw 3.65cqw 12.6cqw}
+ .shell .stamp{width:6.4cqw;height:6.4cqw;top:auto;bottom:3.75cqw}
+ .paw{left:10cqw}.flower{right:10cqw}
+ h1{font-size:5.15cqw;bottom:2.45cqw}
+ nav button{flex-direction:column;gap:4px;padding:6px;min-width:19vw}nav{gap:1vw}body{background-size:14px 14px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ main{width:min(93vw,calc((100svh - 65px)*1.21));margin:0}
+ nav{margin-top:2.6cqw}nav button{font-size:12px;flex-direction:row;min-width:0;padding:4px}
+}
 </style>
 <main>
 <section class="shell">
-<div class="ear"></div><div class="ear right"></div>
-<header><div class="power"></div><h1>Chuchi <em>y</em> <span>Pipa</span></h1><div class="speaker"><i></i><i></i><i></i><i></i><i></i></div></header>
+<!-- Contorno de la carcasa USB v0.3, visto de frente. El cristal crece en pantallas pequeñas. -->
+<svg class="case" viewBox="0 0 160 110" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="lilac" x2=".28" y2="1"><stop stop-color="#ead7ff"/><stop offset=".62" stop-color="#d6bdfb"/><stop offset="1" stop-color="#c5a7f2"/></linearGradient>
+  <linearGradient id="pink" x2=".15" y2="1"><stop stop-color="#ff97b2"/><stop offset="1" stop-color="#ffbdca"/></linearGradient>
+  <path id="profile" d="M0 31Q0 20 11.4 16.25Q15 15 13.65 10.65A6.6 6.6 0 0 1 25.85 5.94Q27.1 8.3 29.65 8.2Q32.5 8.05 33.65 4.6A6.8 6.8 0 0 1 46.78 7.5L46.48 11.6Q46.35 16 50.55 16H102.55Q105.4 16 106.4 13.42L110.46 3.13A3.8 3.8 0 0 1 117 2.17L124.77 12.18Q128 15.6 131.23 12.18L139 2.17A3.8 3.8 0 0 1 145.54 3.13L150.35 15.55Q151 17.15 153 18.3Q160 22.7 160 31V95A15 15 0 0 1 145 110H15A15 15 0 0 1 0 95Z"/>
+  <clipPath id="cut"><use href="#profile"/></clipPath>
+  <path id="cat-ear" d="M112 17.1A1.6 1.6 0 0 1 110.52 14.89L113.22 8.39A1.6 1.6 0 0 1 115.94 7.99L121.24 14.49A1.6 1.6 0 0 1 120 17.1Z"/>
+  <g id="ear-inlays" fill="url(#pink)" stroke="#ca7099" stroke-width=".34">
+   <rect x="17.4" y="6.4" width="5.2" height="16.86" rx="2.6" transform="rotate(-31 20 9)"/>
+   <rect x="37.3" y="4.3" width="5.4" height="17.44" rx="2.7" transform="rotate(4.76 40 7)"/>
+   <use href="#cat-ear"/><use href="#cat-ear" transform="translate(256 0) scale(-1 1)"/>
+  </g>
+  <path id="heart" d="M0 4L-3.68 .45C-6 -2.35 -2.45 -5.75 0 -3C2.45 -5.75 6 -2.35 3.68 .45Z"/>
+ </defs>
+ <use href="#profile" y="2.5" fill="#9475bb" stroke="#574064" stroke-width=".72"/>
+ <use href="#profile" fill="#ad90da"/>
+ <g clip-path="url(#cut)">
+  <use href="#profile" y="-1.85" fill="#fbf0ff"/>
+  <use href="#profile" y="1.25" fill="url(#lilac)"/>
+  <path d="M0 93V95A15 15 0 0 0 15 110H145A15 15 0 0 0 160 95V93A15 15 0 0 1 145 108H15A15 15 0 0 1 0 93" fill="#af8bdc"/>
+ </g>
+ <use href="#profile" stroke="#574064" stroke-width=".72"/>
+ <use href="#ear-inlays" style="filter:drop-shadow(0px .42px 0px #fff3ff)"/>
+ <g class="badge" fill="#fff3d4" stroke="#9676b8" stroke-width=".42">
+  <use href="#heart" transform="translate(80 23.3) scale(.7)"/>
+  <rect x="58.3" y="22.5" width="5.4" height="1.6" rx=".8"/>
+  <rect x="96.3" y="22.5" width="5.4" height="1.6" rx=".8"/>
+ </g>
+</svg>
+<svg class="stamp paw" viewBox="-7 -7 14 14" aria-hidden="true">
+ <circle cy="2" r="3.35"/><circle cx="-5.25" cy="-2" r="1.35"/><circle cx="-1.75" cy="-4.2" r="1.45"/><circle cx="2.15" cy="-4" r="1.45"/><circle cx="5.3" cy="-1.5" r="1.25"/>
+</svg>
+<svg class="stamp flower" viewBox="-7 -7 14 14" aria-hidden="true">
+ <path fill-rule="evenodd" d="M-2.37 -3.27A2.5 2.5 0 0 1 2.37 -3.27A2.5 2.5 0 0 1 3.84 1.25A2.5 2.5 0 0 1 0 4.04A2.5 2.5 0 0 1 -3.84 1.25A2.5 2.5 0 0 1 -2.37 -3.27ZM-1.42 0A1.42 1.42 0 1 1 1.42 0A1.42 1.42 0 1 1 -1.42 0Z"/>
+</svg>
+<h1><svg viewBox="-5 -5 10 10" aria-hidden="true"><use href="#heart"/></svg>Chuchi y Pipa<svg viewBox="-5 -5 10 10" aria-hidden="true"><use href="#heart"/></svg></h1>
 <div class="frame"><div id="screen" role="group" aria-label="El jardín de los dos">
 <canvas id="display" width="480" height="272">El jardín de Chuchi y Pipa</canvas>
 <div class="sr" id="status" role="status"></div>
@@ -73,7 +112,10 @@ input{width:22px;height:22px;accent-color:#7850a8}
 <p id="storage" hidden>Este navegador no permite guardar la partida.</p>
 </main>
 <dialog id="helppanel" aria-labelledby="how">
-<h2 id="how">El jardín de los dos</h2>
+<h2 id="how">Mi ordenador</h2>
+<p>Toca la casita de la izquierda para elegir entre el jardín y la calculadora. Al volver, puedes continuar donde lo dejaste.</p>
+<p><b>Calculadora.</b> Toca un número, el signo, otro número y luego <b>=</b>. Con la flecha borras la última cifra y con <b>C</b> empiezas de nuevo. También puedes usar el teclado.</p>
+<h3>El jardín de los dos</h3>
 <p>Chuchi es un conejito rosa y Pipa es su hermana gatita. Ayúdales a conseguir tres corazones para que florezca su planta. Puedes empezar por el juego que quieras.</p>
 <p><b>Abrazo.</b> En el jardín toca primero a uno y después al otro. ¡Se dan un achuchón! Puedes hacerlo cuando quieras, incluso después de que florezca la planta.</p>
 <p><b>Merienda.</b> Elige quién reparte las fresas. Toca al otro para darle la suya.</p>
