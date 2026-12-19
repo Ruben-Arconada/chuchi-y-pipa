@@ -83,6 +83,16 @@
         172,
         174
       ]
+    ],
+    [
+      "count",
+      "A contar",
+      [
+        154,
+        60,
+        172,
+        174
+      ]
     ]
   ],
   "por_pagina": 2,
@@ -653,10 +663,10 @@
           "pet": 0,
           "lines": [
             "Soy Chuchi. En el mío",
-            "había una rana verde.",
-            "De papel, por suerte."
+            "había una rana",
+            "de papel. La desdoblé."
           ],
-          "text": "Soy Chuchi. En el mío había una rana verde. De papel, por suerte."
+          "text": "Soy Chuchi. En el mío había una rana de papel. La desdoblé."
         },
         {
           "picture": "mapa",
@@ -727,23 +737,23 @@
           "picture": "foto",
           "pet": 1,
           "lines": [
-            "¡Una foto nuestra",
-            "de bebés!",
+            "¡Somos nosotros",
+            "cuando éramos bebés!",
             "—Mira, Chuchi.",
             "Me agarras la mano."
           ],
-          "text": "¡Una foto nuestra de bebés! —Mira, Chuchi. Me agarras la mano."
+          "text": "¡Somos nosotros cuando éramos bebés! —Mira, Chuchi. Me agarras la mano."
         },
         {
           "picture": "foto",
           "pet": 0,
           "lines": [
-            "Detrás, mamá escribió",
+            "Mamá había escrito",
             "«Mis dos tesoros».",
             "Volví a darle la mano",
             "a mi hermana."
           ],
-          "text": "Detrás, mamá escribió «Mis dos tesoros». Volví a darle la mano a mi hermana."
+          "text": "Mamá había escrito «Mis dos tesoros». Volví a darle la mano a mi hermana."
         },
         {
           "picture": "tesoro",
@@ -767,6 +777,244 @@
           "text": "Esta vez le dejamos a mamá medio mapa en cada zapato."
         }
       ]
+    }
+  ],
+  "contar_xywh": [
+    [
+      "back",
+      [
+        6,
+        203,
+        60,
+        62
+      ]
+    ],
+    [
+      "left",
+      [
+        76,
+        203,
+        158,
+        62
+      ]
+    ],
+    [
+      "right",
+      [
+        246,
+        203,
+        158,
+        62
+      ]
+    ],
+    [
+      "next",
+      [
+        414,
+        203,
+        60,
+        62
+      ]
+    ]
+  ],
+  "ejercicios": [
+    {
+      "op": "count",
+      "a": 1,
+      "b": 0,
+      "picture": "sol",
+      "choices": [
+        1,
+        2
+      ],
+      "answer": 1
+    },
+    {
+      "op": "count",
+      "a": 2,
+      "b": 0,
+      "picture": "gato",
+      "choices": [
+        3,
+        2
+      ],
+      "answer": 2
+    },
+    {
+      "op": "count",
+      "a": 3,
+      "b": 0,
+      "picture": "pato",
+      "choices": [
+        2,
+        3
+      ],
+      "answer": 3
+    },
+    {
+      "op": "count",
+      "a": 5,
+      "b": 0,
+      "picture": "pelota",
+      "choices": [
+        5,
+        4
+      ],
+      "answer": 5
+    },
+    {
+      "op": "count",
+      "a": 7,
+      "b": 0,
+      "picture": "rana",
+      "choices": [
+        8,
+        7
+      ],
+      "answer": 7
+    },
+    {
+      "op": "count",
+      "a": 10,
+      "b": 0,
+      "picture": "pera",
+      "choices": [
+        10,
+        9
+      ],
+      "answer": 10
+    },
+    {
+      "op": "+",
+      "a": 1,
+      "b": 1,
+      "picture": "luna",
+      "choices": [
+        3,
+        2
+      ],
+      "answer": 2
+    },
+    {
+      "op": "+",
+      "a": 2,
+      "b": 1,
+      "picture": "pez",
+      "choices": [
+        3,
+        4
+      ],
+      "answer": 3
+    },
+    {
+      "op": "+",
+      "a": 2,
+      "b": 3,
+      "picture": "tomate",
+      "choices": [
+        5,
+        4
+      ],
+      "answer": 5
+    },
+    {
+      "op": "+",
+      "a": 4,
+      "b": 2,
+      "picture": "nube",
+      "choices": [
+        5,
+        6
+      ],
+      "answer": 6
+    },
+    {
+      "op": "+",
+      "a": 3,
+      "b": 5,
+      "picture": "pelota",
+      "choices": [
+        8,
+        9
+      ],
+      "answer": 8
+    },
+    {
+      "op": "+",
+      "a": 6,
+      "b": 4,
+      "picture": "gato",
+      "choices": [
+        9,
+        10
+      ],
+      "answer": 10
+    },
+    {
+      "op": "−",
+      "a": 2,
+      "b": 1,
+      "picture": "pera",
+      "choices": [
+        1,
+        2
+      ],
+      "answer": 1
+    },
+    {
+      "op": "−",
+      "a": 4,
+      "b": 2,
+      "picture": "pato",
+      "choices": [
+        1,
+        2
+      ],
+      "answer": 2
+    },
+    {
+      "op": "−",
+      "a": 5,
+      "b": 2,
+      "picture": "rana",
+      "choices": [
+        3,
+        4
+      ],
+      "answer": 3
+    },
+    {
+      "op": "−",
+      "a": 6,
+      "b": 6,
+      "picture": "tomate",
+      "choices": [
+        1,
+        0
+      ],
+      "answer": 0
+    },
+    {
+      "op": "−",
+      "a": 8,
+      "b": 3,
+      "picture": "pez",
+      "choices": [
+        6,
+        5
+      ],
+      "answer": 5
+    },
+    {
+      "op": "−",
+      "a": 10,
+      "b": 4,
+      "picture": "pelota",
+      "choices": [
+        6,
+        5
+      ],
+      "answer": 6
     }
   ],
   "recursos": [
@@ -2521,6 +2769,54 @@
       "id": "story2",
       "w": 230,
       "h": 32
+    },
+    {
+      "bmp": "292.bmp",
+      "id": "abacus",
+      "w": 120,
+      "h": 102
+    },
+    {
+      "bmp": "293.bmp",
+      "id": "countTray",
+      "w": 304,
+      "h": 128
+    },
+    {
+      "bmp": "294.bmp",
+      "id": "countAnswer",
+      "w": 158,
+      "h": 62
+    },
+    {
+      "bmp": "295.bmp",
+      "id": "countSolved",
+      "w": 158,
+      "h": 62
+    },
+    {
+      "bmp": "296.bmp",
+      "id": "countRetry",
+      "w": 158,
+      "h": 62
+    },
+    {
+      "bmp": "297.bmp",
+      "id": "countBack",
+      "w": 60,
+      "h": 62
+    },
+    {
+      "bmp": "298.bmp",
+      "id": "countNext",
+      "w": 60,
+      "h": 62
+    },
+    {
+      "bmp": "299.bmp",
+      "id": "appcount",
+      "w": 172,
+      "h": 174
     }
   ]
 }

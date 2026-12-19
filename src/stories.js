@@ -16,15 +16,15 @@ const books=[
  ]},
  {id:'tesoro',title:'El tesoro',cover:'cofre',pages:[
   ['mapa',1,'Soy Pipa. Esta mañana|encontré medio mapa|dentro de mi zapato.'],
-  ['rana',0,'Soy Chuchi. En el mío|había una rana verde.|De papel, por suerte.'],
+  ['rana',0,'Soy Chuchi. En el mío|había una rana|de papel. La desdoblé.'],
   ['mapa',1,'¡Era la otra mitad!|Juntamos los trozos.|«Da tres saltos|como una rana».'],
   ['rana',0,'Salté con mi hermana.|¡Uno, dos y tres!|Al caer oí un ruido|bajo una hoja. ¡Clin!'],
   ['llave',1,'¡Una llave dorada!|¿Juntas las sílabas|que lleva en la cinta?|me · sa'],
   ['mesa',0,'—¡Mesa! —grité.|Buscamos bajo la mesa|de la cocina.|Ni una miga.'],
   ['caja',1,'—Chuchi, ¿y la mesa|de nuestra nave?|Le dimos la vuelta|a la caja del cohete.'],
   ['cofre',0,'¡Allí estaba el cofre!|Giré la llave y Pipa|levantó la tapa.'],
-  ['foto',1,'¡Una foto nuestra|de bebés!|—Mira, Chuchi.|Me agarras la mano.'],
-  ['foto',0,'Detrás, mamá escribió|«Mis dos tesoros».|Volví a darle la mano|a mi hermana.'],
+  ['foto',1,'¡Somos nosotros|cuando éramos bebés!|—Mira, Chuchi.|Me agarras la mano.'],
+  ['foto',0,'Mamá había escrito|«Mis dos tesoros».|Volví a darle la mano|a mi hermana.'],
   ['tesoro',1,'Papá nos hizo|otra foto así.|Guardamos las dos|en el cofre.'],
   ['mapa',0,'Esta vez le dejamos|a mamá medio mapa|en cada zapato.']
  ]}

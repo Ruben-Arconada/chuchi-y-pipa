@@ -28,7 +28,9 @@ La [página 6](https://whiteelectronics.pl/img/cms/T5UID1ApplicationGuide.pdf#pa
 
 ## Menú, calculadora y lectura
 
-La casita ocupa el rectángulo (2, 2, 48, 50) en las cuatro aplicaciones. Al abrir el menú se suspende la actividad del jardín. `dwin-src/mapa.json` incluye la casita, los accesos del menú, las flechas y las teclas en `inicio_xywh`, `menu_xywh`, `flechas_xywh` y `calculadora_xywh`. Agrupar los accesos por orden según `por_pagina`. Solo se activan los de la página visible, pues comparten coordenadas entre páginas. El marco con orejas queda fuera de los 480 × 272 píxeles.
+La casita ocupa el rectángulo (2, 2, 48, 50) en las cinco aplicaciones. Al abrir el menú se suspende la actividad del jardín. `dwin-src/mapa.json` incluye la casita, los accesos del menú, las flechas y las teclas en `inicio_xywh`, `menu_xywh`, `flechas_xywh` y `calculadora_xywh`. Agrupar los accesos por orden según `por_pagina`. Solo se activan los de la página visible, pues comparten coordenadas entre páginas. El marco con orejas queda fuera de los 480 × 272 píxeles.
+
+En **A contar**, `contar_xywh` describe las flechas y las dos respuestas. `ejercicios` incluye el dibujo, las cantidades y las opciones de cada ejercicio. La web muestra dos grupos para la suma y tacha los dibujos que se quitan en la resta.
 
 En **Cuentos**, `portadas_xywh` y `cuentos` describen las tres portadas, los párrafos y las ilustraciones. Con un cuento abierto se reutilizan las zonas de lectura salvo `left` y `right`. El botón `split` vuelve a las portadas. La adaptación física requiere componer las líneas, implementar la navegación y guardar una página por cuento.
 

@@ -188,7 +188,7 @@
     "pet": 1
   },
   "tesoro-2": {
-    "text": "Soy Chuchi. En el mío había una rana verde. De papel, por suerte.",
+    "text": "Soy Chuchi. En el mío había una rana de papel. La desdoblé.",
     "pet": 0
   },
   "tesoro-3": {
@@ -216,11 +216,11 @@
     "pet": 0
   },
   "tesoro-9": {
-    "text": "¡Una foto nuestra de bebés! —Mira, Chuchi. Me agarras la mano.",
+    "text": "¡Somos nosotros cuando éramos bebés! —Mira, Chuchi. Me agarras la mano.",
     "pet": 1
   },
   "tesoro-10": {
-    "text": "Detrás, mamá escribió «Mis dos tesoros». Volví a darle la mano a mi hermana.",
+    "text": "Mamá había escrito «Mis dos tesoros». Volví a darle la mano a mi hermana.",
     "pet": 0
   },
   "tesoro-11": {
@@ -241,6 +241,6 @@
   },
   "welcome": {
     "text": "¡Hola! ¿Jugamos un ratito? ¡Yo quiero leer un cuento contigo!",
-    "change": 2.694
+    "change": 2.825
   }
 }

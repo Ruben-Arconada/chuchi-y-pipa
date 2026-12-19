@@ -40,7 +40,7 @@ async page=>{
   for(const name of ['Ampliar','Inicio','Calculadora','9','Multiplicar','7','Igual'])await tap(name);
   if(await p.getByRole('status').textContent()!=='9 × 7 = 63')throw Error('touch');
   await p.screenshot({path:'output/playwright/cuentas-movil.png'});
-  await tap('Inicio');await tap('Chuchi y Pipa');await tap('Mimos');await tap('Salir')
+  await tap('Inicio');await tap('Chuchi y Pipa');await tap('Mimos');await tap('Opciones');await tap('Salir')
  }finally{await p.close()}
  return {sizes,errors}
 }

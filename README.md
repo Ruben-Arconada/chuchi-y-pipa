@@ -10,13 +10,19 @@ Chuchi y Pipa saludan al abrir el juego. Si el navegador espera un toque, pulsa 
 
 ## Mi ordenador
 
-La página se abre en el jardín. Toca la casita de la esquina superior izquierda para abrir **Mi ordenador**. La primera página tiene **Chuchi y Pipa** y **Calculadora**. Las flechas de los lados llevan a la segunda página, con las letras de **A leer** y el libro de **Cuentos**. Los puntos de abajo indican en qué página estás. También funcionan las flechas del teclado.
+La página se abre en el jardín. Toca la casita de la esquina superior izquierda para abrir **Mi ordenador**. La primera página tiene **Chuchi y Pipa** y **Calculadora**. Las flechas de los lados llevan a la segunda página, con las letras de **A leer** y el libro de **Cuentos**. La tercera página tiene el ábaco de **A contar**. Los puntos de abajo indican en qué página estás. También funcionan las flechas del teclado.
 
 Al salir de una aplicación, el juego queda en pausa, incluso a mitad de un lanzamiento. Los cálculos y la acción en curso se conservan mientras sigas en la página. Al recargar se recupera el progreso guardado al terminar los juegos.
 
 La calculadora admite suma, resta, multiplicación, división, coma decimal y teclado. Pulsa **⌫** para corregir y **C** para empezar de nuevo. Calcula de izquierda a derecha, como una calculadora de bolsillo. Muestra hasta diez caracteres y redondea los resultados para que quepan.
 
-El marco reproduce las dos orejas de Chuchi a la izquierda y las dos de Pipa a la derecha. En móviles, la huella y la flor pasan abajo para ampliar el área de juego. **Ampliar** oculta el marco y mantiene la casita en pantalla.
+El marco reproduce las dos orejas de Chuchi a la izquierda y las dos de Pipa a la derecha. En móviles, la huella y la flor pasan abajo para ampliar el área de juego. **Ampliar** oculta el marco y mantiene la casita en pantalla. En móviles y tabletas en horizontal, el botón de tres rayas de la derecha abre **Opciones**. Ahí están el saludo, la ayuda, el sonido, las pruebas y la opción de salir de la vista ampliada.
+
+## A contar
+
+Desde la primera página del menú, toca la flecha izquierda para llegar al ábaco. Hay seis ejercicios de contar, seis sumas y seis restas hasta diez. Para sumar, cuenta los dos grupos de dibujos juntos. Para restar, cuenta los que quedan sin tachar. A veces no queda ninguno.
+
+Toca uno de los dos números. Puedes volver a intentarlo sin límite y cambiar de ejercicio con las flechas cuando quieras. Al volver, encontrarás el último ejercicio que abriste. Se puede jugar sin reloj ni puntuación.
 
 ## A leer
 
@@ -30,7 +36,7 @@ La flecha izquierda y **Siguiente** permiten recorrer las 18 palabras sin reloj 
 
 Toca una portada para empezar. En **El barco**, Chuchi tiene miedo de soltar su barco de papel. En **Mi cohete**, Pipa va tras la Luna hasta que una luz se acerca a su nave. Cada uno cuenta su aventura en cinco páginas. En **El tesoro** se turnan durante doce páginas para descifrar un mapa con tu ayuda.
 
-Cada página tiene un dibujo y un párrafo. **Aa** cambia el tipo de letra tanto en los cuentos como en las palabras. **Oír** lee solo la página abierta. Toca **Siguiente** para avanzar o la flecha para volver atrás. **Cuentos** te devuelve a las portadas. Cada historia recuerda su página en este navegador. Al tocar **Fin** vuelve a estar lista para leer desde el principio.
+Cada página muestra la cara y el nombre de quien lee, un dibujo y un párrafo. Pipa lee las páginas impares de **El tesoro** y Chuchi, las pares. **Aa** cambia el tipo de letra tanto en los cuentos como en las palabras. **Oír** lee solo la página abierta. Toca **Siguiente** para avanzar o la flecha para volver atrás. **Cuentos** te devuelve a las portadas. Cada historia recuerda su página en este navegador. Al tocar **Fin** vuelve a estar lista para leer desde el principio.
 
 ## Una partida
 
@@ -52,6 +58,7 @@ El navegador guarda el día, los corazones y los papeles de cada hermano al term
 ## Archivos de trabajo
 
 - `src/desktop.js` describe las aplicaciones y las teclas. `src/calc.js` calcula los resultados. Ejecuta `node src/calc.test.cjs` para comprobarlos.
+- `src/count.js` contiene los 18 ejercicios. Ejecuta `node src/count.test.cjs` para comprobar los resultados y reintentos.
 - `src/reading.js` contiene las palabras, las frases y las reglas de lectura. `src/reading_art.py` dibuja las ilustraciones. Ejecuta `node src/reading.test.cjs` para probar las fichas y las zonas táctiles.
 - `src/stories.js` contiene los cuentos y el guardado de página. `src/story_art.py` dibuja las escenas. Para probar la lectura de cuentos en Chrome usa `playwright-cli run-code --filename tests/stories.js` en la sesión de prueba descrita abajo.
 - `src/game.js` contiene las reglas por turnos y el mapa táctil. `src/web.js` se encarga de la entrada, los gráficos, el guardado y el sonido web.
@@ -63,10 +70,15 @@ Para regenerar los archivos hacen falta Node.js, Python 3 con Pillow y una tipog
 
 El HTML incluye todas las ilustraciones y voces y puede abrirse como archivo. La instalación web en GitHub Pages también usa `manifest.webmanifest`, `icons/` y `sw.js` bajo `/chuchi-y-pipa/`. Al compilar, `src/app_icon.py` dibuja el icono y `src/worker.js` recibe una versión nueva si cambia el contenido.
 
-Para repetir las comprobaciones de pantalla, sirve la carpeta superior en localhost y abre la ruta `/chuchi-y-pipa/` con Playwright CLI en una sesión nueva de Chrome. Crea `output/playwright` y ejecuta `playwright-cli run-code --filename tests/install.js`. Repite con `stories.js`, `reading.js`, `desktop.js`, `hug.js`, `round.js` y `touch.js` de la misma carpeta. La prueba de instalación decodifica cada MP3, simula el bloqueo inicial del sonido y abre el juego sin conexión. Las pruebas de lectura comprueban qué audio se reproduce y cuándo se detiene.
+Para repetir las comprobaciones de pantalla, sirve la carpeta superior en localhost y abre la ruta `/chuchi-y-pipa/` con Playwright CLI en una sesión nueva de Chrome. Crea `output/playwright` y ejecuta `playwright-cli run-code --filename tests/install.js`. Repite con `count.js`, `landscape.js`, `stories.js`, `reading.js`, `desktop.js`, `hug.js`, `round.js` y `touch.js` de la misma carpeta. La prueba de instalación decodifica cada MP3, simula el bloqueo inicial del sonido y abre el juego sin conexión. Las pruebas de lectura comprueban qué audio se reproduce y cuándo se detiene.
 
 ## Voces de los personajes
 
-Los 61 MP3 de `voices/` se generan localmente. Son interpretaciones sintéticas en castellano con ritmo, tono, formantes y pausas ajustados para los dos personajes. Se usaron [Piper, modelo es_ES-sharvard-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium) y Praat. El [corpus Sharvard](https://datashare.ed.ac.uk/handle/10283/574) de Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke se distribuye con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Referencia del corpus](https://doi.org/10.3109/14992027.2014.907507).
+Los 61 MP3 de `voices/` se incluyen en el HTML y se reproducen sin servicios de voz en el teléfono. Creamos las dos voces infantiles sintéticas con [Qwen3-TTS VoiceDesign](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit). Las dos muestras originales en `src/speakers/` son las referencias de cada personaje. Usamos [Qwen3-TTS Base](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit) para interpretar los textos en castellano con esas voces. Cada página se lee de principio a fin, con sus pausas naturales.
 
-Para cambiar un texto, edita `src/dialogue.js`, `src/reading.js` o `src/stories.js`. Para generar nuevos audios usa Python 3.12 con `piper-tts==1.9.2`, `praat-parselmouth==0.4.7`, NumPy, SciPy y FFmpeg. Coloca el modelo y su configuración en `output/voices/sharvard.onnx` y `output/voices/sharvard.onnx.json`. Ejecuta `python3 src/make_voices.py barco-2` para regenerar una página u omite el identificador para regenerar todo. Escucha el resultado y ejecuta `python3 src/build.py`. El montaje comprueba el texto y el narrador de cada clip contra `voices/lines.json`. Para abrir la web o recompilarla con los MP3 incluidos no hace falta el modelo.
+Para modificar un texto, edita `src/dialogue.js`, `src/reading.js` o `src/stories.js`. Los pasos siguientes sirven para grabar nuevos audios en un Mac con Apple Silicon. Para jugar o recompilar con los MP3 ya incluidos basta con las instrucciones anteriores.
+
+1. Prepara Python 3.12 con `mlx-audio==0.6.12`, NumPy y SciPy. Instala FFmpeg. Descarga el modelo Base de 4 bits indicado arriba en `output/natural/base/`, incluida la carpeta `speech_tokenizer`.
+2. Ejecuta `python3 src/make_voices.py tesoro-9` para preparar una página. Sin identificadores se generan todas las tomas. Al generar un saludo se preparan ambos turnos.
+3. Escucha el WAV en `output/natural/takes/`. Para probar otra interpretación usa por ejemplo `python3 src/make_voices.py --seed 35 tesoro-9`.
+4. Usa `python3 src/make_voices.py --accept tesoro-9` para pasar la toma elegida a MP3 y actualizar `voices/lines.json`. Ejecuta `python3 src/build.py` para comprobar los textos y narradores y actualizar el HTML y la versión sin conexión.

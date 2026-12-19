@@ -71,6 +71,7 @@ async page=>{
   await p.setViewportSize({width:844,height:390});await tap('Ampliar');
   for(let n=7;n<=12;n++){
    await tap('Página siguiente');await expect('Página '+n+' de 12');
+   if(n===9)await expect('¡Somos nosotros cuando éramos bebés!');
    await tap('Usar mayúsculas');await shot('movil-'+n);await tap('Usar minúsculas')
   }
   await expect('Esta vez le dejamos a mamá medio mapa en cada zapato.');

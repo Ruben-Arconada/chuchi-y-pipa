@@ -102,9 +102,14 @@ let app='game',menuPage=0;
 const homeKey=zones.length, firstApp=homeKey+1, firstArrow=firstApp+shortcuts.length;
 const firstDigit=firstArrow+menuArrows.length,firstRead=firstDigit+keypad.length;
 const firstCover=firstRead+readingControls.length;
+const firstCount=firstCover+covers.length;
 const rects=[...zones,homeZone,...shortcuts.map(e=>e[2]),...menuArrows.map(e=>e[1]),
- ...keypad.map(e=>e[1]),...readingControls.map(e=>e[1]),...covers.map(e=>e[1])];
-const appNames={game:'El jardín de los dos',menu:'Mi ordenador',calc:'Calculadora',read:'A leer',stories:'Cuentos'};
+ ...keypad.map(e=>e[1]),...readingControls.map(e=>e[1]),...covers.map(e=>e[1]),...countControls.map(e=>e[1])];
+const appNames={game:'El jardín de los dos',menu:'Mi ordenador',calc:'Calculadora',read:'A leer',stories:'Cuentos',count:'A contar'};
+const countKey='chuchi.pipa.contar.v1';
+let lastTask;
+try{lastTask=Number(localStorage.getItem(countKey))}catch{}
+const counting=createCounting(lastTask);
 const readingKey='chuchi.pipa.lectura.v1';
 const storyKey='chuchi.pipa.cuentos.v1';
 let preferences,bookmarks;
@@ -120,6 +125,7 @@ function visible(k){
  if(k<firstArrow)return app==='menu'&&onPage(k-firstApp);
  if(k<firstDigit)return app==='menu'&&menuPages>1;
  if(k<firstRead)return app==='calc';
+ if(k>=firstCount)return app==='count';
  if(k>=firstCover)return app==='stories'&&!library.view();
  const key=readingControls[k-firstRead][0];
  if(app==='stories')return !!library.view()&&!['left','right'].includes(key);
@@ -127,6 +133,7 @@ function visible(k){
  return !['left','right'].includes(key)||!reader.view().solved
 }
 function available(k){
+ if(k>=firstCount&&k<rects.length&&counting.view().solved&&['left','right'].includes(countControls[k-firstCount][0]))return false;
  return k>=0 && k<rects.length && visible(k) && (k>=homeKey||enabled(s,k))
 }
 function offset(k){return held?.k===k?3:0}
@@ -153,6 +160,8 @@ function drawMenu(){
   }else if(name==='stories'){
    draw('storyBook',x+23,y+16);
    draw('small',x+76,y+8);draw('star',x+8,y+66);draw('star',x+144,y+26)
+  }else if(name==='count'){
+   draw('abacus',x+26,y+14);draw('star',x+10,y+16);draw('star',x+142,y+74)
   }
   if(names.length===1&&i===shortcuts.length-1){
    miniature('0wave',56,102,96,102);miniature('1joy',330,101,96,102)
@@ -310,8 +319,13 @@ function drawStories(){
  drawControls('shelf',last?'end':'readNext');
  if(page.pet===2){
   miniature('0joy',15,66,48,51);miniature('1joy',61,66,48,51)
- }else miniature(page.pet+(last?'joy':'wave'),35,62,54,58);
- miniature('pic_'+page.picture,17,121,94,77);
+ }else{
+  miniature(page.pet+(last?'joy':'wave'),42,60,44,47);
+  ctx.save();ctx.textBaseline='middle';ctx.textAlign='center';ctx.font=font(15);
+  ctx.fillStyle=page.pet?'#5c3277':'#893255';ctx.fillText(pets[page.pet],64,117);
+  ctx.restore()
+ }
+ miniature('pic_'+page.picture,20,127,88,72);
  ctx.save();ctx.fillStyle='#452e49';ctx.textBaseline='middle';ctx.textAlign='center';
  ctx.font=font(16);ctx.fillText((number+1)+'/'+book.pages.length,86,26,54);
  // Keep natural line breaks and use a single point size for the whole paragraph.
@@ -332,6 +346,64 @@ function drawStories(){
  });
  ctx.restore();
  return book.title+'. Página '+(number+1)+' de '+book.pages.length+'. '+lines.join(' ')+(voiceHint?' '+voiceHint:'')
+}
+function drawCounting(){
+ const {op,a,b,picture,index,solved,retry,answer,choices}=counting.view();
+ const plus=op==='+',simple=op==='count';
+ const question=simple?'¿Cuántos hay?':plus?'¿Cuántos en total?':'¿Cuántos quedan?';
+ const formula=simple?question:a+' '+op+' '+b+' = '+(solved?answer:'?');
+ draw('readSky',0,0);draw('countTray',88,66);
+ miniature('counter',403,16,70,30);
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#422b50';
+ ctx.font=font(16);ctx.fillText((index+1)+'/'+mathTasks.length,438,31);
+ ctx.font=font(simple?29:34);ctx.fillText(formula,240,30,280);
+ for(let i=0;i<2;i++){
+  miniature(i+(solved?'joy':'wave'),i?393:3,87,84,89);
+  if(solved)draw('small',i?426:34,65)
+ }
+ // Two groups for addition. In subtraction only the crossed-out items leave.
+ function group(n,cx,columns,w){
+  const rows=Math.ceil(n/columns);
+  const h=Math.round(w*92/112);
+  for(let i=0;i<n;i++){
+   const row=Math.floor(i/columns),size=Math.min(columns,n-row*columns);
+   const x=Math.round(cx+(i%columns-size/2)*w);
+   const y=Math.round(115+(row-rows/2)*h);
+   const crossed=op==='−'&&i>=answer;
+   ctx.globalAlpha=crossed ? .4 : 1;
+   miniature('pic_'+picture,x,y,w,h);
+   ctx.globalAlpha=1;
+   if(crossed){
+    ctx.strokeStyle='#bd2751';ctx.lineWidth=4;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(x+w*.2,y+h*.86);ctx.lineTo(x+w*.8,y+h*.14);ctx.stroke()
+   }
+  }
+ }
+ if(plus){
+  const width=Math.min(68,Math.floor(118/Math.min(3,Math.max(a,b))));
+  group(a,168,3,width);group(b,312,3,width);
+  ctx.font=font(31);ctx.fillText('+',240,115)
+ }else group(a,240,5,a>5?51:Math.min(82,Math.floor(284/a)));
+ const feedback=solved?'¡Muy bien!':retry?'Prueba otra vez':simple?'Toca el número':question;
+ ctx.font=font(18);ctx.fillStyle=solved?'#17633e':retry?'#993352':'#493453';
+ ctx.fillText(feedback,240,170);
+ for(const [i,[key,[x,top,w]]] of countControls.entries()){
+  const y=top+offset(firstCount+i);
+  if(key==='next'||key==='back'){draw(key==='next'?'countNext':'countBack',x,y);continue}
+  const value=choices[i-1],correct=value===answer;
+  const dim=!correct&&(solved||retry);
+  draw(dim?'countRetry':solved?'countSolved':'countAnswer',x,y);
+  ctx.fillStyle=dim?'#705c7c':'#422b50';ctx.font=font(37);
+  ctx.fillText(value,x+w/2,y+26);
+  if(solved&&correct)draw('star',x+w-34,y+16)
+ }
+ ctx.restore();
+ return formula+' '+feedback+(solved&&simple?' '+answer:'')
+}
+function useCounting(key){
+ stopReading();play(counting.press(key));
+ try{localStorage.setItem(countKey,counting.view().index)}catch{}
+ render()
 }
 function drawCalculator(){
  draw('desk',0,0);
@@ -394,6 +466,10 @@ function labelFor(k){
  if(k===homeKey)return 'Inicio';
  if(k<firstArrow)return shortcuts[k-firstApp][1];
  if(k<firstDigit)return menuArrows[k-firstArrow][0];
+ if(k>=firstCount){
+  const {choices}=counting.view();
+  return {left:String(choices[0]),right:String(choices[1]),back:'Ejercicio anterior',next:'Ejercicio siguiente'}[countControls[k-firstCount][0]]
+ }
  if(k>=firstCover)return covers[k-firstCover][0];
  if(k>=firstRead)return readingLabel(readingControls[k-firstRead][0]);
  const key=keypad[k-firstDigit][0];
@@ -406,6 +482,7 @@ function render(){
  if(app==='menu')announcement=drawMenu();
  if(app==='read')announcement=drawReading();
  if(app==='stories')announcement=drawStories();
+ if(app==='count')announcement=drawCounting();
  if(app==='calc'){drawCalculator();announcement=(calc.expression()+' '+calc.display()).trim()}
  if(app!=='menu')draw('house',4,3+offset(homeKey));
  if($('boxes').checked){
@@ -439,6 +516,7 @@ function act(k){
    menuPage=(menuPage+(k===firstArrow?-1:1)+menuPages)%menuPages;
    return render()
  }
+ if(k>=firstCount)return useCounting(countControls[k-firstCount][0]);
  if(k>=firstCover){library.open(k-firstCover);play('ding');return render()}
  if(readingApp())return useReader(readingControls[k-firstRead][0]);
  if(app==='calc'){
@@ -505,7 +583,10 @@ function loop(){
  setTimeout(loop,stepMs)
 }
 document.addEventListener('keydown',e=>{
- if(held||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+ if(held||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||optionsOpen())return;
+ if(app==='count'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();submit(firstCount+(e.key==='ArrowLeft'?0:3));return
+ }
  if((app==='menu'||app==='read'||app==='stories'&&library.view())&&['ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault();
   const back=e.key==='ArrowLeft';
@@ -527,11 +608,47 @@ $('audio').onclick=()=>{
  needsWelcome=false;stopReading();render();
  if(!mute){soundOn();play('ding')}
 };
+const options=$('options'),tools=$('tools');
+const landscape=matchMedia('(orientation:landscape) and (any-pointer:coarse)');
+const optionsOpen=()=>options.getAttribute('aria-expanded')==='true';
+// The button and its shadow fit in a 52 px strip above the canvas on tablets.
+const gameArea=document.querySelector('main');
+const measureArea=new ResizeObserver(([{contentRect:{width,height}}])=>{
+ gameArea.classList.toggle('headroom',height-width*272/480>=104)
+});
+function closeOptions(refocus=false){
+ if(!optionsOpen())return;
+ options.setAttribute('aria-expanded','false');
+ if(refocus)options.focus({preventScroll:true})
+}
+function fitControls(){
+ const compact=landscape.matches&&document.body.classList.contains('zoom');
+ const focus=tools.contains(document.activeElement);
+ closeOptions();
+ document.body.classList.toggle('compact',compact);
+ if(compact)measureArea.observe(gameArea);
+ else{measureArea.disconnect();gameArea.classList.remove('headroom')}
+ if(focus)(compact?options:$('zoom')).focus({preventScroll:true})
+}
+landscape.addEventListener('change',fitControls);
+options.onclick=()=>options.setAttribute('aria-expanded',String(!optionsOpen()));
+// Restore focus before launching a dialog so it returns to a visible button.
+$('simulator').addEventListener('click',e=>{if(e.target.closest('button'))closeOptions(true)},true);
+function dismissOptions(e){
+ if(optionsOpen()&&!e.target.closest('#options,#simulator'))closeOptions()
+}
+// Wait until the game has handled a tap at the original canvas size.
+for(const event of ['pointerup','click','focusin'])document.addEventListener(event,dismissOptions);
 $('zoom').onclick=()=>{
  const on=document.body.classList.toggle('zoom');
- $('zoomname').textContent=on?'Salir':'Ampliar';$('zoom').setAttribute('aria-pressed',String(on))
+ $('zoomname').textContent=on?'Salir':'Ampliar';$('zoom').setAttribute('aria-pressed',String(on));
+ fitControls()
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('zoom')&&!document.querySelector('dialog[open]'))$('zoom').click()});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+ if(optionsOpen())closeOptions(true);
+ else if(document.body.classList.contains('zoom'))$('zoom').click()
+});
 for(const id of ['help','test'])$(id).onclick=()=>{stopReading();$(id+'panel').showModal()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReading()});
 $('boxes').onchange=render;

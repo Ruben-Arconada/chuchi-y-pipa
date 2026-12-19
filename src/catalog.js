@@ -9,4 +9,4 @@ for(const phase of ['home','garden','memory','pick','share','pass','flight','cat
 for(const buddy of [0,1])prompts.add(promptText({...fresh(),buddy}))
 const hug={...fresh(),phase:'hug'}
 prompts.add(promptText(hug));labels.add(row(hug)[1])
-console.log(JSON.stringify({prompts:[...prompts],labels:[...labels],zones,homeZone,shortcuts,appsPerPage,menuArrows,keypad,readingControls,lessons,covers,books,greetings}))
+console.log(JSON.stringify({prompts:[...prompts],labels:[...labels],zones,homeZone,shortcuts,appsPerPage,menuArrows,keypad,readingControls,lessons,covers,books,greetings,countControls,mathTasks}))

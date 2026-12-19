@@ -31,8 +31,8 @@ async page=>{
    }
   });
   await p.goto(page.url());
-  await tap('Inicio');await expect('Página 1 de 2');await shot('inicio');
-  await tap('Más aplicaciones');await expect('Página 2 de 2');await shot('menu');
+  await tap('Inicio');await expect('Página 1 de 3');await shot('inicio');
+  await tap('Más aplicaciones');await expect('Página 2 de 3');await shot('menu');
   await tap('Aplicaciones anteriores');await expect('Calculadora');
   await p.keyboard.press('ArrowRight');await expect('A leer');
   await tap('A leer');await expect('luna. Toca el dibujo');await shot('palabra');
@@ -66,7 +66,8 @@ async page=>{
    await checkAudio('word-'+word,'stop:word-'+word,'phrase-'+word,'stop:phrase-'+word)
   }
   await expect('luna. Toca el dibujo');
-  await tap('Inicio');await tap('Más aplicaciones');await expect('Página 1');await tap('Calculadora');
+  await tap('Inicio');await tap('Más aplicaciones');await expect('A contar');
+  await tap('Más aplicaciones');await expect('Página 1');await tap('Calculadora');
   for(const key of ['2','Sumar','2','Igual'])await tap(key);
   await expect('2 + 2 = 4');
   await tap('Inicio');await tap('Chuchi y Pipa');await expect('Merienda');

@@ -2,13 +2,13 @@
 import os,json,base64,io,subprocess,hashlib
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-from art import assets as A, ink, extras, desktop, bookshelf, storybook
+from art import assets as A, ink, extras, desktop, bookshelf, storybook, counting
 from reading_art import reading_art
 from story_art import story_art
 from app_icon import build_icons
 os.chdir(Path(__file__).parent.parent)
 read=lambda f:Path('src',f).read_text()
-modules='\n'.join(read(file) for file in ('game.js','desktop.js','calc.js','reading.js','stories.js','dialogue.js'))
+modules='\n'.join(read(file) for file in ('game.js','desktop.js','calc.js','reading.js','stories.js','dialogue.js','count.js'))
 catalog=json.loads(subprocess.check_output(['node','-e',modules+'\n'+read('catalog.js')]))
 fontpath=os.getenv('PIPA_FONT','/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf')
 def title(key,bg,t,sz,limit,offset=0,dy=-1,color=ink):
@@ -78,6 +78,9 @@ for i,book in enumerate(catalog['books']):
  title('book'+str(i),'cover'+str(i),book['title'],21,124,offset=4,dy=37)
  title('story'+str(i),'prompt',book['title'],20,208)
  del A['cover'+str(i)]
+counting()
+title('appcount','tileCount','A contar',22,156,dy=50)
+del A['tileCount']
 # Limit the artwork to the target RGB565 palette. No translucent pixels.
 def rgb565(pic):
  r,g,b,a=pic.split()
@@ -97,6 +100,7 @@ for i,(k,pic) in enumerate(A.items()):
  'por_pagina':catalog['appsPerPage'],'flechas_xywh':catalog['menuArrows'],
  'calculadora_xywh':catalog['keypad'],'lectura_xywh':catalog['readingControls'],'lecturas':catalog['lessons'],
  'portadas_xywh':catalog['covers'],'cuentos':catalog['books'],
+ 'contar_xywh':catalog['countControls'],'ejercicios':catalog['mathTasks'],
  'recursos':[{'bmp':'%03d.bmp'%i,'id':k,'w':v[2],'h':v[3]} for i,(k,v) in enumerate(manifest.items())]},ensure_ascii=False,indent=2))
 buf=io.BytesIO();atlas.crop((0,0,atlas.width,y+height)).save(buf,'PNG',optimize=True)
 build_icons()

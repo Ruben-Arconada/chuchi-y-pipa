@@ -1,132 +1,134 @@
-"""Render Spanish character voices locally with Piper and Praat. No model is shipped."""
+"""Generate takes locally, listen to them, then package the selected performances."""
+import argparse
+import json
+import os
 from pathlib import Path
-import json, os, re, subprocess, sys
+import subprocess
+
 import numpy as np
-from piper_tts import PiperVoice, SynthesisConfig
-from parselmouth import Sound
-from parselmouth.praat import call
-from scipy.signal import butter, sosfilt
+from scipy.io import wavfile
+from scipy.signal import resample_poly
 
-os.chdir(Path(__file__).resolve().parents[1])
-work=Path('output/voices')
-target=Path('voices')
-target.mkdir(exist_ok=True)
-voice=PiperVoice.load(str(work/'sharvard.onnx'))
-sr=voice.config.sample_rate
+ROOT = Path(__file__).resolve().parents[1]
+WORK = ROOT / 'output/natural'
+TAKES = WORK / 'takes'
+BANK = ROOT / 'voices'
+RATE = 24000
+# These two reference performances were created from scratch with VoiceDesign.
+SPEAKERS = [
+    ('chuchi', '¡Hola! ¿Jugamos un ratito? Soy Chuchi. Al salir de casa vi el cielo en un charco.'),
+    ('pipa', '¡Yo quiero leer un cuento contigo! Soy Pipa. Anoche, la Luna me siguió hasta casa.'),
+]
 
-def pause(seconds):
- return np.zeros(round(seconds*sr))
 
-def inflect(sound,question):
- # Shape the end of a question or the first stresses of an exclamation.
- pitch=sound.to_pitch(time_step=.01,pitch_floor=100,pitch_ceiling=550)
- voiced=pitch.xs()[pitch.selected_array['frequency']>0]
- if len(voiced)<3:return sound
- start,last=voiced[0],voiced[-1]
- if question:
-  points=[0,.25,.9,1]
-  scale=[1,.94,1.34,1.31]
-  start=max(start,last-.31)
- else:
-  points=[0,.15,.4,1]
-  scale=[.96,1.17,1.075,.93]
- obj=call(sound,'To Manipulation',.01,100,550)
- tier=call(obj,'Extract pitch tier')
- for j in range(1,call(tier,'Get number of points')+1):
-  x=call(tier,'Get time from index',j)
-  factor=np.interp((x-start)/(last-start),points,scale)
-  call(tier,'Multiply frequencies',x-.00001,x+.00001,factor)
- call([tier,obj],'Replace pitch tier')
- return call(obj,'Get resynthesis (overlap-add)')
+def script():
+    source = '\n'.join((ROOT/'src'/f'{file}.js').read_text() for file in ('reading','stories','dialogue'))
+    data = json.loads(subprocess.check_output(
+        ['node','-e',source+'\nconsole.log(JSON.stringify({lessons,books,greetings}))']))
+    lines = {}
+    for i, card in enumerate(data['lessons']):
+        word = card['word']
+        lines['word-'+word] = dict(text=word, pet=i%2)
+        lines['phrase-'+word] = dict(text=card['sentence'], pet=i%2)
+    for book in data['books']:
+        for i, page in enumerate(book['pages'],1):
+            lines[f"{book['id']}-{i}"] = dict(text=page['text'], pet=page['pet'])
+    for i, text in enumerate(data['greetings']):
+        lines[f'hello-{i}'] = dict(text=text, pet=i)
+    return lines
 
-def part(text,pet,length):
- # Punctuation and silence are independent from the text printed on the page.
- prompt=text.replace('—',' ').replace('«','').replace('»','').strip()
- lo,hi,formant,pitch,spread=[
-  (74,332,1.305,222,1.19),
-  (106,432,1.196,280,1.18)
- ][pet]
- cfg=SynthesisConfig(speaker_id=pet,length_scale=length,noise_scale=.43,noise_w_scale=.23)
- chunks=[c.audio_float_array for c in voice.synthesize(prompt,cfg)]
- x=np.concatenate([pause(.045),*chunks,pause(.08)])
- y=call(Sound(x,sr),'Change gender',lo,hi,formant,pitch,spread,1.)
- if prompt.endswith('?') or prompt.startswith('¡'):
-  y=inflect(y,prompt.endswith('?'))
- a=sosfilt(butter(2,95,fs=sr,btype='high',output='sos'),y.values[0])
- a/=max(.01,np.percentile(np.abs(a),99.8))
- return np.tanh(.78*a)*.92
 
-def render(text,pet,kind):
- parts=re.split(r'(?<=[.!?])\s+| · ',text) if kind!='word' else [text+'.']
- length={'story':1.26,'word':1.42,'phrase':1.35,'hello':1.20}[kind]
- audio=[pause(.025)]
- for idx,p in enumerate(parts):
-  if idx:audio.append(pause(.13 if kind=='hello' else .23))
-  if p in ['me','sa']:audio.append(part(p+'.',pet,1.54))
-  else:audio.append(part(p,pet,length))
- audio.append(pause(.105))
- return np.concatenate(audio)
+def prompt(key, text):
+    return (text.replace('—','').replace('«','').replace('»','')
+            .replace('me · sa','Me... sa.').strip() + ('.' if key.startswith('word-') else ''))
 
-# Hand-scored pitch (Hz) and syllable lengths for the two fixed greetings.
-# A little more time on "hola" and a rising question help distinguish the turns.
-def greeting(samples,pet):
- sound=Sound(samples,sr)
- pitch,pace=[
-  ([(.06,229),(.12,269),(.17,307),(.22,287),(.31,229),(.4,213),(.8,209),
-    (.96,229),(1.04,289),(1.1,281),(1.2,252),(1.38,227),(1.45,218),
-    (1.53,232),(1.62,213),(1.7,210),(1.8,274),(1.88,321),(1.91,310)],
-   [(0,1.52),(.36,1.55),(.41,.57),(.7,.57),(.78,1.18),(1.26,1.23),
-    (1.45,1.01),(1.61,1.22),(1.83,1.55),(1.96,1.04)]),
-  ([(.1,269),(.24,373),(.37,328),(.45,303),(.56,310),(.66,265),
-    (.77,247),(.89,315),(.95,308),(1.,300),(1.1,256),(1.16,258),
-    (1.25,297),(1.30,346),(1.36,308),(1.50,254),(1.55,256),
-    (1.66,278),(1.7,319),(1.8,274),(1.92,231)],
-   [(0,1),(.26,1.25),(.41,1.08),(.98,1.18),(1.12,1.04),
-    (1.6,1.09),(1.73,1.34),(1.96,1.05)])
- ][pet]
- man=call(sound,'To Manipulation',.01,112,496)
- for name,points in [('Pitch',pitch),('Duration',pace)]:
-  tier=call('Create '+name+'Tier','saludo',sound.xmin,sound.xmax)
-  for t,value in points:
-   call(tier,'Add point',t*sound.duration/[2.18,2.24][pet],value)
-  call([tier,man],'Replace '+name.lower()+' tier')
- out=call(man,'Get resynthesis (overlap-add)')
- out.scale_peak(.9)
- return out.values[0]
 
-def encode(key,samples):
- assert np.isfinite(samples).all()
- subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(sr),'-ac','1','-i','pipe:0',
-  '-map_metadata','-1','-c:a','libmp3lame','-b:a','64k',str(target/(key+'.mp3'))],
-  input=samples.astype('<f4').tobytes(),check=True)
- Sound(samples,sr).save(str(work/(key+'.wav')),'WAV')
- print(key,round(len(samples)/sr,2),flush=True)
+def record(lines, keys, seed):
+    os.environ['HF_HUB_OFFLINE'] = '1'
+    from mlx_audio.tts.utils import load
+    import mlx.core as mx
+    model = load(str(WORK/'base'))
+    TAKES.mkdir(exist_ok=True, parents=True)
+    for pet, (speaker, transcript) in enumerate(SPEAKERS):
+        reference = subprocess.check_output(['ffmpeg','-loglevel','error','-i',
+            str(ROOT/'src/speakers'/f'{speaker}.flac'),'-ar',str(RATE),'-ac','1','-f','f32le','pipe:1'])
+        for group, (prefix, limit) in enumerate([(('barco','cohete','tesoro'),139),
+                                                 ('phrase-',65),('word-',41),('hello-',70)]):
+            ids = [k for k in keys if k.startswith(prefix) and lines[k]['pet']==pet]
+            if not ids:
+                continue
+            mx.random.seed(seed + group + pet*13)
+            for out in model.batch_generate(
+                    texts=[prompt(key,lines[key]['text']) for key in ids],
+                    ref_audio=mx.array(np.frombuffer(reference,dtype='<f4').copy()),
+                    ref_text=transcript, lang_code='spanish', temperature=.65,
+                    top_k=34, top_p=.94, max_tokens=limit):
+                key = ids[out.sequence_idx]
+                if out.token_count >= limit-1 or out.sample_rate != RATE:
+                    raise RuntimeError(f'Revisa la duración de {key}')
+                wavfile.write(TAKES/f'{key}.wav',RATE,np.asarray(out.audio,dtype='float32'))
+                (TAKES/f'{key}.json').write_text(json.dumps(lines[key],ensure_ascii=False))
+                print(key,flush=True)
 
-source='\n'.join(Path('src',s+'.js').read_text() for s in ['reading','stories','dialogue'])
-data=json.loads(subprocess.check_output(['node','-e',source+'\nconsole.log(JSON.stringify({lessons,books,greetings}))']))
-lines={}
-for i,item in enumerate(data['lessons']):
- word=item['word']
- lines['word-'+word]=(word,i%2,'word')
- lines['phrase-'+word]=(item['sentence'],i%2,'phrase')
-for book in data['books']:
- for i,page in enumerate(book['pages']):
-  lines[book['id']+'-'+str(i+1)]=(page['text'],page['pet'],'story')
-for i,text in enumerate(data['greetings']):
- lines['hello-'+str(i)]=(text,i,'hello')
-only=set(sys.argv[1:])
-assert only<=lines.keys()
-if any(key.startswith('hello-') for key in only):
- only.update(['hello-0','hello-1'])
-catalog=json.loads((target/'lines.json').read_text()) if only else {}
-for key,(text,pet,kind) in lines.items():
- if not only or key in only:
-  samples=render(text,pet,kind)
-  if kind=='hello':samples=greeting(samples,pet)
-  encode(key,samples)
-  catalog[key]={'text':text,'pet':pet}
-if not only or any(key.startswith('hello-') for key in only):
- a,b=[Sound(str(work/f'hello-{i}.wav')).values[0] for i in [0,1]]
- encode('welcome',np.r_[a,pause(.22),b])
- catalog['welcome']={'text':' '.join(data['greetings']),'change':round(len(a)/sr+.18,3)}
-(target/'lines.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
+
+def edit(key, pet):
+    sr, samples = wavfile.read(TAKES/f'{key}.wav')
+    if sr != RATE or samples.ndim != 1:
+        raise ValueError(key)
+    y = samples.astype(float)
+    if np.issubdtype(samples.dtype,np.integer):
+        y /= np.iinfo(samples.dtype).max
+    if not np.isfinite(y).all() or np.max(abs(y)) < .001:
+        raise ValueError('Toma vacía: '+key)
+    # Trim only the outer silence. Preserve breaths, inflection and inner pauses.
+    y /= np.max(abs(y))
+    voiced = np.where(np.abs(y)>.007)[0]
+    y = y[max(0,voiced[0]-2200):voiced[-1]+3650]
+    if pet==0:
+        y = resample_poly(y,100,89)
+    size = int(RATE*.009)
+    y[:size] *= np.linspace(0,1,size)
+    y[-size:] *= np.linspace(1,0,size)
+    return np.r_[np.zeros(480), y*.87/max(abs(y)), np.zeros(1550)]
+
+
+def encode(key, samples):
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(RATE),
+        '-ac','1','-i','pipe:0','-map_metadata','-1','-c:a','libmp3lame','-b:a','80k',
+        str(BANK/(key+'.mp3'))], input=samples.astype('<f4').tobytes(),check=True)
+
+
+def accept(lines, keys):
+    catalog = json.loads((BANK/'lines.json').read_text()) if len(keys)<len(lines) else {}
+    audio = {}
+    for key in keys:
+        if json.loads((TAKES/f'{key}.json').read_text()) != lines[key]:
+            raise ValueError('Texto o personaje distinto: '+key)
+        audio[key] = edit(key,lines[key]['pet'])
+        catalog[key] = lines[key]
+    if 'hello-0' in audio:
+        a,b = audio['hello-0'],audio['hello-1']
+        audio['welcome'] = np.r_[a,np.zeros(round(.24*RATE)),b]
+        catalog['welcome'] = dict(text=' '.join(lines[f'hello-{i}']['text'] for i in [0,1]),
+                                  change=round(len(a)/RATE+.16,3))
+    for key, samples in audio.items():
+        encode(key,samples)
+    (BANK/'lines.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--accept',action='store_true',help='Use the reviewed local takes')
+    parser.add_argument('--seed',type=int,default=22)
+    parser.add_argument('ids',nargs='*')
+    args = parser.parse_args()
+    lines = script()
+    selected = args.ids or list(lines)
+    if set(selected)-lines.keys():
+        parser.error('Identificador de audio desconocido')
+    if any(key.startswith('hello-') for key in selected):
+        selected = list(dict.fromkeys([*selected,'hello-0','hello-1']))
+    if args.accept:
+        accept(lines,selected)
+    else:
+        record(lines,selected,args.seed)

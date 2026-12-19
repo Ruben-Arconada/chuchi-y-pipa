@@ -433,3 +433,30 @@ def storybook():
   im.alpha_composite(pose,(5+22*i,9))
  heart(24,36,'#ff6287')
  save('pic_foto')
+
+def counting():
+ # Wooden abacus with three rows of coloured beads.
+ raised(86,87,'tileCount','#e1cdfd','#a086d1','#f5efff')
+ new(60,51)
+ box(2,2,56,46,5,ink);box(4,4,52,42,3,'#ec895d')
+ box(4,4,52,39,3,'#ffc177');r(7,4,46,1,'#fff6bf')
+ box(8,8,44,33,1,ink);box(9,9,42,31,1,'#fff9e4')
+ for y,j,face,low in [(14,1,'#ff8aaa','#de517f'),(24,2,'#83deff','#539edc'),(34,3,'#8de6b3','#43b28d')]:
+  r(9,y-1,42,2,ink)
+  for n in range(4):
+   x=10+n*8+(8 if n>=j else 0)
+   box(x,y-5,8,10,3,ink);box(x+1,y-4,6,8,2,low)
+   box(x+1,y-4,6,6,2,face);r(x+2,y-3,2,2,white)
+ for x in (4,46):
+  box(x,45,10,5,1,ink);r(x+1,46,8,2,'#ec895d')
+ save('abacus')
+ raised(152,64,'countTray','#fffbee','#dbb584','#fffefa')
+ for key,palette in [
+  ('Answer',('#fff6c9','#eda862','#fffdef')),
+  ('Solved',('#affece','#55b598','#e8ffdd')),
+  ('Retry',('#e0d6ed','#a488bc','#fff5ff'))]:
+  raised(79,31,'count'+key,*palette)
+ raised(30,31,'countBack','#ffcf98','#ed915f','#ffecd2')
+ p([(19,5),(8,13),(8,16),(19,23),(19,18),(14,14),(19,10)],ink);save('countBack')
+ raised(30,31,'countNext','#aff2ca','#5abe97','#e9ffdd')
+ p([(10,5),(21,13),(21,16),(10,23),(10,18),(15,14),(10,10)],ink);save('countNext')

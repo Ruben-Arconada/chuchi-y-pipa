@@ -2,9 +2,9 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const source=file=>fs.readFileSync(__dirname+'/'+file+'.js','utf8');
-const {lessons,createReader,readingControls,homeZone,shortcuts,menuArrows,appsPerPage,menuPages,
+const {lessons,createReader,readingControls,homeZone,shortcuts,menuArrows,appsPerPage,menuPages,countControls,
        books,covers,createLibrary}=vm.runInNewContext(['desktop','reading','stories'].map(source).join('\n')+
- '\n({lessons,createReader,readingControls,homeZone,shortcuts,menuArrows,appsPerPage,menuPages,books,covers,createLibrary})');
+ '\n({lessons,createReader,readingControls,homeZone,shortcuts,menuArrows,appsPerPage,menuPages,countControls,books,covers,createLibrary})');
 const words=new Set(lessons.map(l=>l.word));
 assert.equal(words.size,lessons.length);
 assert.equal(createReader(null).view().word,'luna');
@@ -57,6 +57,7 @@ for(let n=0;n<menuPages;n++){
  checkZones([...menuArrows.map(a=>a[1]),...icons.map(i=>i[2])]);
 }
 checkZones([homeZone,...covers.map(c=>c[1])]);
+checkZones([homeZone,...countControls.map(c=>c[1])]);
 const lib=createLibrary({barco:-1,cohete:5,tesoro:'a'});
 for(const [i,book] of books.entries()){
  lib.open(i);
@@ -65,6 +66,7 @@ for(const [i,book] of books.entries()){
  assert.equal(lib.view(),null);
  lib.open(i);
  for(const [n,page] of book.pages.entries()){
+  if(book.id==='tesoro')assert.equal(page.pet,n%2===0?1:0,'Pipa y Chuchi alternan cada página');
   assert.ok(page.lines.length<=4&&page.lines.every(line=>line.length&&line.length<=24));
   assert.equal(lib.view().number,n);
   assert.equal(lib.view().last,n===book.pages.length-1);

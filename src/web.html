@@ -72,6 +72,56 @@ input{width:22px;height:22px;accent-color:#7850a8}
 @media(max-height:365px) and (orientation:landscape){
  nav button{font-size:11px;flex-direction:column;padding:2px;gap:3px;flex:1}
 }
+#options{display:none}
+.tools{display:contents}
+/* In touch landscape, keep the controls entirely outside the 480 × 272 canvas. */
+.compact{
+ --inset-top:env(safe-area-inset-top,0px);--inset-bottom:env(safe-area-inset-bottom,0px);
+ --inset-left:env(safe-area-inset-left,0px);--inset-right:env(safe-area-inset-right,0px);
+ --viewport:100vh;--available:calc(var(--viewport) - var(--inset-top) - var(--inset-bottom));
+ display:block;min-height:0;height:var(--viewport);overflow:hidden;
+ padding:var(--inset-top) var(--inset-right) var(--inset-bottom) var(--inset-left)
+}
+@supports(height:100dvh){.compact{--viewport:100dvh}}
+.compact main{
+ --rail:48px;display:grid;align-items:center;width:100%;height:100%;
+ grid-template-columns:minmax(0,1fr) min(100% - var(--rail),var(--available)*480/272) minmax(var(--rail),1fr);
+ grid-template-rows:100%
+}
+.compact main:has(#options[aria-expanded=true]){--rail:min(158px,40vw)}
+.compact .shell{grid-area:1 / 2;min-width:0}
+.compact .headroom:not(:has(#options[aria-expanded=true])) .shell{grid-column:1 / -1}
+.compact .tools{
+ grid-area:1 / 3;display:flex;flex-direction:column;align-items:end;gap:6px;
+ place-self:start end;width:var(--rail);max-height:100%;padding:5px 2px 6px
+}
+.compact #options{
+ display:flex;flex:none;width:44px;height:44px;padding:0;border:2px solid #553d70;
+ border-radius:16px;background:linear-gradient(#f4eaff,#c7acf6);color:#4a335e;
+ box-shadow:inset 0 2px #fff9,0 3px #8967ac;-webkit-tap-highlight-color:transparent
+}
+.compact #options:active{transform:translateY(2px);box-shadow:none}
+#options svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#options[aria-expanded=true] path:first-child,#options[aria-expanded=false] path:last-child,
+.compact #options[aria-expanded=false]~nav,.compact #options[aria-expanded=false]~#storage{display:none}
+.compact nav{
+ flex-direction:column;align-items:stretch;gap:0;margin:0;padding:3px;width:100%;min-height:0;
+ overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:18px;
+ background:#fff6e4;color:var(--ink);box-shadow:0 3px #8967ac
+}
+.compact nav button{
+ flex:none;flex-direction:row;justify-content:start;padding:7px;gap:8px;
+ min-width:0;font-size:14px;text-align:left;border-radius:12px
+}
+.compact nav button:focus-visible{outline-offset:-2px}
+.compact nav button:is(:hover,:active){background:#ecdfff;box-shadow:none}
+.compact #options:focus-visible{outline:2px solid white;outline-offset:0}
+.compact #storage{margin:0;font-size:12px}
+.compact dialog{
+ inset:var(--inset-top) var(--inset-right) var(--inset-bottom) var(--inset-left);
+ max-height:calc(var(--available) - 16px);
+ max-width:min(440px,100vw - var(--inset-left) - var(--inset-right) - 16px)
+}
 </style>
 <main>
 <section class="shell">
@@ -116,7 +166,11 @@ input{width:22px;height:22px;accent-color:#7850a8}
 <canvas id="display" width="480" height="272">Mi ordenador de Chuchi y Pipa</canvas>
 <div class="sr" id="status" role="status"></div>
 </div></div></section>
-<nav aria-label="Simulador">
+<div class="tools" id="tools">
+<button id="options" type="button" aria-label="Opciones" aria-expanded="false" aria-controls="simulator">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+<nav id="simulator" aria-label="Simulador">
 <button id="hello"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 13C-3 5.6 6.8-.5 12 6.1 17.2-.5 27 5.6 20.2 13Z"/></svg>Saludo</button>
 <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 2.5M12 17v.1"/></svg>Cómo jugar</button>
 <button id="audio" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg><span id="audioname">Sonido</span></button>
@@ -124,10 +178,13 @@ input{width:22px;height:22px;accent-color:#7850a8}
 <button id="zoom"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span id="zoomname">Ampliar</span></button>
 </nav>
 <p id="storage" hidden>Este navegador no permite guardar la partida.</p>
+</div>
 </main>
 <dialog id="helppanel" aria-labelledby="how">
 <h2 id="how">Mi ordenador</h2>
 <p>Toca la casita de la izquierda para abrir el menú. Usa las flechas de los lados para ver más aplicaciones. El jardín te espera donde lo dejaste.</p>
+<p>Al ampliar en horizontal, toca las tres rayas de la derecha para abrir <b>Opciones</b>. Desde ahí puedes cambiar el sonido o salir de la vista ampliada.</p>
+<p><b>A contar.</b> Cuenta los dibujos y toca uno de los dos números. Para sumar, cuenta los dos grupos juntos. Para restar, cuenta solo los dibujos sin tachar. Usa las flechas cuando quieras cambiar de ejercicio.</p>
 <p><b>A leer.</b> Lee la palabra y toca su dibujo. Si necesitas ayuda, toca <b>Sílabas</b> o <b>Letras</b>. Con <b>Aa</b> cambias entre mayúsculas y minúsculas. Cuando aciertes, aparecerá una frase cortita.</p>
 <p><b>Cuentos.</b> Toca una portada. Chuchi te cuenta <b>El barco</b> y su hermana Pipa te cuenta <b>Mi cohete</b>. En <b>El tesoro</b> hay una pista para ti. Puedes usar <b>Aa</b> también aquí. Cada cuento recuerda tu página. Al tocar <b>Fin</b> podrás leerlo de nuevo desde el principio.</p>
 <p>Con <b>Oír</b>, Chuchi o Pipa te leen la palabra, la frase o la página. Puedes escucharla tantas veces como quieras. Con la flecha vuelves atrás. Toca <b>Siguiente</b> cuando quieras avanzar.</p>
