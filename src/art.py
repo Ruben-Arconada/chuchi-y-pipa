@@ -278,14 +278,14 @@ def extras():
   r(a+3,y+4,3,2,'#ffafbb')
  save('embrace')
 
+def raised(w,h,key,face,edge,highlight):
+ new(w,h)
+ box(0,0,w,h,7,ink);box(1,1,w-2,h-2,6,edge)
+ box(1,1,w-2,h-5,6,highlight);box(2,3,w-4,h-7,5,face)
+ r(4,2,6,1,white)
+ save(key)
+
 def desktop():
- # All extra assets follow the existing game sprites, preserving their IDs.
- def raised(w,h,key,face,edge,highlight):
-  new(w,h)
-  box(0,0,w,h,7,ink);box(1,1,w-2,h-2,6,edge)
-  box(1,1,w-2,h-5,6,highlight);box(2,3,w-4,h-7,5,face)
-  r(4,2,6,1,white)
-  save(key)
  rose=('#ffbed4','#de78a4','#ffe6f3')
  blue=('#a4e7ff','#5bb6d7','#e3ffff')
  yellow=('#ffe2a5','#ea9363','#fff6cf')
@@ -300,7 +300,7 @@ def desktop():
  box(9,12,4,5,1,ink);r(10,13,2,4,'#e56a87')
  r(7,12,1,2,'#83cef1');r(14,12,1,2,'#83cef1')
  save('house')
- raised(98,89,'tileGame',*rose);raised(98,89,'tileCalc',*blue)
+ raised(86,87,'tileGame',*rose);raised(86,87,'tileCalc',*blue)
  # A pocket calculator icon.
  new(40,50)
  box(1,0,38,50,6,ink);box(3,2,34,46,5,'#9475c8');box(3,2,34,43,5,'#ecd7ff')
@@ -327,3 +327,109 @@ def desktop():
  d2=ImageDraw.Draw(assets['erase'])
  d2.line([(29,20),(39,10),(58,10),(58,30),(39,30),(29,20)],fill=ink,width=3,joint='curve')
  for i in (-1,1):d2.line([(47+i*4,16),(47-i*4,24)],fill=ink,width=3)
+
+def bookshelf():
+ rose=('#ffc4da','#dc7aa1','#fff1f8')
+ ice=('#abebff','#65b2dd','#ebfcff')
+ mint=('#adf3c8','#5abe97','#e9ffdd')
+ honey=('#ffe2a5','#ea9363','#fff6cf')
+ ivory=('#fffbeb','#dfb786','#fffefa')
+ lilac=('#e2d3ff','#a086d1','#f5efff')
+ raised(86,87,'tileRead',*mint)
+ raised(25,33,'menuArrow',*honey)
+ p([(6,7),(11,6),(21,15),(21,17),(11,26),(6,25),(6,21),(12,16),(6,11)],ink)
+ p([(8,8),(10,8),(19,16),(10,24),(8,24),(8,22),(14,16),(8,10)],'#ff7794')
+ save('menuArrow')
+ assets['menuBack']=assets['menuArrow'].transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+ # Open storybook, pink cloth binding and ribbon.
+ new(63,49)
+ for mirror in (False,True):
+  def page(points,c):p([(62-x if mirror else x,y) for x,y in points],c)
+  page([(31,10),(15,5),(2,6),(0,9),(0,41),(2,43),(19,43),(28,47),(31,47)],ink)
+  page([(31,12),(15,7),(2,9),(2,41),(19,41),(28,45),(31,45)],'#ff819e')
+  page([(31,10),(20,4),(12,3),(4,4),(4,39),(19,39),(30,43),(31,43)],ink)
+  page([(30,12),(20,6),(11,5),(6,6),(6,37),(19,37),(30,41)],'#ffe1b4')
+  page([(30,11),(20,6),(11,5),(6,6),(6,34),(19,34),(30,38)],'#fffbe6')
+  for y in (26,30):
+   page([(10,y),(18,y),(25,y+2),(25,y+3),(18,y+1),(10,y+1)],'#b398bb')
+ heart(10,10,'#ee5580',2);r(13,12,3,2,white)
+ o(40,11,11,11,'#ffb03d');o(41,12,9,9,'#ffde52')
+ for x,y in [(38,15),(52,15),(44,8),(44,22)]:r(x,y,2,2,'#ef9352')
+ p([(40,34),(47,33),(47,48),(43,45),(40,48)],ink)
+ p([(41,35),(46,34),(46,45),(43,43),(41,45)],'#fa5c7f')
+ save('storyBook')
+ # Bright two-choice activity, with one large plain reading area.
+ new(240,136)
+ for i,c in enumerate(('#89d8ff','#a6e5ff','#bdefff','#dcf6ff')):r(0,20*i,240,136,c)
+ for x,y in ((-3,35),(199,31),(94,76)):
+  for xx,yy,w in ((0,6,16),(9,2,19),(22,0,20),(35,5,16)):o(x+xx,y+yy,w,13,'#fffefa')
+  box(x+3,y+10,45,9,4,'#fffefa')
+ for x in range(240):
+  y=int(88+5*sin(x/25))
+  r(x,y,1,136,'#83cea2');r(x,y+3,1,136,'#cff19c');r(x,y+9,1,136,'#a9df83')
+ for x,y in [(5,93),(18,100),(223,91),(231,104),(113,105),(127,99),(11,108)]:
+  daisy(x,y,white if x%2 else '#ffb8d5')
+ for x,y in [(35,9),(202,19),(9,61),(229,57),(22,24),(217,28)]:
+  r(x-1,y,3,1,white);r(x,y-1,1,3,white)
+ box(43,2,154,29,8,ink);box(44,3,152,26,7,'#fffbea')
+ save('readSky')
+ raised(31,23,'caseButton',*lilac)
+ raised(87,57,'choice',*ivory)
+ raised(87,57,'found',*mint)
+ raised(65,25,'splitButton',*rose)
+ raised(27,25,'readBack',*honey)
+ p([(18,4),(6,12),(18,20),(18,15),(12,12),(18,9)],ink);save('readBack')
+ raised(78,25,'nextButton',*mint)
+ p([(64,5),(74,12),(64,19),(64,15),(69,12),(64,9)],ink);save('nextButton')
+ raised(55,25,'listenButton',*ice)
+ assets['silentButton']=assets['listenButton'].copy()
+ r(8,10,4,5,ink);p([(10,11),(16,6),(16,18),(10,14)],ink)
+ d.arc((12,8,20,16),-54,54,fill=ink,width=2)
+ d.arc((10,5,24,19),-48,48,fill=ink,width=2)
+ save('listenButton')
+
+def storybook():
+ rose=('#ffc4da','#dc7aa1','#fff1f8')
+ ice=('#abebff','#65b2dd','#ebfcff')
+ mint=('#adf3c8','#5abe97','#e9ffdd')
+ honey=('#ffe2a5','#ea9363','#fff6cf')
+ lilac=('#e2d3ff','#a086d1','#f5efff')
+ raised(86,87,'tileStories',*honey)
+ raised(31,32,'bigBlock',*rose)
+ raised(28,28,'littleBlock',*honey)
+ raised(65,25,'shelfButton',*rose)
+ raised(78,25,'endButton',*mint)
+ heart(53,8,'#e94d82');save('endButton')
+ # Three covers, each with a small cloth spine and a tab at the top.
+ for i,palette in enumerate([ice,rose,lilac]):
+  main,edge,lit=palette
+  raised(74,102,'cover'+str(i),*palette)
+  r(4,3,2,94,edge);r(6,3,1,94,lit)
+  box(11,10,57,51,6,edge);box(11,9,57,50,6,'#fffbed')
+  box(14,79,51,13,6,lit)
+  p([(51,1),(60,1),(60,17),(56,14),(51,17)],ink)
+  p([(52,1),(59,1),(59,15),(56,12),(52,15)],'#ff668b')
+  save('cover'+str(i))
+ new(234,77)
+ box(0,0,234,77,8,ink);box(1,1,232,75,7,'#cea16d')
+ box(1,1,232,73,7,'#fffced')
+ box(4,4,50,66,5,'#ffedcd')
+ for y in range(7,70,5):r(57,y,1,3,'#e5bf89')
+ save('bookPage')
+ # A small golden key and a keepsake photo for the treasure hunt.
+ new(56,46)
+ for width,c in ((11,ink),(7,'#fbad30'),(4,'#ffe870')):
+  d.line([(19,16),(43,38)],fill=c,width=width)
+  d.line([(35,29),(40,23)],fill=c,width=width)
+  d.line([(41,35),(47,29)],fill=c,width=width)
+ o(4,2,28,28,ink);o(6,4,24,24,'#ffb331');o(6,4,22,22,'#ffdf55')
+ o(11,9,14,14,ink);o(13,11,10,10,'#ffedcd')
+ r(9,9,2,3,white);r(12,7,5,2,white)
+ save('pic_llave')
+ new(56,46)
+ box(1,1,54,44,3,ink);box(3,3,50,40,1,white);r(5,5,46,30,'#a8e8fd');r(5,29,46,6,'#97e384')
+ for i in range(2):
+  pose=assets[str(i)+'joy'].resize((24,26),0)
+  im.alpha_composite(pose,(5+22*i,9))
+ heart(24,36,'#ff6287')
+ save('pic_foto')

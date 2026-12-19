@@ -48,20 +48,61 @@
       "game",
       "Chuchi y Pipa",
       [
-        32,
-        62,
-        196,
-        178
+        58,
+        60,
+        172,
+        174
       ]
     ],
     [
       "calc",
       "Calculadora",
       [
-        252,
-        62,
-        196,
-        178
+        250,
+        60,
+        172,
+        174
+      ]
+    ],
+    [
+      "read",
+      "A leer",
+      [
+        58,
+        60,
+        172,
+        174
+      ]
+    ],
+    [
+      "stories",
+      "Cuentos",
+      [
+        250,
+        60,
+        172,
+        174
+      ]
+    ]
+  ],
+  "por_pagina": 2,
+  "flechas_xywh": [
+    [
+      "Aplicaciones anteriores",
+      [
+        2,
+        109,
+        52,
+        76
+      ]
+    ],
+    [
+      "Más aplicaciones",
+      [
+        426,
+        109,
+        52,
+        76
       ]
     ]
   ],
@@ -228,6 +269,454 @@
         46
       ]
     ]
+  ],
+  "lectura_xywh": [
+    [
+      "case",
+      [
+        416,
+        2,
+        62,
+        50
+      ]
+    ],
+    [
+      "left",
+      [
+        52,
+        94,
+        174,
+        114
+      ]
+    ],
+    [
+      "right",
+      [
+        254,
+        94,
+        174,
+        114
+      ]
+    ],
+    [
+      "back",
+      [
+        6,
+        216,
+        54,
+        50
+      ]
+    ],
+    [
+      "split",
+      [
+        66,
+        216,
+        130,
+        50
+      ]
+    ],
+    [
+      "listen",
+      [
+        202,
+        216,
+        110,
+        50
+      ]
+    ],
+    [
+      "next",
+      [
+        318,
+        216,
+        156,
+        50
+      ]
+    ]
+  ],
+  "lecturas": [
+    {
+      "word": "luna",
+      "parts": [
+        "lu",
+        "na"
+      ],
+      "sentence": "Sale la luna."
+    },
+    {
+      "word": "casa",
+      "parts": [
+        "ca",
+        "sa"
+      ],
+      "sentence": "Es mi casa."
+    },
+    {
+      "word": "pato",
+      "parts": [
+        "pa",
+        "to"
+      ],
+      "sentence": "El pato nada."
+    },
+    {
+      "word": "mesa",
+      "parts": [
+        "me",
+        "sa"
+      ],
+      "sentence": "Veo una mesa."
+    },
+    {
+      "word": "gato",
+      "parts": [
+        "ga",
+        "to"
+      ],
+      "sentence": "El gato salta."
+    },
+    {
+      "word": "sopa",
+      "parts": [
+        "so",
+        "pa"
+      ],
+      "sentence": "La sopa está rica."
+    },
+    {
+      "word": "mano",
+      "parts": [
+        "ma",
+        "no"
+      ],
+      "sentence": "Dame la mano."
+    },
+    {
+      "word": "rana",
+      "parts": [
+        "ra",
+        "na"
+      ],
+      "sentence": "La rana salta."
+    },
+    {
+      "word": "nube",
+      "parts": [
+        "nu",
+        "be"
+      ],
+      "sentence": "Veo una nube."
+    },
+    {
+      "word": "foca",
+      "parts": [
+        "fo",
+        "ca"
+      ],
+      "sentence": "La foca nada."
+    },
+    {
+      "word": "pera",
+      "parts": [
+        "pe",
+        "ra"
+      ],
+      "sentence": "Pipa come una pera."
+    },
+    {
+      "word": "mapa",
+      "parts": [
+        "ma",
+        "pa"
+      ],
+      "sentence": "Chuchi mira el mapa."
+    },
+    {
+      "word": "sol",
+      "parts": [
+        "sol"
+      ],
+      "sentence": "Sale el sol."
+    },
+    {
+      "word": "pan",
+      "parts": [
+        "pan"
+      ],
+      "sentence": "Pipa come pan."
+    },
+    {
+      "word": "pez",
+      "parts": [
+        "pez"
+      ],
+      "sentence": "El pez nada."
+    },
+    {
+      "word": "pelota",
+      "parts": [
+        "pe",
+        "lo",
+        "ta"
+      ],
+      "sentence": "La pelota bota."
+    },
+    {
+      "word": "tomate",
+      "parts": [
+        "to",
+        "ma",
+        "te"
+      ],
+      "sentence": "El tomate es rojo."
+    },
+    {
+      "word": "zapato",
+      "parts": [
+        "za",
+        "pa",
+        "to"
+      ],
+      "sentence": "Me ato el zapato."
+    }
+  ],
+  "portadas_xywh": [
+    [
+      "El barco",
+      [
+        8,
+        57,
+        148,
+        204
+      ]
+    ],
+    [
+      "Mi cohete",
+      [
+        166,
+        57,
+        148,
+        204
+      ]
+    ],
+    [
+      "El tesoro",
+      [
+        324,
+        57,
+        148,
+        204
+      ]
+    ]
+  ],
+  "cuentos": [
+    {
+      "id": "barco",
+      "title": "El barco",
+      "cover": "barco",
+      "pages": [
+        {
+          "picture": "charco",
+          "pet": 0,
+          "lines": [
+            "Soy Chuchi.",
+            "Mi hermana Pipa y yo",
+            "vemos un charco."
+          ],
+          "text": "Soy Chuchi. Mi hermana Pipa y yo vemos un charco."
+        },
+        {
+          "picture": "barco",
+          "pet": 0,
+          "lines": [
+            "Hago un barco de papel.",
+            "Pipa sopla fuerte",
+            "y el barco se va."
+          ],
+          "text": "Hago un barco de papel. Pipa sopla fuerte y el barco se va."
+        },
+        {
+          "picture": "pato",
+          "pet": 0,
+          "lines": [
+            "¡Cuac! Un patito",
+            "sube a bordo.",
+            "¡Ya tenemos capitán!"
+          ],
+          "text": "¡Cuac! Un patito sube a bordo. ¡Ya tenemos capitán!"
+        }
+      ]
+    },
+    {
+      "id": "cohete",
+      "title": "Mi cohete",
+      "cover": "cohete",
+      "pages": [
+        {
+          "picture": "caja",
+          "pet": 1,
+          "lines": [
+            "Soy Pipa.",
+            "Mi hermano Chuchi",
+            "me trae una caja."
+          ],
+          "text": "Soy Pipa. Mi hermano Chuchi me trae una caja."
+        },
+        {
+          "picture": "cohete",
+          "pet": 1,
+          "lines": [
+            "Le pinto una ventana",
+            "y dos estrellas.",
+            "¡Ya tengo un cohete!"
+          ],
+          "text": "Le pinto una ventana y dos estrellas. ¡Ya tengo un cohete!"
+        },
+        {
+          "picture": "luna",
+          "pet": 1,
+          "lines": [
+            "¡Tres, dos, uno!",
+            "¡A la Luna!",
+            "Toc, toc… ¿Quién llama",
+            "a la puerta?"
+          ],
+          "text": "¡Tres, dos, uno! ¡A la Luna! Toc, toc… ¿Quién llama a la puerta?"
+        },
+        {
+          "picture": "pera",
+          "pet": 1,
+          "lines": [
+            "¡Es Chuchi!",
+            "Trae dos peras.",
+            "¡Vamos a merendar",
+            "en la Luna!"
+          ],
+          "text": "¡Es Chuchi! Trae dos peras. ¡Vamos a merendar en la Luna!"
+        }
+      ]
+    },
+    {
+      "id": "tesoro",
+      "title": "El tesoro",
+      "cover": "cofre",
+      "pages": [
+        {
+          "picture": "mapa",
+          "pet": 1,
+          "lines": [
+            "Una mañana, Pipa vio",
+            "un mapa en el jardín.",
+            "Corrió a enseñárselo",
+            "a su hermano."
+          ],
+          "text": "Una mañana, Pipa vio un mapa en el jardín. Corrió a enseñárselo a su hermano."
+        },
+        {
+          "picture": "rana",
+          "pet": 0,
+          "lines": [
+            "Chuchi leyó en voz alta.",
+            "«Da tres saltos",
+            "como una rana»."
+          ],
+          "text": "Chuchi leyó en voz alta. «Da tres saltos como una rana»."
+        },
+        {
+          "picture": "rana",
+          "pet": 2,
+          "lines": [
+            "—¡Uno, dos y tres!",
+            "Al caer, Pipa oyó",
+            "un ruido. ¡Clin!"
+          ],
+          "text": "—¡Uno, dos y tres! Al caer, Pipa oyó un ruido. ¡Clin!"
+        },
+        {
+          "picture": "llave",
+          "pet": 1,
+          "lines": [
+            "Entre las hojas",
+            "brillaba una llave.",
+            "¿Qué podría abrir?"
+          ],
+          "text": "Entre las hojas brillaba una llave. ¿Qué podría abrir?"
+        },
+        {
+          "picture": "mapa",
+          "pet": 0,
+          "lines": [
+            "Detrás del mapa,",
+            "Chuchi vio dos sílabas.",
+            "¿Las juntas?",
+            "me · sa"
+          ],
+          "text": "Detrás del mapa, Chuchi vio dos sílabas. ¿Las juntas? me · sa"
+        },
+        {
+          "picture": "mesa",
+          "pet": 2,
+          "lines": [
+            "—¡Mesa! —dijo Pipa.",
+            "Los dos corrieron",
+            "a la cocina."
+          ],
+          "text": "—¡Mesa! —dijo Pipa. Los dos corrieron a la cocina."
+        },
+        {
+          "picture": "cofre",
+          "pet": 1,
+          "lines": [
+            "Pipa levantó el mantel.",
+            "¡Había un cofre",
+            "bajo la mesa!"
+          ],
+          "text": "Pipa levantó el mantel. ¡Había un cofre bajo la mesa!"
+        },
+        {
+          "picture": "cofre",
+          "pet": 2,
+          "lines": [
+            "Pipa giró la llave.",
+            "Chuchi abrió la tapa",
+            "muy despacio…"
+          ],
+          "text": "Pipa giró la llave. Chuchi abrió la tapa muy despacio…"
+        },
+        {
+          "picture": "tesoro",
+          "pet": 2,
+          "lines": [
+            "Dentro había una foto",
+            "de los dos de bebés",
+            "y una nota de mamá."
+          ],
+          "text": "Dentro había una foto de los dos de bebés y una nota de mamá."
+        },
+        {
+          "picture": "foto",
+          "pet": 2,
+          "lines": [
+            "«Chuchi y Pipa,",
+            "mis dos tesoros.",
+            "Con amor, mamá»."
+          ],
+          "text": "«Chuchi y Pipa, mis dos tesoros. Con amor, mamá»."
+        },
+        {
+          "picture": "mapa",
+          "pet": 2,
+          "lines": [
+            "Los dos dibujaron",
+            "otro mapa esa tarde.",
+            "¡Esta vez le tocaba",
+            "a mamá!"
+          ],
+          "text": "Los dos dibujaron otro mapa esa tarde. ¡Esta vez le tocaba a mamá!"
+        }
+      ]
+    }
   ],
   "recursos": [
     {
@@ -1541,14 +2030,14 @@
     {
       "bmp": "218.bmp",
       "id": "appgame",
-      "w": 196,
-      "h": 178
+      "w": 172,
+      "h": 174
     },
     {
       "bmp": "219.bmp",
       "id": "appcalc",
-      "w": 196,
-      "h": 178
+      "w": 172,
+      "h": 174
     },
     {
       "bmp": "220.bmp",
@@ -1651,6 +2140,336 @@
       "id": "key+",
       "w": 88,
       "h": 46
+    },
+    {
+      "bmp": "237.bmp",
+      "id": "menuArrow",
+      "w": 50,
+      "h": 66
+    },
+    {
+      "bmp": "238.bmp",
+      "id": "menuBack",
+      "w": 50,
+      "h": 66
+    },
+    {
+      "bmp": "239.bmp",
+      "id": "storyBook",
+      "w": 126,
+      "h": 98
+    },
+    {
+      "bmp": "240.bmp",
+      "id": "readSky",
+      "w": 480,
+      "h": 272
+    },
+    {
+      "bmp": "241.bmp",
+      "id": "choice",
+      "w": 174,
+      "h": 114
+    },
+    {
+      "bmp": "242.bmp",
+      "id": "found",
+      "w": 174,
+      "h": 114
+    },
+    {
+      "bmp": "243.bmp",
+      "id": "readBack",
+      "w": 54,
+      "h": 50
+    },
+    {
+      "bmp": "244.bmp",
+      "id": "appread",
+      "w": 172,
+      "h": 174
+    },
+    {
+      "bmp": "245.bmp",
+      "id": "readSílabas",
+      "w": 130,
+      "h": 50
+    },
+    {
+      "bmp": "246.bmp",
+      "id": "readJuntar",
+      "w": 130,
+      "h": 50
+    },
+    {
+      "bmp": "247.bmp",
+      "id": "readLetras",
+      "w": 130,
+      "h": 50
+    },
+    {
+      "bmp": "248.bmp",
+      "id": "readAa",
+      "w": 62,
+      "h": 46
+    },
+    {
+      "bmp": "249.bmp",
+      "id": "readNext",
+      "w": 156,
+      "h": 50
+    },
+    {
+      "bmp": "250.bmp",
+      "id": "readListen",
+      "w": 110,
+      "h": 50
+    },
+    {
+      "bmp": "251.bmp",
+      "id": "readMuted",
+      "w": 110,
+      "h": 50
+    },
+    {
+      "bmp": "252.bmp",
+      "id": "readNoVoice",
+      "w": 110,
+      "h": 50
+    },
+    {
+      "bmp": "253.bmp",
+      "id": "pic_luna",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "254.bmp",
+      "id": "pic_casa",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "255.bmp",
+      "id": "pic_pato",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "256.bmp",
+      "id": "pic_mesa",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "257.bmp",
+      "id": "pic_gato",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "258.bmp",
+      "id": "pic_sopa",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "259.bmp",
+      "id": "pic_mano",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "260.bmp",
+      "id": "pic_rana",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "261.bmp",
+      "id": "pic_nube",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "262.bmp",
+      "id": "pic_foca",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "263.bmp",
+      "id": "pic_pera",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "264.bmp",
+      "id": "pic_mapa",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "265.bmp",
+      "id": "pic_sol",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "266.bmp",
+      "id": "pic_pan",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "267.bmp",
+      "id": "pic_pez",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "268.bmp",
+      "id": "pic_pelota",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "269.bmp",
+      "id": "pic_tomate",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "270.bmp",
+      "id": "pic_zapato",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "271.bmp",
+      "id": "bookPage",
+      "w": 468,
+      "h": 154
+    },
+    {
+      "bmp": "272.bmp",
+      "id": "pic_llave",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "273.bmp",
+      "id": "pic_foto",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "274.bmp",
+      "id": "appstories",
+      "w": 172,
+      "h": 174
+    },
+    {
+      "bmp": "275.bmp",
+      "id": "letterA",
+      "w": 62,
+      "h": 64
+    },
+    {
+      "bmp": "276.bmp",
+      "id": "lettera",
+      "w": 56,
+      "h": 56
+    },
+    {
+      "bmp": "277.bmp",
+      "id": "shelf",
+      "w": 130,
+      "h": 50
+    },
+    {
+      "bmp": "278.bmp",
+      "id": "end",
+      "w": 156,
+      "h": 50
+    },
+    {
+      "bmp": "279.bmp",
+      "id": "libraryTitle",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "280.bmp",
+      "id": "pic_charco",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "281.bmp",
+      "id": "pic_barco",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "282.bmp",
+      "id": "pic_caja",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "283.bmp",
+      "id": "pic_cohete",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "284.bmp",
+      "id": "pic_cofre",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "285.bmp",
+      "id": "pic_tesoro",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "286.bmp",
+      "id": "book0",
+      "w": 148,
+      "h": 204
+    },
+    {
+      "bmp": "287.bmp",
+      "id": "story0",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "288.bmp",
+      "id": "book1",
+      "w": 148,
+      "h": 204
+    },
+    {
+      "bmp": "289.bmp",
+      "id": "story1",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "290.bmp",
+      "id": "book2",
+      "w": 148,
+      "h": 204
+    },
+    {
+      "bmp": "291.bmp",
+      "id": "story2",
+      "w": 230,
+      "h": 32
     }
   ]
 }

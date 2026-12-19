@@ -97,14 +97,33 @@ function drawGarden(p,t,home,garden,done,happy){
  }
 }
 const calc=createCalculator();
-let app='game';
-const homeKey=zones.length, firstApp=homeKey+1, firstDigit=firstApp+shortcuts.length;
-const rects=[...zones,homeZone,...shortcuts.map(e=>e[2]),...keypad.map(e=>e[1])];
-const appNames={game:'El jardín de los dos',menu:'Mi ordenador',calc:'Calculadora'};
+let app='game',menuPage=0;
+const homeKey=zones.length, firstApp=homeKey+1, firstArrow=firstApp+shortcuts.length;
+const firstDigit=firstArrow+menuArrows.length,firstRead=firstDigit+keypad.length;
+const firstCover=firstRead+readingControls.length;
+const rects=[...zones,homeZone,...shortcuts.map(e=>e[2]),...menuArrows.map(e=>e[1]),
+ ...keypad.map(e=>e[1]),...readingControls.map(e=>e[1]),...covers.map(e=>e[1])];
+const appNames={game:'El jardín de los dos',menu:'Mi ordenador',calc:'Calculadora',read:'A leer',stories:'Cuentos'};
+const readingKey='chuchi.pipa.lectura.v1';
+const storyKey='chuchi.pipa.cuentos.v1';
+let preferences,bookmarks;
+try{preferences=JSON.parse(localStorage.getItem(readingKey))}catch{}
+try{bookmarks=JSON.parse(localStorage.getItem(storyKey))}catch{}
+const reader=createReader(preferences);
+const library=createLibrary(bookmarks);
+const readingApp=()=>app==='read'||app==='stories';
+const onPage=i=>Math.floor(i/appsPerPage)===menuPage;
 function visible(k){
  if(k===homeKey)return app!=='menu';
  if(k<homeKey)return app==='game';
- return k<firstDigit?app==='menu':app==='calc'
+ if(k<firstArrow)return app==='menu'&&onPage(k-firstApp);
+ if(k<firstDigit)return app==='menu'&&menuPages>1;
+ if(k<firstRead)return app==='calc';
+ if(k>=firstCover)return app==='stories'&&!library.view();
+ const key=readingControls[k-firstRead][0];
+ if(app==='stories')return !!library.view()&&!['left','right'].includes(key);
+ if(app!=='read')return false;
+ return !['left','right'].includes(key)||!reader.view().solved
 }
 function available(k){
  return k>=0 && k<rects.length && visible(k) && (k>=homeKey||enabled(s,k))
@@ -116,11 +135,188 @@ function miniature(id,x,y,w,h){
 function drawMenu(){
  draw('meadow',0,0);
  draw('menuTitle',125,14);draw('star',100,21);draw('star',364,21);
- for(const [i,[name,,[x,y]]] of shortcuts.entries())draw('app'+name,x,y+offset(firstApp+i));
- const top=offset(firstApp),other=offset(firstApp+1);
- miniature('0wave',41,82+top,90,96);miniature('1joy',122,82+top,90,96);
- draw('small',118,80+top);
- draw('pocket',310,78+other);draw('star',282,93+other);draw('star',398,132+other)
+ const names=[];
+ for(const [i,[name,label,[x,top]]] of shortcuts.entries()){
+  if(!onPage(i))continue;
+  const y=top+offset(firstApp+i);
+  names.push(label);
+  draw('app'+name,x,y);
+  if(name==='game'){
+   miniature('0wave',x+5,y+22,84,89);miniature('1joy',x+82,y+22,84,89);
+   draw('small',x+73,y+13)
+  }else if(name==='calc'){
+   draw('pocket',x+46,y+13);draw('star',x+18,y+28);draw('star',x+134,y+70)
+  }else if(name==='read'){
+   draw('letterA',x+31,y+23);draw('lettera',x+87,y+48);
+   draw('star',x+114,y+22);draw('star',x+14,y+78)
+  }else if(name==='stories'){
+   draw('storyBook',x+23,y+16);
+   draw('small',x+76,y+8);draw('star',x+8,y+66);draw('star',x+144,y+26)
+  }
+  if(names.length===1&&i===shortcuts.length-1){
+   miniature('0wave',56,102,96,102);miniature('1joy',330,101,96,102)
+  }
+ }
+ if(menuPages>1){
+  draw('menuBack',3,114+offset(firstArrow));draw('menuArrow',427,114+offset(firstArrow+1));
+  for(let n=0;n<menuPages;n++){
+   const x=240+(n-(menuPages-1)/2)*23;
+   ctx.fillStyle='#503550';ctx.beginPath();ctx.arc(x,251,7,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle=n===menuPage?'#fe7098':'#fff9e2';ctx.beginPath();ctx.arc(x,251,5,0,Math.PI*2);ctx.fill()
+  }
+ }
+ return 'Mi ordenador. Página '+(menuPage+1)+' de '+menuPages+'. '+names.join('. ')
+}
+
+// Only fixed passages from the game are sent to the browser's optional voice.
+let speech=null,voiceHint='';
+function stopReading(){
+ if(speech){
+  speech.onerror=speech.onend=null;
+  speech=null;
+  window.speechSynthesis.cancel()
+ }
+ voiceHint=''
+}
+function readAloud(){
+ stopReading();
+ if(mute){voiceHint='Activa el sonido';return}
+ const synth=window.speechSynthesis;
+ const unavailable=()=>{
+  speech=null;voiceHint='Sin voz en español';
+  if(readingApp())render()
+ };
+ if(!synth||!window.SpeechSynthesisUtterance)return unavailable();
+ const state=reader.view();
+ const voices=synth.getVoices();
+ const spanish=voices.filter(v=>/^es([-_]|$)/i.test(v.lang));
+ if(voices.length&&!spanish.length)return unavailable();
+ const voice=spanish.find(v=>v.localService&&v.lang==='es-ES')||
+             spanish.find(v=>v.localService)||spanish.find(v=>v.lang==='es-ES')||spanish[0];
+ const text=app==='stories'?library.view().page.text:(state.solved?state.sentence:state.word);
+ const utterance=new SpeechSynthesisUtterance(text.replaceAll(' · ',', '));
+ utterance.lang=voice?.lang||'es-ES';
+ if(voice)utterance.voice=voice;
+ utterance.rate=.78;
+ utterance.onerror=()=>{if(speech===utterance)unavailable()};
+ utterance.onend=()=>{if(speech===utterance)speech=null};
+ speech=utterance;
+ try{synth.speak(utterance)}catch{unavailable()}
+}
+function useReader(key){
+ if(key==='listen'){readAloud();return render()}
+ stopReading();
+ if(app==='stories'&&key!=='case'){
+  if(key==='split')library.close();
+  else library.move(key==='next'?1:-1);
+  try{localStorage.setItem(storyKey,JSON.stringify(library.marks))}catch{}
+  play('ding');return render()
+ }
+ play(reader.press(key));
+ const {word,upper,split}=reader.view();
+ try{localStorage.setItem(readingKey,JSON.stringify({word,upper,split}))}catch{}
+ render()
+}
+function readingLabel(key){
+ const {choices,toggle,upper,solved}=reader.view();
+ if(app==='stories')return {case:upper?'Usar minúsculas':'Usar mayúsculas',
+   back:library.view().number?'Página anterior':'Volver a los cuentos',split:'Mis cuentos',
+   listen:'Oír la página',next:library.view().last?'Fin':'Página siguiente'}[key];
+ return {case:upper?'Usar minúsculas':'Usar mayúsculas',left:choices[0],right:choices[1],
+   back:'Palabra anterior',split:toggle,listen:solved?'Oír la frase':'Oír la palabra',next:'Siguiente palabra'}[key]
+}
+const font=size=>'bold '+size+'px "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif';
+function control(name,id){
+ const n=readingControls.findIndex(([key])=>key===name);
+ const [x,y]=readingControls[n][1];draw(id,x,y+offset(firstRead+n))
+}
+function drawControls(middle,next){
+ control('case','readAa');control('back','readBack');control('split',middle);
+ control('listen',voiceHint?(mute?'readMuted':'readNoVoice'):'readListen');
+ control('next',next);
+}
+function drawReading(){
+ const {word,chunks,prompt,index,choices,solved,toggle}=reader.view();
+ draw('readSky',0,0);
+ drawControls('read'+toggle,'readNext');
+ ctx.save();
+ ctx.textBaseline='middle';ctx.textAlign='center';ctx.font=font(40);
+ const gap=21;
+ const widths=chunks.map(part=>ctx.measureText(part).width);
+ const total=widths.reduce((a,b)=>a+b)+(chunks.length-1)*gap;
+ ctx.save();ctx.translate(240,31);ctx.scale(Math.min(1,282/total),1);
+ let x=-total/2;
+ chunks.forEach((part,i)=>{
+   ctx.fillStyle=chunks.length===1?'#452e49':['#84306a','#195c85','#84306a'][i];
+   ctx.fillText(part,x+widths[i]/2,0);
+   x+=widths[i]+gap;
+   if(i<chunks.length-1){
+    ctx.fillStyle='#98688c';ctx.beginPath();ctx.arc(x-gap/2,1,3,0,Math.PI*2);ctx.fill()
+   }
+ });
+ ctx.restore();
+ ctx.fillStyle='#402e50';ctx.font=font(15);
+ ctx.fillText((index+1)+'/'+lessons.length,447,79,49);
+ ctx.font=font(solved?23:19);
+ ctx.fillText(prompt,240,77,357);
+ ctx.restore();
+ if(solved){
+  draw('found',153,94);draw('pic_'+word,184,101);
+  miniature('0joy',24,91,112,119);miniature('1joy',343,91,112,119);
+  draw('small',119,101);draw('small',337,97);draw('star',22,129);draw('star',440,125)
+ }else{
+  for(const [i,name] of ['left','right'].entries()){
+   const [x,y]=readingControls[i+1][1];
+   control(name,'choice');
+   draw('pic_'+choices[i],x+31,y+7+offset(firstRead+i+1))
+  }
+ }
+ return chunks.join(' · ')+'. '+(solved?'¡Muy bien! ':'')+prompt+(voiceHint?' '+voiceHint:'')
+}
+function drawStories(){
+ const current=library.view();
+ if(!current){
+  draw('meadow',0,0);draw('libraryTitle',125,10);draw('star',100,17);draw('star',364,17);
+  ctx.save();ctx.fillStyle='#452e49';ctx.textBaseline='middle';ctx.textAlign='center';ctx.font=font(16);
+  for(const [i,{id,cover,pages}] of books.entries()){
+   const [x,top]=covers[i][1],y=top+offset(firstCover+i);
+   draw('book'+i,x,y);miniature('pic_'+cover,x+27,y+30,104,86);
+   const mark=library.marks[id];
+   ctx.fillText(mark?'Pág. '+(mark+1)+' de '+pages.length:pages.length+' páginas',x+79,y+171,95)
+  }
+  ctx.restore();
+  return 'Mis cuentos. '+books.map(b=>b.title).join('. ')
+ }
+ const {book,number,page,last}=current;
+ const lines=reader.view().upper?page.lines.map(line=>line.toUpperCase()):page.lines;
+ draw('meadow',0,0);
+ miniature('counter',55,11,62,28);
+ draw('story'+books.indexOf(book),125,9);draw('bookPage',6,55);
+ drawControls('shelf',last?'end':'readNext');
+ if(page.pet===2){
+  miniature('0joy',15,66,48,51);miniature('1joy',61,66,48,51)
+ }else miniature(page.pet+(last?'joy':'wave'),35,62,54,58);
+ miniature('pic_'+page.picture,17,121,94,77);
+ ctx.save();ctx.fillStyle='#452e49';ctx.textBaseline='middle';ctx.textAlign='center';
+ ctx.font=font(16);ctx.fillText((number+1)+'/'+book.pages.length,86,26,54);
+ // Keep natural line breaks and use a single point size for the whole paragraph.
+ ctx.textAlign='left';
+ let size=25;
+ ctx.font=font(size);
+ while(size>17&&lines.some(line=>ctx.measureText(line).width>328))ctx.font=font(--size);
+ const step=Math.round(size*1.33);
+ lines.forEach((text,i)=>{
+  const y=130+(i-(lines.length-1)/2)*step;
+  const [first,second]=text.split(' · ');
+  ctx.fillStyle=second?'#84306a':'#392c44';
+  ctx.fillText(first,132,y,328);
+  if(second){
+   ctx.fillStyle='#98688c';ctx.fillText(' · ',132+ctx.measureText(first).width,y);
+   ctx.fillStyle='#195c85';ctx.fillText(second,132+ctx.measureText(first+' · ').width,y)
+  }
+ });
+ ctx.restore();
+ return book.title+'. Página '+(number+1)+' de '+book.pages.length+'. '+lines.join(' ')+(voiceHint?' '+voiceHint:'')
 }
 function drawCalculator(){
  draw('desk',0,0);
@@ -172,7 +368,10 @@ function labelFor(k){
  if(k===5)return 'Planta';
  if(k<homeKey)return row(s)[k-2];
  if(k===homeKey)return 'Inicio';
- if(k<firstDigit)return shortcuts[k-firstApp][1];
+ if(k<firstArrow)return shortcuts[k-firstApp][1];
+ if(k<firstDigit)return menuArrows[k-firstArrow][0];
+ if(k>=firstCover)return covers[k-firstCover][0];
+ if(k>=firstRead)return readingLabel(readingControls[k-firstRead][0]);
  const key=keypad[k-firstDigit][0];
  return keyNames[key]||key
 }
@@ -180,7 +379,9 @@ function render(){
  if(!sheet.naturalWidth)return;
  let announcement;
  if(app==='game')announcement=drawGame();
- if(app==='menu'){drawMenu();announcement='Mi ordenador. Chuchi y Pipa. Calculadora.'}
+ if(app==='menu')announcement=drawMenu();
+ if(app==='read')announcement=drawReading();
+ if(app==='stories')announcement=drawStories();
  if(app==='calc'){drawCalculator();announcement=(calc.expression()+' '+calc.display()).trim()}
  if(app!=='menu')draw('house',4,3+offset(homeKey));
  if($('boxes').checked){
@@ -199,14 +400,24 @@ function render(){
  })
 }
 function switchApp(next){
+ if(readingApp())stopReading();
+ if(app==='stories')library.close();
  clearTimeout(pending);pending=null;held=null;app=next;
+ if(readingApp())window.speechSynthesis?.getVoices();
  $('screen').setAttribute('aria-label',appNames[app]);
  render()
 }
 function act(k){
  if(!available(k))return;
  if(k===homeKey){play('hint');return switchApp('menu')}
- if(app==='menu'){play('ding');return switchApp(shortcuts[k-firstApp][0])}
+ if(app==='menu'){
+   play('ding');
+   if(k<firstArrow)return switchApp(shortcuts[k-firstApp][0]);
+   menuPage=(menuPage+(k===firstArrow?-1:1)+menuPages)%menuPages;
+   return render()
+ }
+ if(k>=firstCover){library.open(k-firstCover);play('ding');return render()}
+ if(readingApp())return useReader(readingControls[k-firstRead][0]);
  if(app==='calc'){
    const key=keypad[k-firstDigit][0];
    calc.press(key);play(key==='='?'ding':key==='C'?'hint':0);return render()
@@ -256,7 +467,15 @@ function loop(){
  setTimeout(loop,stepMs)
 }
 document.addEventListener('keydown',e=>{
- if(app!=='calc'||held||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+ if(held||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+ if((app==='menu'||app==='read'||app==='stories'&&library.view())&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();
+  const back=e.key==='ArrowLeft';
+  if(app==='menu')submit(firstArrow+(back?0:1));
+  else submit(firstRead+readingControls.findIndex(([k])=>k===(back?'back':'next')));
+  return
+ }
+ if(app!=='calc')return;
  if(e.key==='Enter'&&e.target.closest('button'))return;
  const key=({Enter:'=',Backspace:'⌫',Delete:'C',c:'C','/':'÷','*':'×','-':'−','.':','})[e.key]||e.key;
  const n=keypad.findIndex(([v])=>v===key);
@@ -265,6 +484,7 @@ document.addEventListener('keydown',e=>{
 });
 $('audio').onclick=()=>{
  mute=!mute;$('audio').setAttribute('aria-pressed',String(!mute));$('audioname').textContent=mute?'Silencio':'Sonido';
+ stopReading();if(readingApp())render();
  if(!mute){soundOn();play('ding')}
 };
 $('zoom').onclick=()=>{
@@ -272,7 +492,8 @@ $('zoom').onclick=()=>{
  $('zoomname').textContent=on?'Salir':'Ampliar';$('zoom').setAttribute('aria-pressed',String(on))
 };
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('zoom')&&!document.querySelector('dialog[open]'))$('zoom').click()});
-for(const id of ['help','test'])$(id).onclick=()=>$(id+'panel').showModal();
+for(const id of ['help','test'])$(id).onclick=()=>{stopReading();$(id+'panel').showModal()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReading()});
 $('boxes').onchange=render;
 $('delay').onchange=e=>delay=+e.target.value;
 $('speed').onchange=e=>stepMs=+e.target.value;

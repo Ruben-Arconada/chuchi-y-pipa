@@ -2,10 +2,12 @@
 import os,json,base64,io,subprocess
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-from art import assets as A, ink, extras, desktop
+from art import assets as A, ink, extras, desktop, bookshelf, storybook
+from reading_art import reading_art
+from story_art import story_art
 os.chdir(Path(__file__).parent.parent)
 read=lambda f:Path('src',f).read_text()
-catalog=json.loads(subprocess.check_output(['node','-e',read('game.js')+read('desktop.js')+read('catalog.js')]))
+catalog=json.loads(subprocess.check_output(['node','-e',read('game.js')+read('desktop.js')+read('reading.js')+read('stories.js')+read('catalog.js')]))
 fontpath=os.getenv('PIPA_FONT','/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf')
 def title(key,bg,t,sz,limit,offset=0,dy=-1,color=ink):
  a=A[bg].copy()
@@ -36,7 +38,7 @@ extras()
 desktop()
 title('menuTitle','prompt','Mi ordenador',20,208)
 for key,bg,label in [('game','tileGame','Chuchi y Pipa'),('calc','tileCalc','Calculadora')]:
- title('app'+key,bg,label,22,179,dy=50)
+ title('app'+key,bg,label,21,159,dy=50)
 for key,rect in catalog['keypad']:
  if key=='⌫':continue
  bg={'C':'reset','=':'equals','0':'zero'}.get(key,'operation' if key in '+−×÷' else 'number')
@@ -45,12 +47,41 @@ for key,rect in catalog['keypad']:
   ImageDraw.Draw(A['key−']).rounded_rectangle((36,18,51,21),radius=2,fill=ink)
  else:title('key'+key,bg,key,29,60,dy=-3)
 for bg in ('tileGame','tileCalc','number','operation','reset','zero','equals'):del A[bg]
+bookshelf()
+title('appread','tileRead','A leer',22,156,dy=50)
+for label in ['Sílabas','Juntar','Letras']:title('read'+label,'splitButton',label,20,114,dy=-3)
+title('readAa','caseButton','Aa',22,54,dy=-3)
+title('readNext','nextButton','Siguiente',19,109,offset=-14,dy=-3)
+title('readListen','listenButton','Oír',20,60,offset=15,dy=-3)
+title('readMuted','silentButton','Silencio',19,94,dy=-3)
+title('readNoVoice','silentButton','Sin voz',19,94,dy=-3)
+for bg in ('tileRead','splitButton','caseButton','nextButton','listenButton','silentButton'):del A[bg]
+pictures=reading_art()
+assert set(pictures)=={item['word'] for item in catalog['lessons']}
+for item in catalog['lessons']:
+ word=item['word']
+ assert pictures[word].size==(112,92)
+ A['pic_'+word]=pictures[word]
+storybook()
+title('appstories','tileStories','Cuentos',22,156,dy=50)
+title('letterA','bigBlock','A',46,52,dy=-3)
+title('lettera','littleBlock','a',41,46,dy=-4)
+title('shelf','shelfButton','Cuentos',20,114,dy=-3)
+title('end','endButton','Fin',21,90,offset=-13,dy=-3)
+title('libraryTitle','prompt','Mis cuentos',20,208)
+for bg in ('tileStories','bigBlock','littleBlock','shelfButton','endButton'):del A[bg]
+for name,pic in story_art().items():A['pic_'+name]=pic
+for i,book in enumerate(catalog['books']):
+ assert 'pic_'+book['cover'] in A and all('pic_'+p['picture'] in A for p in book['pages'])
+ title('book'+str(i),'cover'+str(i),book['title'],21,124,offset=4,dy=37)
+ title('story'+str(i),'prompt',book['title'],20,208)
+ del A['cover'+str(i)]
 # Limit the artwork to the target RGB565 palette. No translucent pixels.
 def rgb565(pic):
  r,g,b,a=pic.split()
  return Image.merge('RGBA',[v.point(lambda n:round(round(n*m/255)*255/m)) for v,m in [(r,31),(g,63),(b,31)]]+[a.point(lambda n:255 if n>127 else 0)])
 out=Path('dwin-src');out.mkdir(exist_ok=True)
-manifest={};atlas=Image.new('RGBA',(1024,2500))
+manifest={};atlas=Image.new('RGBA',(1024,4096))
 x=y=height=0
 for i,(k,pic) in enumerate(A.items()):
  pic=rgb565(pic);w,h=pic.size
@@ -60,11 +91,15 @@ for i,(k,pic) in enumerate(A.items()):
  x+=w;height=max(height,h)
  bmp=Image.new('RGB',(w,h));bmp.paste(pic,mask=pic.getchannel('A'))
  bmp.save(out/('%03d.bmp'%i))
-(out/'mapa.json').write_text(json.dumps({'zonas_xywh':catalog['zones'],'inicio_xywh':catalog['homeZone'],'menu_xywh':catalog['shortcuts'],'calculadora_xywh':catalog['keypad'],'recursos':[{'bmp':'%03d.bmp'%i,'id':k,'w':v[2],'h':v[3]} for i,(k,v) in enumerate(manifest.items())]},ensure_ascii=False,indent=2))
+(out/'mapa.json').write_text(json.dumps({'zonas_xywh':catalog['zones'],'inicio_xywh':catalog['homeZone'],'menu_xywh':catalog['shortcuts'],
+ 'por_pagina':catalog['appsPerPage'],'flechas_xywh':catalog['menuArrows'],
+ 'calculadora_xywh':catalog['keypad'],'lectura_xywh':catalog['readingControls'],'lecturas':catalog['lessons'],
+ 'portadas_xywh':catalog['covers'],'cuentos':catalog['books'],
+ 'recursos':[{'bmp':'%03d.bmp'%i,'id':k,'w':v[2],'h':v[3]} for i,(k,v) in enumerate(manifest.items())]},ensure_ascii=False,indent=2))
 buf=io.BytesIO();atlas.crop((0,0,atlas.width,y+height)).save(buf,'PNG',optimize=True)
 favicon=io.BytesIO()
 A['love'].save(favicon,'PNG')
-html=read('web.html').replace('ICON_DATA',base64.b64encode(favicon.getvalue()).decode()).replace('/*CODE*/','\n'.join(read(file) for file in ('game.js','desktop.js','calc.js','web.js'))).replace('ATLAS_DATA',json.dumps(manifest,ensure_ascii=False)).replace('BASE64',base64.b64encode(buf.getvalue()).decode())
+html=read('web.html').replace('ICON_DATA',base64.b64encode(favicon.getvalue()).decode()).replace('/*CODE*/','\n'.join(read(file) for file in ('game.js','desktop.js','calc.js','reading.js','stories.js','web.js'))).replace('ATLAS_DATA',json.dumps(manifest,ensure_ascii=False)).replace('BASE64',base64.b64encode(buf.getvalue()).decode())
 Path('index.html').write_text(html)
 print(len(A),'assets,',len(html),'bytes')
 

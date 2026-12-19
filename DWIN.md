@@ -26,9 +26,13 @@ La [página 6](https://whiteelectronics.pl/img/cms/T5UID1ApplicationGuide.pdf#pa
 | 4 · Derecha | 322 | 216 | 152 | 50 |
 | 5 · Planta | 202 | 108 | 76 | 100 |
 
-## Menú y calculadora
+## Menú, calculadora y lectura
 
-La casita ocupa el rectángulo (2, 2, 48, 50) en el jardín y la calculadora. Al abrir el menú se suspende la actividad del jardín. `dwin-src/mapa.json` incluye la casita, los dos accesos del menú y las 18 teclas de la calculadora en `inicio_xywh`, `menu_xywh` y `calculadora_xywh`. Activar solo las áreas de la aplicación visible. El marco con orejas queda fuera de los 480 × 272 píxeles.
+La casita ocupa el rectángulo (2, 2, 48, 50) en las cuatro aplicaciones. Al abrir el menú se suspende la actividad del jardín. `dwin-src/mapa.json` incluye la casita, los accesos del menú, las flechas y las teclas en `inicio_xywh`, `menu_xywh`, `flechas_xywh` y `calculadora_xywh`. Agrupar los accesos por orden según `por_pagina`. Solo se activan los de la página visible, pues comparten coordenadas entre páginas. El marco con orejas queda fuera de los 480 × 272 píxeles.
+
+En **Cuentos**, `portadas_xywh` y `cuentos` describen las tres portadas, los párrafos y las ilustraciones. Con un cuento abierto se reutilizan las zonas de lectura salvo `left` y `right`. El botón `split` vuelve a las portadas. La adaptación física requiere componer las líneas, implementar la navegación y guardar una página por cuento.
+
+En **A leer**, `lectura_xywh` contiene las áreas táctiles y `lecturas` incluye palabras, sílabas y frases. Los dibujos se identifican con el prefijo `pic_` y la palabra. Tras el acierto se desactivan los dos dibujos hasta cambiar de palabra. Queda por implementar el texto, el cambio entre mayúsculas y minúsculas, la separación por sílabas y la lógica de `src/reading.js` en la pantalla física. La voz procede del navegador. La adaptación con sonido necesitaría grabaciones y salida de audio.
 
 Las imágenes del menú y del teclado están preparadas como recursos de entrada. La expresión y el resultado se dibujan en tiempo real en el navegador. La adaptación física necesita campos de texto, los signos, la coma decimal y los mensajes de error. Falta trasladar al dispositivo la lógica de `src/calc.js`, la navegación y la pausa. El contador de día en la web reutiliza el rótulo original sin el sol para dejar espacio a la casita.
 

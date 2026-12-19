@@ -1,8 +1,13 @@
 // Device-space rectangles shared by input, artwork and the future DWIN layout.
-const shortcuts=[
-  ['game','Chuchi y Pipa',[32,62,196,178]],
-  ['calc','Calculadora',[252,62,196,178]]
-];
+const appsPerPage=2;
+const applications=[['game','Chuchi y Pipa'],['calc','Calculadora'],['read','A leer'],['stories','Cuentos']];
+const menuPages=Math.ceil(applications.length/appsPerPage);
+const shortcuts=applications.map(([id,label],i)=>{
+ const slot=i%appsPerPage;
+ const single=slot===0&&i===applications.length-1;
+ return [id,label,[single?154:58+192*slot,60,172,174]]
+});
+const menuArrows=[['Aplicaciones anteriores',[2,109,52,76]],['Más aplicaciones',[426,109,52,76]]];
 const keyboard=[
   ['7','8','9','÷','C'],
   ['4','5','6','×','⌫'],
