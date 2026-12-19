@@ -48,31 +48,31 @@
       "bmp": "001.bmp",
       "id": "0idle",
       "w": 128,
-      "h": 112
+      "h": 136
     },
     {
       "bmp": "002.bmp",
       "id": "0up",
       "w": 128,
-      "h": 112
+      "h": 136
     },
     {
       "bmp": "003.bmp",
       "id": "0blink",
       "w": 128,
-      "h": 112
+      "h": 136
     },
     {
       "bmp": "004.bmp",
       "id": "0joy",
       "w": 128,
-      "h": 112
+      "h": 136
     },
     {
       "bmp": "005.bmp",
       "id": "0wave",
       "w": 128,
-      "h": 112
+      "h": 136
     },
     {
       "bmp": "006.bmp",
@@ -184,7 +184,7 @@
     },
     {
       "bmp": "024.bmp",
-      "id": "orange",
+      "id": "pink",
       "w": 88,
       "h": 24
     },
@@ -1273,6 +1273,48 @@
       "id": "c¡Otra vez!",
       "w": 230,
       "h": 32
+    },
+    {
+      "bmp": "206.bmp",
+      "id": "c¡Qué achuchón!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "207.bmp",
+      "id": "pToca a Pipa para un abrazo",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "208.bmp",
+      "id": "pToca a Chuchi para un abrazo",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "209.bmp",
+      "id": "p¡Abrazo de hermanos!",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "210.bmp",
+      "id": "grass",
+      "w": 352,
+      "h": 22
+    },
+    {
+      "bmp": "211.bmp",
+      "id": "shadow",
+      "w": 116,
+      "h": 16
+    },
+    {
+      "bmp": "212.bmp",
+      "id": "embrace",
+      "w": 70,
+      "h": 34
     }
   ]
 }

@@ -37,6 +37,6 @@ El guardado mínimo consiste en el día y dos máscaras de tres bits. El bit 0 c
 ## Verificación física antes de afirmar compatibilidad
 
 1. Confirmar conector, alimentación y polaridad por separado. Identificar versiones GUI y OS y conseguir una vía de restauración verificada para la pantalla original de Creality antes de cualquier escritura. No suponer que la microSD permite extraer una copia completa.
-2. Una vez garantizada la recuperación, validar una escena mínima con ambos gatitos, botones y una secuencia de prueba con pasos numerados. Confirmar orientación, bordes, contraste, transparencia y sincronía del audio si hay altavoz.
+2. Una vez garantizada la recuperación, validar una escena mínima con ambos hermanos, botones y una secuencia de prueba con pasos numerados. Confirmar orientación, bordes, contraste, transparencia y sincronía del audio si hay altavoz.
 3. Grabar el dedo y la pantalla juntos a 120 o 240 fps. Medir por separado contacto a realce y liberación a resultado. Usar 1000 × fotogramas transcurridos / fps de la cámara. Hacer al menos 30 repeticiones en reposo y durante un pase. Anotar mediana, percentil 95, toques perdidos y duplicados. Probar también pulsaciones largas y deslizamientos fuera del botón.
 4. Filmar una secuencia continua de 10 segundos con contador de pasos visible. Contar los cambios distintos realmente mostrados y dividir por 10. Detectar saltos o pausas. Ajustar la cadencia si el panel pierde pasos y repetir la ronda completa.

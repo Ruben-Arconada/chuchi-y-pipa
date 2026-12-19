@@ -70,17 +70,73 @@ def meadow():
   if (x<37 or x>202 or 94<x<146) and k%3==0:
    r(x,y-3,1,4,'#5cb570')
    daisy(x,y-4,rng.choice(['#fff9e3','#ff95a4','#fff9de','#fffca4']))
+ global grass
+ grass=im.crop((32,86,208,97)).resize((352,22),0)
  for x in [63,177]:
   o(x-29,87,58,8,'#75bf67');o(x-22,89,44,5,'#619f66')
  o(104,91,32,5,'#7dc269')
  save('meadow')
 meadow()
 ink='#492f46';cream='#fff4d8';white='#fffdf3'
-def kitten(k,pose):
+def bunny(pose):
+ new(64,68)
+ pink='#ffb3cf';rose='#ed739c';light='#ffdaea';milk='#fff5ed'
+ up=pose=='up'
+ # Fluffy tail and haunches.
+ for x,y,size in ((9,55,10),(5,59,10),(11,61,10)):
+  o(x-size//2,y-size//2,size,size,ink)
+ for x,y in ((9,55),(5,59),(11,61)):
+  o(x-3,y-3,7,7,milk)
+ o(12,40,40,27,ink);o(14,42,36,23,rose);o(16,43,32,21,pink)
+ o(20,47,24,18,milk)
+ for x in (11,38):
+  box(x,57,15,11,5,ink);box(x+2,59,11,7,3,milk)
+  o(x+5,61,5,4,'#ffa6b9')
+  for dx in (4,7,10):r(x+dx,60,1,1,rose)
+ for x in (17,38):
+  y=49
+  if x==38 and pose=='wave':x,y=48,42
+  o(x,y,10,12,ink);o(x+2,y+2,6,8,milk)
+  if y==42:o(x+3,y+4,4,4,'#ff9b96')
+ # Two long, independently shaped ears. The outer one bends when he waves.
+ y=0 if up else 1
+ bend=pose in ('wave','joy')
+ for a,c in [(0,ink),(2,light),(5,'#ff86ab')]:
+  box(35+a,2+y+a,15-2*a,31-2*a,7-a,c)
+  box(13+a,4+y+a+(4 if bend else 0),15-2*a,30-2*a-(4 if bend else 0),7-a,c)
+  if bend:box(6+a,8+y+a,21-2*a,13-2*a,6-a,c)
+  else:box(10+a,3+y+a,17-2*a,18-2*a,7-a,c)
+ r(40,5+y,4,1,milk);r(37,8+y,1,5,milk)
+ # Cheeks and little heart-shaped cream muzzle.
+ box(7,19+y,50,32,15,ink);box(5,31+y,54,19,10,ink)
+ box(9,21+y,46,28,13,light);box(7,32+y,50,16,8,pink)
+ box(11,23+y,42,26,12,pink)
+ o(19,38+y,16,11,milk);o(29,38+y,16,11,milk);r(24,44+y,16,5,milk)
+ box(23,24+y,5,2,1,milk);r(19,26+y,3,2,milk)
+ for x in (17,39):
+  if pose in ('blink','joy'):
+   if pose=='joy':r(x+2,34+y,5,2,ink);r(x,36+y,3,2,ink);r(x+6,36+y,3,2,ink)
+   else:r(x+1,36+y,7,2,ink)
+  else:
+   box(x,31+y,8,10,4,ink);r(x+1,33+y,3,3,white);r(x+5,37+y,2,2,white)
+   r(x+2,39+y,3,1,'#a35878')
+ for x in (11,44):
+  box(x,40+y,9,4,2,'#ff7495')
+  r(x+2,41+y,1,2,'#ffd3c4');r(x+5,41+y,1,2,'#ffd3c4')
+ r(30,39+y,4,2,ink);r(31,41+y,2,2,ink)
+ if pose=='joy':
+  box(28,42+y,8,6,2,ink);r(30,45+y,4,2,'#ff7889')
+ else:
+  r(28,43+y,3,1,ink);r(33,43+y,3,1,ink)
+  r(27,42+y,1,1,ink);r(36,42+y,1,1,ink)
+ # Chuchi keeps his turquoise accent as a bow.
+ for x in (23,33):
+  box(x,50,8,8,2,ink);box(x+1,51,6,6,2,'#36cabb');r(x+2,52,3,1,'#acfff4')
+ o(28,50,8,8,ink);o(30,52,4,4,'#ffce50');r(31,52,2,1,milk)
+ save('0'+pose)
+def kitten(pose):
  new(64,56)
- fur,light,shade,stripe,collar,line=(
- ('#ffb44d','#ffda7c','#ee8445','#c76437','#32bfbb','#237584'),
- ('#c7abff','#e0ceff','#9d79dc','#8659b4','#f67595','#b3486c'))[k]
+ fur,light,shade,stripe,collar='#c7abff','#e0ceff','#9d79dc','#8659b4','#f67595'
  # tails
  t=pose=='up'
  for x,y,w,h in [(0,33-t*3,11,15),(3,39-t*3,12,11),(9,43,13,9)]:
@@ -130,15 +186,14 @@ def kitten(k,pose):
  else:
   for x in (28,33):r(x,28+y,3,1,ink)
   for x in (27,36):r(x,27+y,1,1,ink)
- if k:
-  # pink flower pin
-  for x,z in ((15,8),(11,12),(19,12),(13,16),(18,16)):o(x-4,y+z-4,8,8,ink)
-  for x,z in ((15,8),(11,12),(19,12),(13,16),(18,16)):o(x-3,y+z-3,6,6,'#ff87ae')
-  o(12,y+9,7,7,'#ac475e');o(13,y+10,5,5,'#ffdc62');r(14,y+11,2,1,white)
-  im.paste(im.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
- save(str(k)+pose)
-for k in range(2):
- for pose in ('idle','up','blink','joy','wave'):kitten(k,pose)
+ # pink flower pin
+ for x,z in ((15,8),(11,12),(19,12),(13,16),(18,16)):o(x-4,y+z-4,8,8,ink)
+ for x,z in ((15,8),(11,12),(19,12),(13,16),(18,16)):o(x-3,y+z-3,6,6,'#ff87ae')
+ o(12,y+9,7,7,'#ac475e');o(13,y+10,5,5,'#ffdc62');r(14,y+11,2,1,white)
+ im.paste(im.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
+ save('1'+pose)
+for character in (bunny,kitten):
+ for pose in ('idle','up','blink','joy','wave'):character(pose)
 def icon(kind):
  new(20,20)
  if kind=='fruit':
@@ -182,7 +237,7 @@ for k in range(6):
  box(4,25,26,7,2,ink);r(6,27,22,3,'#ffad6e');r(7,27,19,1,'#ffdf96');heart(13,31,'#fff0c1')
  save('pot'+str(k))
 # Reusable panels, designed for opaque bitmap text on a solid fill.
-for w,h,b,key,c in [(230,32,8,'prompt','#fff9df'),(88,32,8,'sunBox','#fff9df'),(94,32,8,'hearts','#fff9df'),(88,24,6,'orange','#ffdd8e'),(88,24,6,'purple','#eedaff'),(72,28,5,'counter','#fff9df')]:
+for w,h,b,key,c in [(230,32,8,'prompt','#fff9df'),(88,32,8,'sunBox','#fff9df'),(94,32,8,'hearts','#fff9df'),(88,24,6,'pink','#ffc6de'),(88,24,6,'purple','#eedaff'),(72,28,5,'counter','#fff9df')]:
  new(w//2,h//2)
  box(0,0,w//2,h//2,b//2,ink);box(1,1,w//2-2,h//2-3,b//2-1,c)
  save(key)
@@ -198,7 +253,27 @@ new(10,9);heart(1,2,ink);heart(1,0,ink);heart(0,1,ink);heart(2,1,ink);heart(1,1,
 new(8,9);r(3,0,2,9,'#fffae2');r(0,3,8,2,'#fffae2');r(2,2,4,4,'#fffae2');r(3,3,2,2,'#ffcf33');save('star')
 new(14,9)
 p([(0,0),(13,0),(7,8),(6,8)],ink);p([(3,1),(10,1),(7,5),(6,5)],'#ffea90');save('arrow')
-for k,c in enumerate(('#ffb44d','#c7abff')):
- new(18,19);box(0,4,17,15,4,ink);box(2,6,13,11,3,c);r(4,8,3,8,ink);r(10,8,3,8,ink)
- p([(0,8),(2,0),(8,6),(15,0),(16,8)],ink);p([(2,7),(3,3),(7,7),(13,3),(14,7)],c)
- save('note'+str(k))
+new(18,19)
+for x in (2,10):
+ box(x,0,6,11,3,ink);box(x+2,2,2,7,1,'#ff9ab9')
+box(0,7,18,12,5,ink);box(2,9,14,8,4,'#ffb3cf')
+for x in (5,11):r(x,11,2,4,ink)
+r(8,14,2,1,ink);save('note0')
+new(18,19);box(0,4,17,15,4,ink);box(2,6,13,11,3,'#c7abff');r(4,8,3,8,ink);r(10,8,3,8,ink)
+p([(0,8),(2,0),(8,6),(15,0),(16,8)],ink);p([(2,7),(3,3),(7,7),(13,3),(14,7)],'#c7abff')
+save('note1')
+
+def extras():
+ assets['grass']=grass
+ new(58,8)
+ o(0,0,58,8,'#75bf67');o(7,2,44,5,'#619f66')
+ save('shadow')
+ # Two paws wrap around each other as their cheeks touch.
+ new(35,17)
+ for x,c in [(0,'#ffb3cf'),(12,'#c7abff')]:
+  y=0 if x==0 else 5
+  box(x,y,23,11,5,ink);box(x+2,y+2,19,7,3,c)
+  a=14 if x==0 else 12
+  o(a,y,10,11,ink);o(a+2,y+2,6,7,cream)
+  r(a+3,y+4,3,2,'#ffafbb')
+ save('embrace')

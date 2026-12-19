@@ -2,7 +2,7 @@
 import os,json,base64,io,subprocess
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-from art import assets as A, ink
+from art import assets as A, ink, extras
 os.chdir(Path(__file__).parent.parent)
 read=lambda f:Path('src',f).read_text()
 catalog=json.loads(subprocess.check_output(['node','-e',read('game.js')+read('catalog.js')]))
@@ -16,8 +16,11 @@ def title(key,bg,t,sz,limit,offset=0,dy=-1,color=ink):
   sz-=1
  d=ImageDraw.Draw(a);d.text(((a.width-h-l)//2+offset,(a.height-y-b)//2+dy),t,font=f,fill=color)
  A[key]=a
-for t in catalog['prompts']:title('p'+t,'prompt',t,17,212)
-for i,t in enumerate(('Chuchi','Pipa')): title(t,('orange','purple')[i],t,16,75)
+def message(t):title('p'+t,'prompt',t,17,212)
+def hug_text(t):return 'abrazo' in t.lower()
+for t in catalog['prompts']:
+ if not hug_text(t):message(t)
+for i,t in enumerate(('Chuchi','Pipa')): title(t,('pink','purple')[i],t,16,75)
 for day in range(1,100):title('day'+str(day),'sunBox','Día '+str(day),16,52,13)
 A['sunS']=A['sun'].resize((24,24),0)
 for label in catalog['labels']:
@@ -27,6 +30,9 @@ for label in catalog['labels']:
   continue
  title('b'+label,bg,label,19,97 if icon else 136,19 if icon else 0,-3)
  if icon:A['b'+label].alpha_composite(A[icon].resize((34,34),0),(10,5))
+for t in catalog['prompts']:
+ if hug_text(t):message(t)
+extras()
 # Limit the artwork to the target RGB565 palette. No translucent pixels.
 def rgb565(pic):
  r,g,b,a=pic.split()
@@ -44,7 +50,9 @@ for i,(k,pic) in enumerate(A.items()):
  bmp.save(out/('%03d.bmp'%i))
 (out/'mapa.json').write_text(json.dumps({'zonas_xywh':catalog['zones'],'recursos':[{'bmp':'%03d.bmp'%i,'id':k,'w':v[2],'h':v[3]} for i,(k,v) in enumerate(manifest.items())]},ensure_ascii=False,indent=2))
 buf=io.BytesIO();atlas.crop((0,0,atlas.width,y+height)).save(buf,'PNG',optimize=True)
-html=read('web.html').replace('/*CODE*/',read('game.js')+'\n'+read('web.js')).replace('ATLAS_DATA',json.dumps(manifest,ensure_ascii=False)).replace('BASE64',base64.b64encode(buf.getvalue()).decode())
+favicon=io.BytesIO()
+A['love'].save(favicon,'PNG')
+html=read('web.html').replace('ICON_DATA',base64.b64encode(favicon.getvalue()).decode()).replace('/*CODE*/',read('game.js')+'\n'+read('web.js')).replace('ATLAS_DATA',json.dumps(manifest,ensure_ascii=False)).replace('BASE64',base64.b64encode(buf.getvalue()).decode())
 Path('index.html').write_text(html)
 print(len(A),'assets,',len(html),'bytes')
 

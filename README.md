@@ -1,11 +1,12 @@
 # Chuchi y Pipa · El jardín de los dos
 
-Abre [index.html](index.html) en un navegador moderno. El archivo funciona solo, incluso sin red. En un teléfono, gira la pantalla y elige **Ampliar**. Para una web estática basta con publicar ese archivo en la raíz del sitio. El resto del proyecto sirve para editar, probar y preparar la adaptación a la DWIN.
+Abre [el juego en el móvil](https://ruben-arconada.github.io/chuchi-y-pipa/) o usa [index.html](index.html) en un navegador moderno. El archivo funciona solo, incluso sin red. En un teléfono, gira la pantalla y elige **Ampliar**. Para una web estática basta con publicar ese archivo en la raíz del sitio. El resto del proyecto sirve para editar, probar y preparar la adaptación a la DWIN.
 
 ## Una partida
 
-Cada hermano tiene una voz y ambos pueden iniciar cada juego. Elige el orden de las actividades.
+Chuchi es un conejito rosa y Pipa es su hermana gatita. Cada uno tiene su voz y ambos pueden iniciar cada juego. Elige el orden de las actividades.
 
+- **Abrazo.** En el jardín toca a un hermano y luego al otro, en cualquier orden y sin prisa. Se acercarán para abrazarse sin gastar corazones ni cambiar los recuerdos.
 - **Merienda.** Toca a quien reparte y luego a su hermano. Al volver al jardín, toca al que recibió la fresa para que dé las gracias.
 - **Pelota.** Toca al primero que lanza. Cuando se detenga la pelota, toca al que la tiene. Completa tres pases. Nadie pierde si tarda.
 - **Mimos.** Elige a quién consolar. El otro propone una melodía. Toca a los hermanos en el orden de las caritas. Si te equivocas puedes repetir la secuencia sin perder corazones.
@@ -27,4 +28,4 @@ El navegador guarda el día, los corazones y los papeles de cada hermano al term
 
 Para regenerar los archivos hacen falta Node.js, Python 3 con Pillow y una tipografía redondeada local. Ejecuta `python3 src/build.py` desde esta carpeta. De forma predeterminada usa Arial Rounded Bold en macOS. Se puede indicar otra fuente TTF mediante la variable de entorno `PIPA_FONT`. Jugar no requiere instalar nada.
 
-Para repetir las comprobaciones en Chrome, sirve la página en localhost y ábrela con Playwright CLI en una sesión nueva. Crea la carpeta `output/playwright` y ejecuta `playwright-cli run-code --filename tests/round.js` y después `playwright-cli run-code --filename tests/touch.js`. El primer recorrido supone una partida nueva. El segundo utiliza la emulación táctil de Chromium.
+Para repetir las comprobaciones en Chrome, sirve la página en localhost y ábrela con Playwright CLI en una sesión nueva. Crea la carpeta `output/playwright` y ejecuta `playwright-cli run-code --filename tests/hug.js`, `playwright-cli run-code --filename tests/round.js` y después `playwright-cli run-code --filename tests/touch.js`. El primer recorrido supone una partida nueva. El segundo utiliza la emulación táctil de Chromium.

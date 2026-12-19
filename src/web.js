@@ -22,17 +22,37 @@ function play(note){
 function draw(k,x,y){
  const [a,b,w,h]=atlas[k];ctx.drawImage(sheet,a,b,w,h,x,y,w,h)
 }
-function render(){
- if(!sheet.naturalWidth)return;
- const {phase:p,age:t}=s,home=p==='home',garden=p==='garden',done=p==='win',happy=done||p==='duet'||(garden&&s.glow);
- const msg=promptText(s);
- draw('meadow',0,0);
- draw('day'+s.day,8,7);draw('sunS',13,10);
- draw('p'+msg,121,7);draw('hearts',378,7);
- for(let i=0;i<3;i++)draw(s.mask&(1<<i)?'full':'empty',386+i*27,11);
+function petSprite(i,pose,x,lift){
+ const id=i+pose;
+ draw(id,x-64,184-atlas[id][3]-lift)
+}
+function hugScene(t){
+ // Fixed steps shared by the approach and the return. The pose changes at contact.
+ const n=Math.min(t,23-t,6);
+ const dx=[0,5,16,32,49,61,68][n],lift=[0,4,8,10,8,4,0][n];
+ const together=n===6;
+ const bounce=together&&t%6<3?2:0;
+ draw('grass',64,172);
+ for(let i=0;i<2;i++){
+   const x=i?354-dx:126+dx;
+   draw('shadow',x-58,174)
+   petSprite(i,together?'joy':n>2?'wave':'up',x,lift+bounce);
+   draw(pets[i],x-44,185)
+ }
+ if(together){
+   draw('embrace',205,148-bounce);
+   draw('love',238,40-bounce);
+   for(let i=0;i<3;i++){
+     const a=(t-6+i*4)%12;
+     draw('small',104-a*3,156-a*8);draw('small',356+a*3,156-a*8)
+   }
+   draw('star',122,88+bounce*2);draw('star',342,88+bounce*2)
+ }
+}
+function drawGarden(p,t,home,garden,done,happy){
  const bloom=count(s)===3?3+(s.day-1)%3:count(s);
  draw('pot'+bloom,206,108);
- const cx=[126,354],social=home&&!s.glow&&tick%112>=88,which=(tick>>4)%2;
+ const cx=[126,354],social=home&&s.buddy<0&&!s.glow&&tick%112>=88,which=(tick>>4)%2;
  for(let i=0;i<2;i++){
    const x=cx[i],active=(s.glow&&s.pet===i)||(p==='memory'&&(role(s,s.act)^(s.act===2?1:0))===i);
    let pose=tick%8<4?'idle':'up';
@@ -41,9 +61,10 @@ function render(){
    if(active)pose='wave';
    if(happy)pose='joy';
    const lift=(active&&s.glow>2||happy&&t%6<3)?6:0;
-   draw(i+pose,x-64,72-lift);
+   petSprite(i,pose,x,lift);
    draw(pets[i],x-44,183);
-   if((active&&home)||happy||social)draw('small',x-10,46-(tick%4)*2);
+   if((active&&(home||garden))||happy||social)draw('small',x-10,46-(tick%4)*2);
+   if(s.buddy===1-i&&!s.glow)draw('small',x-10,46-(tick%4)*2);
    if(p==='pick'||(s.turn===i&&['share','catch'].includes(p)))draw('arrow',x-14,45+(tick%4<2?0:4));
    if(home&&(s.mask===7||tick%28<7))draw('star',x+(i?66:-80),88+(tick%4)*2);
  }
@@ -74,17 +95,28 @@ function render(){
      if(s.glow){draw('full',cx[s.pet]-12,42)}
    }
  }
+}
+function render(){
+ if(!sheet.naturalWidth)return;
+ const {phase:p,age:t}=s,home=p==='home',garden=p==='garden',done=p==='win',happy=done||p==='duet'||(garden&&s.glow);
+ const msg=promptText(s);
+ draw('meadow',0,0);
+ draw('day'+s.day,8,7);draw('sunS',13,10);
+ draw('p'+msg,121,7);draw('hearts',378,7);
+ for(let i=0;i<3;i++)draw(s.mask&(1<<i)?'full':'empty',386+i*27,11);
+ if(p==='hug')hugScene(t);
+ else drawGarden(p,t,home,garden,done,happy);
  const labels=row(s);
  for(let i=0;i<3;i++){
    const x=zones[2+i][0],y=216+(held?.k===2+i?3:0);
    if(labels[i]){
      const caption=i===1&&!home&&!garden;
-     const center=labels[2]||done?240:319;
+     const center=labels[2]||done||p==='hug'?240:319;
      if(caption)draw('c'+labels[i],center-atlas['c'+labels[i]][2]/2,y+7);
      else draw('b'+labels[i],x,y);
    }
    if(home&&(s.mask&(1<<i)))draw('full',x+130,207);
-   if(!labels[i]&&done)draw('full',x+64,228);
+   if(!labels[i]&&(done||p==='hug'))draw('full',x+64,228);
  }
  if($('boxes').checked){
    ctx.strokeStyle='#fc145c';ctx.lineWidth=2;

@@ -2,10 +2,10 @@
 const pets=['Chuchi','Pipa'], activities=['Merienda','Pelota','Mimos'], items=['fruit','ball','love'];
 const flowers=['Rosa','Sol','Lila'];
 function fresh(day=1,mask=0,roles=0){
-  return {day,mask,roles,phase:mask===7?'garden':'home',act:-1,first:0,turn:0,step:0,seq:[],age:0,wrong:0,pet:-1,glow:0,again:false};
+  return {day,mask,roles,phase:mask===7?'garden':'home',act:-1,first:0,turn:0,step:0,seq:[],age:0,wrong:0,pet:-1,buddy:-1,glow:0,again:false};
 }
 function count(s){return (s.mask&1)+((s.mask>>1)&1)+((s.mask>>2)&1)}
-function phase(s,p){s.phase=p;s.age=0;s.wrong=0;s.glow=0;s.pet=-1}
+function phase(s,p){s.phase=p;s.age=0;s.wrong=0;s.glow=0;s.pet=-1;s.buddy=-1}
 function cheer(s,i){s.pet=i;s.glow=5}
 function tune(s){
   // The sibling sings a three-note call, then the player repeats it.
@@ -25,12 +25,16 @@ function tap(s,key){
     return 'ding'
   }
   if(s.phase==='home'||s.phase==='garden'){
-    if(key<2){cheer(s,key);return key}
+    if(key<2){
+      if(s.buddy===1-key){phase(s,'hug');return 'win'}
+      s.wrong=0;s.buddy=key;cheer(s,key);return key
+    }
+    s.buddy=-1;s.pet=-1;s.glow=0;s.wrong=0;
     if(key===5){s.wrong=18;return 'ding'}
     if(s.phase==='garden'){
       if(i===2)Object.assign(s,fresh(s.day%99+1));
       else if(i===0){s.act=0;phase(s,'memory')}
-      else {s.pet=-1;s.glow=10}
+      else s.glow=10
       return 'ding'
     }
     s.act=i; s.step=0;phase(s,'pick');return 'ding';
@@ -74,23 +78,25 @@ function advance(s){
     }
   }
   if(s.phase==='pass'&&s.age===9){finish(s);return 'win'}
-  if(s.phase==='win'&&s.age===19)phase(s,s.mask===7?'garden':'home')
+  if((s.phase==='win'&&s.age===19)||(s.phase==='hug'&&s.age===24))phase(s,s.mask===7?'garden':'home')
 }
 function role(s,act){return (s.roles>>act)&1}
 function promptText(s){
   const name=pets[s.turn];
   switch(s.phase){
+    case 'garden':
     case 'home':
-      if(s.wrong)return ['¡Consigue tres corazones!','¡Faltan dos corazones!','¡Solo falta un corazón!'][count(s)];
-      if(s.glow){
+      if(s.wrong)return s.phase==='garden'?'¡Tres juegos, una flor!':['¡Consigue tres corazones!','¡Faltan dos corazones!','¡Solo falta un corazón!'][count(s)];
+      if(s.buddy>=0){
+        if(!s.glow)return 'Toca a '+pets[1-s.buddy]+' para un abrazo';
         if((s.mask&1)&&s.pet!==role(s,0))return '¡Gracias por la fresa, '+pets[1-s.pet]+'!';
         if((s.mask&4)&&s.pet===role(s,2))return '¡Me cantó '+pets[1-s.pet]+'!';
         return pets[s.pet]+' te saluda';
       }
-      return '¿Qué hacemos juntos?';
+      return s.phase==='garden'?'¡Ha florecido '+flowers[(s.day-1)%3]+'!':'¿Qué hacemos juntos?';
+    case 'hug':return '¡Abrazo de hermanos!';
     case 'memory':
       return [pets[role(s,0)]+' repartió las fresas',pets[role(s,1)]+' lanzó primero',pets[1-role(s,2)]+' cantó para '+pets[role(s,2)]][s.act];
-    case 'garden':return s.wrong?'¡Tres juegos, una flor!':'¡Ha florecido '+flowers[(s.day-1)%3]+'!';
     case 'pick':return ['¿Quién reparte la fruta?','¿Quién lanza primero?','¿Quién necesita mimos?'][s.act];
     case 'share':return s.wrong?'¡También quiere '+name+'!':'Dale la otra a '+name;
     case 'pass':return '¡Una para cada uno!';
@@ -106,6 +112,7 @@ function row(s){
   if(s.phase==='home')return activities;
   if(s.phase==='memory')return ['Volver',(s.act+1)+' de 3','Siguiente'];
   if(s.phase==='garden')return ['Recuerdos','Celebrar','Otro día'];
+  if(s.phase==='hug')return ['','¡Qué achuchón!',''];
   if(s.phase==='win')return ['',s.again?'¡Otra vez!':'+1 corazón',''];
   if(s.phase==='pick')return ['Volver','Toca a uno',''];
   if(s.phase==='share'||s.phase==='pass')return ['Volver','Una para cada uno',''];
@@ -120,6 +127,6 @@ function enabled(s,k){
   if(k<0||k>5)return false;
   if(['home','garden'].includes(s.phase))return true;
   if(s.phase==='memory')return k===2||k===4;
-  if(['win','flight','pass','duet'].includes(s.phase))return false;
+  if(['win','hug','flight','pass','duet'].includes(s.phase))return false;
   return k===2||(k<2&&s.phase!=='listen')||(s.phase==='echo'&&k===4)
 }
