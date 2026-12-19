@@ -1,5 +1,5 @@
 // Generated as sw.js beside index.html. All pictures and voices are inside the HTML.
-const version='95367089367a3d';
+const version='54b75af9295b0f';
 const scope=new URL(self.registration.scope);
 const prefix='chuchi-y-pipa:'+scope.pathname+':';
 const cacheName=prefix+version;

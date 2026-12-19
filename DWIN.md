@@ -30,7 +30,9 @@ La [página 6](https://whiteelectronics.pl/img/cms/T5UID1ApplicationGuide.pdf#pa
 
 La puerta **Casa** aparece en las escenas de reposo y las habitaciones. `casa_xywh` es un catálogo de zonas reutilizadas. Solo se habilita el subconjunto de `controls()` en `src/care.js`. Los fondos interiores se componen con los personajes, las prendas y los objetos por separado. Para cada hermano guardar conjunto, color de ropa, pelo, último alimento, peluche y sueño. Conservar también el último lugar de juego. El sueño únicamente termina por decisión expresa, incluso después de reiniciar.
 
-El [informe de ocupación](OCUPACION.md) se actualiza al preparar la web. Los cálculos de [espacio](ESPACIO.md) son estimaciones, pendientes de convertir las bibliotecas, comprobar direcciones de bloques, medir el paquete en su microSD y probar imagen y sonido en la placa. Los identificadores de los BMP de trabajo se conservan para los 300 gráficos previos.
+La bañera reutiliza el fondo del baño y los efectos del juego. En cada paso se espera un toque. El salto del patito es independiente y no cambia el paso. La toalla se dibuja sobre el personaje sin modificar su ropa guardada.
+
+El [informe de ocupación](OCUPACION.md) se actualiza al preparar la web. Los cálculos de [espacio](ESPACIO.md) son estimaciones, pendientes de convertir las bibliotecas, comprobar direcciones de bloques, medir el paquete en su microSD y probar imagen y sonido en la placa. Los nueve dibujos del baño se añaden después de los 454 gráficos anteriores para conservar sus identificadores.
 
 ## Menú, calculadora y lectura
 

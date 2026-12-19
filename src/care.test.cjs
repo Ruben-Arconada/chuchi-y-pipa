@@ -34,7 +34,32 @@ for(let mask=0;mask<4;mask++){
   press('casa',id);
   if(mask===3&&!['ropa','dormitorio'].includes(id))assert.equal(c.room,'dormitorio');
   if(c.room==='play'&&mask!==0)press('ball');
-  if(c.room==='bano')press('wc0','flush','wash','wc1','flush','wash');
+  if(c.room==='bano'){
+   const before=JSON.stringify(c.snapshot());
+   assert.equal(c.siblings[c.who].asleep,false);
+   for(let i=0;i<2;i++){
+    if(c.siblings[i].asleep)continue;
+    press('bathPet'+i,i?'tub':'bath');
+    for(const step of ['bath','soap','rinse','dry']){
+     if(step!=='bath')press(step);
+     if(step==='soap'){press('duck');assert.ok(c.duckJump>0)}
+     // Pause on each step. Toilet, sibling and out-of-order taps cannot interrupt.
+     for(const key of ['wc0','bathPet'+(1-i),step==='bath'?'dry':'bath'])c.press(key);
+     for(let n=0;n<1500;n++)c.advance();
+     assert.equal(c.duckJump,0);
+     assert.equal(c.action,step);
+     assert.equal(c.who,i)
+    }
+    press('finishBath');
+    assert.equal(c.room,'bano')
+   }
+   press('bath','soap','leaveBath','wc0','flush','wash','wc1','flush','wash');
+   press('tub','soap','rinse','casa');
+   assert.equal(c.room,'map');
+   press('bano');
+   assert.ok(c.controls().includes('bath'));
+   assert.equal(JSON.stringify(c.snapshot()),before)
+  }
   if(c.room==='cocina'){
    press('food0','food1','food2');
    assert.equal(c.siblings[c.who].meal,2);
@@ -61,4 +86,4 @@ for(let mask=0;mask<4;mask++){
  assert.equal(c.inside,false);
  assert.equal(c.anySleeping(),false)
 }
-console.log('Cuatro estados de sueño, '+combinations+' cambios de conjunto y zonas de la casa comprobados.');
+console.log('Cuatro estados de sueño, baño por turnos, '+combinations+' cambios de conjunto y zonas de la casa comprobados.');

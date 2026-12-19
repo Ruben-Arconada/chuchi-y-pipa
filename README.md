@@ -26,7 +26,7 @@ La puerta verde **Casa** lleva a seis dibujos. También puedes tocar la casita s
 - **Ropa** permite elegir a cada hermano y probar en el espejo cinco conjuntos, cinco colores de ropa y cinco tonos de pelo. Se guardan al tocarlos.
 - En **Dormir**, el botón con el osito de cada cama da o guarda el peluche. Chuchi tiene a Tito y Pipa tiene a Lola. Cada uno se duerme y se despierta por separado. Si uno duerme, el otro puede jugar con la pelota, comer o ir al baño. Con ambos dormidos, esas actividades te llevan primero a las camas. Solo el botón **Despertar** los despierta.
 - En **Cocina**, elige a Chuchi o a Pipa y toca la pera, la sopa o el bocadillo. El corazón marca a quién le toca. El último plato de cada hermano queda junto a su nombre.
-- En **Baño**, elige al hermano y toca **Pipí** o **Caca**. Se cierra la cortina y luego puedes tirar de la cadena y ayudarle a lavarse las manos.
+- En **Baño**, elige al hermano y toca la bañera o **Bañarse**. Pulsa **Enjabonar**, **Aclarar** y **Secar** a tu ritmo. Toca el patito para que salte. Al volver al baño, cada uno conserva su conjunto. Si eliges **Pipí** o **Caca**, se cierra la cortina y luego puedes tirar de la cadena y ayudarle a lavarse las manos.
 
 ## A contar
 
@@ -86,7 +86,7 @@ Para regenerar los archivos hacen falta Node.js, Python 3 con Pillow y una tipog
 
 El HTML incluye todas las ilustraciones y voces y puede abrirse como archivo. La instalación web en GitHub Pages también usa `manifest.webmanifest`, `icons/` y `sw.js` bajo `/chuchi-y-pipa/`. Al compilar, `src/app_icon.py` dibuja el icono y `src/worker.js` recibe una versión nueva si cambia el contenido.
 
-Para repetir las comprobaciones de pantalla, sirve la carpeta superior en localhost y abre la ruta `/chuchi-y-pipa/` con Playwright CLI en una sesión nueva de Chrome. Crea `output/playwright` y ejecuta `playwright-cli run-code --filename tests/install.js`. Repite con `house.js`, `count.js`, `landscape.js`, `stories.js`, `reading.js`, `desktop.js`, `hug.js`, `round.js` y `touch.js` de la misma carpeta. La prueba de instalación decodifica cada MP3, simula el bloqueo inicial del sonido y abre el juego sin conexión. Las pruebas de lectura comprueban qué audio se reproduce y cuándo se detiene.
+Para repetir las comprobaciones de pantalla, sirve la carpeta superior en localhost y abre la ruta `/chuchi-y-pipa/` con Playwright CLI en una sesión nueva de Chrome. Crea `output/playwright` y ejecuta `playwright-cli run-code --filename tests/install.js`. Repite con `house.js`, `bath.js`, `count.js`, `landscape.js`, `stories.js`, `reading.js`, `desktop.js`, `hug.js`, `round.js` y `touch.js` de la misma carpeta. La prueba de instalación decodifica cada MP3, simula el bloqueo inicial del sonido y abre el juego sin conexión. Las pruebas de lectura comprueban qué audio se reproduce y cuándo se detiene.
 
 ## Voces de los personajes
 

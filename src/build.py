@@ -7,7 +7,7 @@ from reading_art import reading_art
 from story_art import story_art
 from app_icon import build_icons
 from interiors import interiors
-from care_art import care_art
+from care_art import care_art, bath_art
 from espacio import estimacion, mib, BLOCK
 os.chdir(Path(__file__).parent.parent)
 read=lambda f:Path('src',f).read_text()
@@ -93,6 +93,7 @@ A.update(interiors())
 origin=care_art()
 title('apphouse','tileHouse','Mi casa',22,156,dy=50)
 del A['tileHouse']
+bath_art()
 # Limit the artwork to the target RGB565 palette. No translucent pixels.
 def rgb565(pic):
  r,g,b,a=pic.split()

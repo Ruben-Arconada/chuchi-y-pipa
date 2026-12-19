@@ -242,3 +242,77 @@ def care_art():
   raised(74,50,'room'+key,*palette)
  raised(86,87,'tileHouse','#ffeab7','#efaa6a','#fffde4')
  return origin
+
+def bath_art():
+ # Small layered sprites, so both siblings can use the original bathroom.
+ blue,ice,water='#505583','#c6ecff','#51c9e6'
+ new(156,36)
+ for x in (20,125):
+  box(x,25,11,11,3,ink);box(x+2,26,7,8,2,'#ee965e');r(x+3,31,5,2,'#ffde8a')
+ box(5,2,146,30,15,blue);box(7,3,142,27,13,'#9cc9e6')
+ box(8,3,139,23,11,'#d7efff');box(11,4,132,18,8,white)
+ box(0,0,156,10,5,blue);box(2,2,152,6,3,ice);r(5,2,146,3,white)
+ for x in (23,45,104,126):daisy(x,16,'#7acddd')
+ # A striped, folded hand towel over the rim.
+ box(57,1,42,26,3,ink);box(59,2,38,23,2,'#f77c90');box(59,2,35,20,2,'#ffa8a4')
+ r(61,3,30,2,'#ffe2ca');r(59,19,38,2,white);r(60,22,36,1,'#ffd174')
+ heart(70,5,'#c64773',2);heart(71,6,white,2)
+ save('bathFront')
+ new(148,18)
+ box(1,2,146,16,8,blue);box(3,3,142,15,7,white)
+ box(6,5,136,13,6,'#469bd3');box(8,6,132,12,5,'#85eff9')
+ for x in (14,22,33,96,116,124):r(x,9+x%5,6,1,white)
+ save('bathWater')
+ # Facing the bather, with a bright bill and a little curled wing.
+ new(32,27)
+ o(4,0,18,18,ink);o(6,2,14,14,'#ffcb32');o(7,2,12,11,'#ffe768')
+ box(0,8,11,6,3,ink);box(1,9,9,4,2,'#ff8b38')
+ box(10,5,4,5,2,ink);r(11,6,1,2,white);r(14,10,4,2,'#ff9860');r(9,3,5,1,white)
+ p([(6,13),(22,13),(30,10),(31,16),(28,23),(24,26),(9,26),(4,22),(3,17)],ink)
+ p([(8,12),(21,15),(29,13),(29,17),(25,23),(22,24),(9,24),(5,21),(5,17)],'#ffbf32')
+ o(6,12,20,11,'#ffe768');box(13,15,13,7,3,'#ec923e');box(14,15,11,5,2,'#ffcb32')
+ r(16,16,6,1,'#fff797');r(8,16,2,4,white)
+ save('rubberDuck')
+ new(36,20)
+ for x,y,w in [(0,9,11),(5,4,13),(14,0,14),(22,6,14),(9,8,12),(18,9,11)]:
+  o(x,y,w,w,'#71bfd8')
+ for x,y,w in [(0,9,11),(5,4,13),(14,0,14),(22,6,14),(9,8,12),(18,9,11)]:
+  o(x+1,y+1,w-2,w-2,ice);o(x+1,y+1,w-3,w-4,white)
+ save('suds')
+ new(26,22)
+ box(1,5,24,16,6,ink);box(3,7,20,12,4,'#ed658a')
+ box(3,6,20,10,4,'#ffacc4');r(6,8,11,2,white);heart(10,9,'#d3477c')
+ for x in (0,15,20):
+  y=0 if x==15 else 3
+  o(x,y,6,6,blue);o(x+1,y+1,4,4,ice);r(x+2,y+1,2,2,white)
+ save('bathSoap')
+ new(36,32)
+ for width,c in ((8,ink),(5,'#70c8d6'),(2,'#dcfcff')):
+  art.d.line([(4,27),(20,10)],c,width)
+ o(13,1,17,17,ink);o(15,3,13,13,'#86b4e6');o(18,3,8,8,ice)
+ p([(14,15),(28,3),(35,11),(21,23)],ink)
+ p([(17,15),(28,6),(32,11),(21,20)],'#d9faff')
+ for x,y in [(21,16),(24,13),(27,11)]:r(x,y,3,3,blue)
+ save('sprayer')
+ new(8,11)
+ for n,c in [(0,'#2d87bf'),(1,water)]:
+  p([(3,0+n),(7-n,6),(0+n,6)],c);o(n,3+n,8-2*n,8-2*n,c)
+ r(2,5,2,3,white)
+ save('drop')
+ new(26,24)
+ box(2,0,23,22,3,ink);box(4,2,19,18,2,'#b67ac1')
+ box(0,0,21,24,3,ink);box(2,2,17,20,2,'#f78098');r(3,2,15,14,'#ffa7ac')
+ r(2,17,17,2,cream);r(3,20,15,1,'#ffcc6d');heart(7,6,white)
+ save('towel')
+ new(56,24)
+ # Rose terrycloth wrap with a scalloped collar and peeking paws.
+ box(3,0,50,24,7,ink);box(5,1,46,21,6,'#e06182');box(6,1,44,18,5,'#ffa7ac')
+ for mirror in (False,True):
+  def flap(pts,c):p([(55-x if mirror else x,y) for x,y in pts],c)
+  flap([(5,4),(12,0),(44,0),(24,14)],ink)
+  flap([(7,4),(13,1),(40,1),(24,12)],'#ffe1c1')
+  flap([(7,4),(13,2),(34,2),(24,10)],'#ffbdbc')
+  x=1 if mirror else 45
+  o(x,5,10,11,ink);o(x+1,6,8,8,cream)
+ r(7,18,42,2,cream);heart(24,9,'#d74269');r(25,10,2,1,white)
+ save('bathWrap')

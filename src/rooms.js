@@ -51,7 +51,8 @@ function drawHouse(){
   }else if(id==='cocina'){
    place('pic_sopa',cx,y+35,81,62)
   }else if(id==='bano'){
-   place('toilet',cx,y+36,58,62);place('bubble',cx+34,y+19,16,16);place('bubble',cx+27,y+30,9,9)
+   place('toilet',cx-18,y+36,58,62);place('rubberDuck',cx+28,y+47,42,38);
+   place('bubble',cx+32,y+16,16,16);place('bubble',cx+21,y+24,9,9)
   }else if(id==='jardin'){
    place('pot4',cx-8,y+36,50,59);place('ball',cx+24,y+51,32,32);place('sun',cx+25,y+19,27,27)
   }else place('sofa',cx,y+38,79,56);
@@ -130,10 +131,10 @@ function drawWardrobe(){
 const foodImages=['pic_pera','pic_sopa','sandwich'];
 function drawCarePair(){
  const {who,action,age,room}=care;
- for(const [i,cx] of [126,354].entries()){
+ for(const [i,cx] of (room==='bano'?[80,236]:[126,354]).entries()){
   const v=care.siblings[i];
   if(v.asleep){
-  miniature('roomCream',cx-78,76,156,111);place('moon',cx,111,46,46);
+   miniature('roomCream',cx-73,76,146,111);place('moon',cx,111,46,46);
    roomText(pets[i]+' duerme',cx,154,17,141);continue
   }
   const picked=i===who,chew=picked&&action==='food',wash=picked&&action==='wash';
@@ -169,7 +170,65 @@ function drawKitchen(){
  for(let i=0;i<3;i++)careButton('food'+i,['green','peach','blue'][i],meals[i],foodImages[i]);
  return msg+' Toca a uno y elige su comida.'
 }
+function drawBath(){
+ const {who,action,duckJump,age}=care;
+ const name=pets[who],next=bathNext[action],soapy=action==='soap',rinsing=action==='rinse';
+ const title={bath:'¡Al agua, '+name+'!',soap:'¡Cuánta espuma, '+name+'!',
+  rinse:'¡A quitar el jabón, '+name+'!',dry:'¡Qué bien hueles, '+name+'!'}[action];
+ if(action==='dry'){
+  draw('bano',0,0);header(title);
+  const y=188-(tick%8<4?3:0);
+  dressPet(who,'joy',240,y);draw('bathWrap',184,y-38);
+  for(let i=0;i<5;i++){
+   const x=[153,318,300,155,323][i],top=[99,67,142,165,184][i],size=12+(tick+3*i)%9;
+   place(i===1?'small':'star',x,top,size,size)
+  }
+  careButton(next,'green',care.label(next),'door');
+  return title
+ }
+ // Zoom into the original tiles and washbasin. The rim hides the body, and
+ // clothing is left in the saved outfit so it reappears after the bath.
+ miniature('bano',0,-37,736,417);header(title);
+ const x=296,bob=tick%8<4?2:0;
+ draw('bathWater',148,117);
+ const pose=duckJump||soapy?'joy':rinsing||tick%37===1?'blink':'idle';
+ const id=who+pose+(care.siblings[who].fur||'');
+ const lift=who?8:5;
+ draw(id,x-64,181-lift-bob-atlas[id][3]);
+ if(soapy||rinsing){
+  if(soapy){
+   draw('suds',x-39,(who?69:74)-lift-bob);
+   place('bathSoap',x-64+Math.round(Math.sin(tick*.5)*7),101-lift-bob,40,36);
+  }else{
+   draw('sprayer',156,45);
+   for(let j=0;j<9;j++){
+    const t=((age+3*j)%10)/10;
+    place('drop',201+j%3*8+66*t,83-j%3*6+36*t*t,8,12)
+   }
+  }
+  for(let i=0;i<8;i++){
+   const t=(tick+i*4)%32;
+   const size=8+((i*7)%13);
+   const bx=(i%2?373:174)+i*9+Math.round(5*Math.sin(t*.3+i));
+   if(soapy||age<8)place('bubble',bx,139-t*2,size,size)
+  }
+ }
+ for(const [i,cx] of [181,222,347,405].entries()){
+  const w=soapy?80:60;
+  place('suds',cx,142-(i%2?bob:2-bob),w,soapy?40:26)
+ }
+ draw('bathFront',140,139);
+ const jump=Math.round(36*Math.sin(duckJump*Math.PI/10));
+ draw('rubberDuck',364,97+bob-jump);
+ if(duckJump){
+  for(let i=0;i<3;i++)place('drop',363+35*i,132-jump-9*(i%2),10,14)
+ }
+ careButton('leaveBath','ivory','Volver');
+ careButton(next,soapy?'blue':rinsing?'green':'rose',care.label(next),soapy?'sprayer':rinsing?'towel':'bathSoap');
+ return title+' '+care.label(next)+'.'
+}
 function drawBathroom(){
+ if(bathNext[care.action])return drawBath();
  draw('bano',0,0);
  const {action,who}=care;
  const msg=action==='wash'?'¡Manos limpias!':action==='flush'?'Ahora, agua y jabón':action==='wc0'||action==='wc1'?'Un ratito de intimidad':'¿Qué necesita '+pets[who]+'?';
@@ -182,8 +241,12 @@ function drawBathroom(){
   draw('sink',186,140);
   careButton('wash','green','Lavarse las manos','sink')
  }else{
-  place('toilet',240,140,85,110);drawCarePair();
-  careButton('wc0','peach','Pipí','toilet');careButton('wc1','blue','Caca','toilet')
+  place('toilet',158,142,55,72);drawCarePair();
+  const bounce=tick%8<4?2:0;
+  place('rubberDuck',406,99+bounce+offset(firstCare+careIndex.tub),49,42);
+  draw('star',435,73+bounce);
+  careButton('wc0','peach','Pipí','toilet');careButton('wc1','blue','Caca','toilet');
+  careButton('bath','green','Bañarse','rubberDuck')
  }
  return msg+'. '+pets[who]+(action==='wc0'?' hace pipí.':action==='wc1'?' hace caca.':'')
 }
