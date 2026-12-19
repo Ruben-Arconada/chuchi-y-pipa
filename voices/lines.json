@@ -1,0 +1,246 @@
+{
+  "word-luna": {
+    "text": "luna",
+    "pet": 0
+  },
+  "phrase-luna": {
+    "text": "Sale la luna.",
+    "pet": 0
+  },
+  "word-casa": {
+    "text": "casa",
+    "pet": 1
+  },
+  "phrase-casa": {
+    "text": "Es mi casa.",
+    "pet": 1
+  },
+  "word-pato": {
+    "text": "pato",
+    "pet": 0
+  },
+  "phrase-pato": {
+    "text": "El pato nada.",
+    "pet": 0
+  },
+  "word-mesa": {
+    "text": "mesa",
+    "pet": 1
+  },
+  "phrase-mesa": {
+    "text": "Veo una mesa.",
+    "pet": 1
+  },
+  "word-gato": {
+    "text": "gato",
+    "pet": 0
+  },
+  "phrase-gato": {
+    "text": "El gato salta.",
+    "pet": 0
+  },
+  "word-sopa": {
+    "text": "sopa",
+    "pet": 1
+  },
+  "phrase-sopa": {
+    "text": "La sopa está rica.",
+    "pet": 1
+  },
+  "word-mano": {
+    "text": "mano",
+    "pet": 0
+  },
+  "phrase-mano": {
+    "text": "Dame la mano.",
+    "pet": 0
+  },
+  "word-rana": {
+    "text": "rana",
+    "pet": 1
+  },
+  "phrase-rana": {
+    "text": "La rana salta.",
+    "pet": 1
+  },
+  "word-nube": {
+    "text": "nube",
+    "pet": 0
+  },
+  "phrase-nube": {
+    "text": "Veo una nube.",
+    "pet": 0
+  },
+  "word-foca": {
+    "text": "foca",
+    "pet": 1
+  },
+  "phrase-foca": {
+    "text": "La foca nada.",
+    "pet": 1
+  },
+  "word-pera": {
+    "text": "pera",
+    "pet": 0
+  },
+  "phrase-pera": {
+    "text": "Pipa come una pera.",
+    "pet": 0
+  },
+  "word-mapa": {
+    "text": "mapa",
+    "pet": 1
+  },
+  "phrase-mapa": {
+    "text": "Chuchi mira el mapa.",
+    "pet": 1
+  },
+  "word-sol": {
+    "text": "sol",
+    "pet": 0
+  },
+  "phrase-sol": {
+    "text": "Sale el sol.",
+    "pet": 0
+  },
+  "word-pan": {
+    "text": "pan",
+    "pet": 1
+  },
+  "phrase-pan": {
+    "text": "Pipa come pan.",
+    "pet": 1
+  },
+  "word-pez": {
+    "text": "pez",
+    "pet": 0
+  },
+  "phrase-pez": {
+    "text": "El pez nada.",
+    "pet": 0
+  },
+  "word-pelota": {
+    "text": "pelota",
+    "pet": 1
+  },
+  "phrase-pelota": {
+    "text": "La pelota bota.",
+    "pet": 1
+  },
+  "word-tomate": {
+    "text": "tomate",
+    "pet": 0
+  },
+  "phrase-tomate": {
+    "text": "El tomate es rojo.",
+    "pet": 0
+  },
+  "word-zapato": {
+    "text": "zapato",
+    "pet": 1
+  },
+  "phrase-zapato": {
+    "text": "Me ato el zapato.",
+    "pet": 1
+  },
+  "barco-1": {
+    "text": "Soy Chuchi. Al salir de casa vi el cielo en un charco.",
+    "pet": 0
+  },
+  "barco-2": {
+    "text": "Hice un barco de papel. Me daba miedo soltarlo. ¿Y si se hundía?",
+    "pet": 0
+  },
+  "barco-3": {
+    "text": "Mi hermana Pipa se quitó los zapatos y cruzó el charco. —Aquí lo espero.",
+    "pet": 0
+  },
+  "barco-4": {
+    "text": "Abrí la mano. Mi barco cruzó el cielo sin chocar con una sola nube.",
+    "pet": 0
+  },
+  "barco-5": {
+    "text": "Pipa lo atrapó. —¿Otra vez? —Sí. Ahora te espero yo en la otra orilla.",
+    "pet": 0
+  },
+  "cohete-1": {
+    "text": "Soy Pipa. Anoche, la Luna me siguió hasta casa.",
+    "pet": 1
+  },
+  "cohete-2": {
+    "text": "Mi hermano Chuchi me dio una caja. Hice un cohete con una ventana redonda.",
+    "pet": 1
+  },
+  "cohete-3": {
+    "text": "—¿Adónde vamos? —¡A la Luna! Hoy me toca a mí seguirla a ella.",
+    "pet": 1
+  },
+  "cohete-4": {
+    "text": "Por la ventana vimos una luz que venía hacia nosotros. —¿Otra nave?",
+    "pet": 1
+  },
+  "cohete-5": {
+    "text": "Era mamá con su linterna y dos peras. —¿Hay sitio para mí? Nos apretamos un poco.",
+    "pet": 1
+  },
+  "tesoro-1": {
+    "text": "Soy Pipa. Esta mañana encontré medio mapa dentro de mi zapato.",
+    "pet": 1
+  },
+  "tesoro-2": {
+    "text": "Soy Chuchi. En el mío había una rana verde. De papel, por suerte.",
+    "pet": 0
+  },
+  "tesoro-3": {
+    "text": "¡Era la otra mitad! Juntamos los trozos. «Da tres saltos como una rana».",
+    "pet": 1
+  },
+  "tesoro-4": {
+    "text": "Salté con mi hermana. ¡Uno, dos y tres! Al caer oí un ruido bajo una hoja. ¡Clin!",
+    "pet": 0
+  },
+  "tesoro-5": {
+    "text": "¡Una llave dorada! ¿Juntas las sílabas que lleva en la cinta? me · sa",
+    "pet": 1
+  },
+  "tesoro-6": {
+    "text": "—¡Mesa! —grité. Buscamos bajo la mesa de la cocina. Ni una miga.",
+    "pet": 0
+  },
+  "tesoro-7": {
+    "text": "—Chuchi, ¿y la mesa de nuestra nave? Le dimos la vuelta a la caja del cohete.",
+    "pet": 1
+  },
+  "tesoro-8": {
+    "text": "¡Allí estaba el cofre! Giré la llave y Pipa levantó la tapa.",
+    "pet": 0
+  },
+  "tesoro-9": {
+    "text": "¡Una foto nuestra de bebés! —Mira, Chuchi. Me agarras la mano.",
+    "pet": 1
+  },
+  "tesoro-10": {
+    "text": "Detrás, mamá escribió «Mis dos tesoros». Volví a darle la mano a mi hermana.",
+    "pet": 0
+  },
+  "tesoro-11": {
+    "text": "Papá nos hizo otra foto así. Guardamos las dos en el cofre.",
+    "pet": 1
+  },
+  "tesoro-12": {
+    "text": "Esta vez le dejamos a mamá medio mapa en cada zapato.",
+    "pet": 0
+  },
+  "hello-0": {
+    "text": "¡Hola! ¿Jugamos un ratito?",
+    "pet": 0
+  },
+  "hello-1": {
+    "text": "¡Yo quiero leer un cuento contigo!",
+    "pet": 1
+  },
+  "welcome": {
+    "text": "¡Hola! ¿Jugamos un ratito? ¡Yo quiero leer un cuento contigo!",
+    "change": 2.694
+  }
+}

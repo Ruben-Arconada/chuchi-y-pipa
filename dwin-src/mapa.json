@@ -520,31 +520,55 @@
           "picture": "charco",
           "pet": 0,
           "lines": [
-            "Soy Chuchi.",
-            "Mi hermana Pipa y yo",
-            "vemos un charco."
+            "Soy Chuchi. Al salir",
+            "de casa vi el cielo",
+            "en un charco."
           ],
-          "text": "Soy Chuchi. Mi hermana Pipa y yo vemos un charco."
+          "text": "Soy Chuchi. Al salir de casa vi el cielo en un charco."
         },
         {
           "picture": "barco",
           "pet": 0,
           "lines": [
-            "Hago un barco de papel.",
-            "Pipa sopla fuerte",
-            "y el barco se va."
+            "Hice un barco",
+            "de papel. Me daba",
+            "miedo soltarlo.",
+            "¿Y si se hundía?"
           ],
-          "text": "Hago un barco de papel. Pipa sopla fuerte y el barco se va."
+          "text": "Hice un barco de papel. Me daba miedo soltarlo. ¿Y si se hundía?"
         },
         {
-          "picture": "pato",
+          "picture": "charco",
           "pet": 0,
           "lines": [
-            "¡Cuac! Un patito",
-            "sube a bordo.",
-            "¡Ya tenemos capitán!"
+            "Mi hermana Pipa",
+            "se quitó los zapatos",
+            "y cruzó el charco.",
+            "—Aquí lo espero."
           ],
-          "text": "¡Cuac! Un patito sube a bordo. ¡Ya tenemos capitán!"
+          "text": "Mi hermana Pipa se quitó los zapatos y cruzó el charco. —Aquí lo espero."
+        },
+        {
+          "picture": "barco",
+          "pet": 0,
+          "lines": [
+            "Abrí la mano.",
+            "Mi barco cruzó",
+            "el cielo sin chocar",
+            "con una sola nube."
+          ],
+          "text": "Abrí la mano. Mi barco cruzó el cielo sin chocar con una sola nube."
+        },
+        {
+          "picture": "barco",
+          "pet": 0,
+          "lines": [
+            "Pipa lo atrapó.",
+            "—¿Otra vez?",
+            "—Sí. Ahora te espero",
+            "yo en la otra orilla."
+          ],
+          "text": "Pipa lo atrapó. —¿Otra vez? —Sí. Ahora te espero yo en la otra orilla."
         }
       ]
     },
@@ -554,46 +578,58 @@
       "cover": "cohete",
       "pages": [
         {
+          "picture": "luna",
+          "pet": 1,
+          "lines": [
+            "Soy Pipa. Anoche,",
+            "la Luna me siguió",
+            "hasta casa."
+          ],
+          "text": "Soy Pipa. Anoche, la Luna me siguió hasta casa."
+        },
+        {
           "picture": "caja",
           "pet": 1,
           "lines": [
-            "Soy Pipa.",
             "Mi hermano Chuchi",
-            "me trae una caja."
+            "me dio una caja.",
+            "Hice un cohete con",
+            "una ventana redonda."
           ],
-          "text": "Soy Pipa. Mi hermano Chuchi me trae una caja."
+          "text": "Mi hermano Chuchi me dio una caja. Hice un cohete con una ventana redonda."
         },
         {
           "picture": "cohete",
           "pet": 1,
           "lines": [
-            "Le pinto una ventana",
-            "y dos estrellas.",
-            "¡Ya tengo un cohete!"
+            "—¿Adónde vamos?",
+            "—¡A la Luna! Hoy",
+            "me toca a mí",
+            "seguirla a ella."
           ],
-          "text": "Le pinto una ventana y dos estrellas. ¡Ya tengo un cohete!"
+          "text": "—¿Adónde vamos? —¡A la Luna! Hoy me toca a mí seguirla a ella."
         },
         {
           "picture": "luna",
           "pet": 1,
           "lines": [
-            "¡Tres, dos, uno!",
-            "¡A la Luna!",
-            "Toc, toc… ¿Quién llama",
-            "a la puerta?"
+            "Por la ventana vimos",
+            "una luz que venía",
+            "hacia nosotros.",
+            "—¿Otra nave?"
           ],
-          "text": "¡Tres, dos, uno! ¡A la Luna! Toc, toc… ¿Quién llama a la puerta?"
+          "text": "Por la ventana vimos una luz que venía hacia nosotros. —¿Otra nave?"
         },
         {
           "picture": "pera",
           "pet": 1,
           "lines": [
-            "¡Es Chuchi!",
-            "Trae dos peras.",
-            "¡Vamos a merendar",
-            "en la Luna!"
+            "Era mamá con su",
+            "linterna y dos peras.",
+            "—¿Hay sitio para mí?",
+            "Nos apretamos un poco."
           ],
-          "text": "¡Es Chuchi! Trae dos peras. ¡Vamos a merendar en la Luna!"
+          "text": "Era mamá con su linterna y dos peras. —¿Hay sitio para mí? Nos apretamos un poco."
         }
       ]
     },
@@ -606,114 +642,129 @@
           "picture": "mapa",
           "pet": 1,
           "lines": [
-            "Una mañana, Pipa vio",
-            "un mapa en el jardín.",
-            "Corrió a enseñárselo",
-            "a su hermano."
+            "Soy Pipa. Esta mañana",
+            "encontré medio mapa",
+            "dentro de mi zapato."
           ],
-          "text": "Una mañana, Pipa vio un mapa en el jardín. Corrió a enseñárselo a su hermano."
+          "text": "Soy Pipa. Esta mañana encontré medio mapa dentro de mi zapato."
         },
         {
           "picture": "rana",
           "pet": 0,
           "lines": [
-            "Chuchi leyó en voz alta.",
+            "Soy Chuchi. En el mío",
+            "había una rana verde.",
+            "De papel, por suerte."
+          ],
+          "text": "Soy Chuchi. En el mío había una rana verde. De papel, por suerte."
+        },
+        {
+          "picture": "mapa",
+          "pet": 1,
+          "lines": [
+            "¡Era la otra mitad!",
+            "Juntamos los trozos.",
             "«Da tres saltos",
             "como una rana»."
           ],
-          "text": "Chuchi leyó en voz alta. «Da tres saltos como una rana»."
+          "text": "¡Era la otra mitad! Juntamos los trozos. «Da tres saltos como una rana»."
         },
         {
           "picture": "rana",
-          "pet": 2,
+          "pet": 0,
           "lines": [
-            "—¡Uno, dos y tres!",
-            "Al caer, Pipa oyó",
-            "un ruido. ¡Clin!"
+            "Salté con mi hermana.",
+            "¡Uno, dos y tres!",
+            "Al caer oí un ruido",
+            "bajo una hoja. ¡Clin!"
           ],
-          "text": "—¡Uno, dos y tres! Al caer, Pipa oyó un ruido. ¡Clin!"
+          "text": "Salté con mi hermana. ¡Uno, dos y tres! Al caer oí un ruido bajo una hoja. ¡Clin!"
         },
         {
           "picture": "llave",
           "pet": 1,
           "lines": [
-            "Entre las hojas",
-            "brillaba una llave.",
-            "¿Qué podría abrir?"
+            "¡Una llave dorada!",
+            "¿Juntas las sílabas",
+            "que lleva en la cinta?",
+            "me · sa"
           ],
-          "text": "Entre las hojas brillaba una llave. ¿Qué podría abrir?"
+          "text": "¡Una llave dorada! ¿Juntas las sílabas que lleva en la cinta? me · sa"
+        },
+        {
+          "picture": "mesa",
+          "pet": 0,
+          "lines": [
+            "—¡Mesa! —grité.",
+            "Buscamos bajo la mesa",
+            "de la cocina.",
+            "Ni una miga."
+          ],
+          "text": "—¡Mesa! —grité. Buscamos bajo la mesa de la cocina. Ni una miga."
+        },
+        {
+          "picture": "caja",
+          "pet": 1,
+          "lines": [
+            "—Chuchi, ¿y la mesa",
+            "de nuestra nave?",
+            "Le dimos la vuelta",
+            "a la caja del cohete."
+          ],
+          "text": "—Chuchi, ¿y la mesa de nuestra nave? Le dimos la vuelta a la caja del cohete."
+        },
+        {
+          "picture": "cofre",
+          "pet": 0,
+          "lines": [
+            "¡Allí estaba el cofre!",
+            "Giré la llave y Pipa",
+            "levantó la tapa."
+          ],
+          "text": "¡Allí estaba el cofre! Giré la llave y Pipa levantó la tapa."
+        },
+        {
+          "picture": "foto",
+          "pet": 1,
+          "lines": [
+            "¡Una foto nuestra",
+            "de bebés!",
+            "—Mira, Chuchi.",
+            "Me agarras la mano."
+          ],
+          "text": "¡Una foto nuestra de bebés! —Mira, Chuchi. Me agarras la mano."
+        },
+        {
+          "picture": "foto",
+          "pet": 0,
+          "lines": [
+            "Detrás, mamá escribió",
+            "«Mis dos tesoros».",
+            "Volví a darle la mano",
+            "a mi hermana."
+          ],
+          "text": "Detrás, mamá escribió «Mis dos tesoros». Volví a darle la mano a mi hermana."
+        },
+        {
+          "picture": "tesoro",
+          "pet": 1,
+          "lines": [
+            "Papá nos hizo",
+            "otra foto así.",
+            "Guardamos las dos",
+            "en el cofre."
+          ],
+          "text": "Papá nos hizo otra foto así. Guardamos las dos en el cofre."
         },
         {
           "picture": "mapa",
           "pet": 0,
           "lines": [
-            "Detrás del mapa,",
-            "Chuchi vio dos sílabas.",
-            "¿Las juntas?",
-            "me · sa"
+            "Esta vez le dejamos",
+            "a mamá medio mapa",
+            "en cada zapato."
           ],
-          "text": "Detrás del mapa, Chuchi vio dos sílabas. ¿Las juntas? me · sa"
-        },
-        {
-          "picture": "mesa",
-          "pet": 2,
-          "lines": [
-            "—¡Mesa! —dijo Pipa.",
-            "Los dos corrieron",
-            "a la cocina."
-          ],
-          "text": "—¡Mesa! —dijo Pipa. Los dos corrieron a la cocina."
-        },
-        {
-          "picture": "cofre",
-          "pet": 1,
-          "lines": [
-            "Pipa levantó el mantel.",
-            "¡Había un cofre",
-            "bajo la mesa!"
-          ],
-          "text": "Pipa levantó el mantel. ¡Había un cofre bajo la mesa!"
-        },
-        {
-          "picture": "cofre",
-          "pet": 2,
-          "lines": [
-            "Pipa giró la llave.",
-            "Chuchi abrió la tapa",
-            "muy despacio…"
-          ],
-          "text": "Pipa giró la llave. Chuchi abrió la tapa muy despacio…"
-        },
-        {
-          "picture": "tesoro",
-          "pet": 2,
-          "lines": [
-            "Dentro había una foto",
-            "de los dos de bebés",
-            "y una nota de mamá."
-          ],
-          "text": "Dentro había una foto de los dos de bebés y una nota de mamá."
-        },
-        {
-          "picture": "foto",
-          "pet": 2,
-          "lines": [
-            "«Chuchi y Pipa,",
-            "mis dos tesoros.",
-            "Con amor, mamá»."
-          ],
-          "text": "«Chuchi y Pipa, mis dos tesoros. Con amor, mamá»."
-        },
-        {
-          "picture": "mapa",
-          "pet": 2,
-          "lines": [
-            "Los dos dibujaron",
-            "otro mapa esa tarde.",
-            "¡Esta vez le tocaba",
-            "a mamá!"
-          ],
-          "text": "Los dos dibujaron otro mapa esa tarde. ¡Esta vez le tocaba a mamá!"
+          "text": "Esta vez le dejamos a mamá medio mapa en cada zapato."
         }
       ]
     }

@@ -1,13 +1,15 @@
 """Rebuild the standalone page and optional uncompiled DGUS graphics."""
-import os,json,base64,io,subprocess
+import os,json,base64,io,subprocess,hashlib
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from art import assets as A, ink, extras, desktop, bookshelf, storybook
 from reading_art import reading_art
 from story_art import story_art
+from app_icon import build_icons
 os.chdir(Path(__file__).parent.parent)
 read=lambda f:Path('src',f).read_text()
-catalog=json.loads(subprocess.check_output(['node','-e',read('game.js')+read('desktop.js')+read('reading.js')+read('stories.js')+read('catalog.js')]))
+modules='\n'.join(read(file) for file in ('game.js','desktop.js','calc.js','reading.js','stories.js','dialogue.js'))
+catalog=json.loads(subprocess.check_output(['node','-e',modules+'\n'+read('catalog.js')]))
 fontpath=os.getenv('PIPA_FONT','/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf')
 def title(key,bg,t,sz,limit,offset=0,dy=-1,color=ink):
  a=A[bg].copy()
@@ -97,10 +99,31 @@ for i,(k,pic) in enumerate(A.items()):
  'portadas_xywh':catalog['covers'],'cuentos':catalog['books'],
  'recursos':[{'bmp':'%03d.bmp'%i,'id':k,'w':v[2],'h':v[3]} for i,(k,v) in enumerate(manifest.items())]},ensure_ascii=False,indent=2))
 buf=io.BytesIO();atlas.crop((0,0,atlas.width,y+height)).save(buf,'PNG',optimize=True)
-favicon=io.BytesIO()
-A['love'].save(favicon,'PNG')
-html=read('web.html').replace('ICON_DATA',base64.b64encode(favicon.getvalue()).decode()).replace('/*CODE*/','\n'.join(read(file) for file in ('game.js','desktop.js','calc.js','reading.js','stories.js','web.js'))).replace('ATLAS_DATA',json.dumps(manifest,ensure_ascii=False)).replace('BASE64',base64.b64encode(buf.getvalue()).decode())
-Path('index.html').write_text(html)
+build_icons()
+def encoded(data):return base64.b64encode(data).decode('ascii')
+favicon=Path('icons/apple-touch-icon.png').read_bytes()
+lines=json.loads(Path('voices/lines.json').read_text())
+bank={}
+def include(key,text,pet=None):
+ assert lines[key]['text']==text and lines[key].get('pet')==pet, 'Regenera la voz '+key
+ bank[key]=encoded(Path('voices',key+'.mp3').read_bytes())
+for i,card in enumerate(catalog['lessons']):
+ include('word-'+card['word'],card['word'],i%2)
+ include('phrase-'+card['word'],card['sentence'],i%2)
+for book in catalog['books']:
+ for i,page in enumerate(book['pages'],1):
+  include(book['id']+'-'+str(i),page['text'],page['pet'])
+for i,line in enumerate(catalog['greetings']):include('hello-'+str(i),line,i)
+include('welcome',' '.join(catalog['greetings']))
+html=(read('web.html').replace('ICON_DATA',encoded(favicon))
+ .replace('/*CODE*/',modules+'\n'+read('web.js'))
+ .replace('ATLAS_DATA',json.dumps(manifest,ensure_ascii=False)).replace('BASE64',encoded(buf.getvalue()))
+ .replace('VOICE_CHANGE',str(lines['welcome']['change'])).replace('VOICE_BANK',json.dumps(bank,indent=1)))
+worker=read('worker.js')
+version=hashlib.sha256((html+worker).encode()+Path('manifest.webmanifest').read_bytes()
+ +b''.join(p.read_bytes() for p in sorted(Path('icons').glob('*.png')))).hexdigest()[:14]
+Path('index.html').write_text(html.replace('VERSION_KEY',version))
+Path('sw.js').write_text(worker.replace('VERSION_KEY',version))
 print(len(A),'assets,',len(html),'bytes')
 
 # Independent mono PCM clips matching the pitches/envelope of the web preview.

@@ -1,28 +1,32 @@
-// The bars mark natural pauses for the printed lines, not pauses in the audio.
+// The bars mark natural breaks for new readers. Each page has one storyteller.
 const books=[
  {id:'barco',title:'El barco',cover:'barco',pages:[
-  ['charco',0,'Soy Chuchi.|Mi hermana Pipa y yo|vemos un charco.'],
-  ['barco',0,'Hago un barco de papel.|Pipa sopla fuerte|y el barco se va.'],
-  ['pato',0,'¡Cuac! Un patito|sube a bordo.|¡Ya tenemos capitán!']
+  ['charco',0,'Soy Chuchi. Al salir|de casa vi el cielo|en un charco.'],
+  ['barco',0,'Hice un barco|de papel. Me daba|miedo soltarlo.|¿Y si se hundía?'],
+  ['charco',0,'Mi hermana Pipa|se quitó los zapatos|y cruzó el charco.|—Aquí lo espero.'],
+  ['barco',0,'Abrí la mano.|Mi barco cruzó|el cielo sin chocar|con una sola nube.'],
+  ['barco',0,'Pipa lo atrapó.|—¿Otra vez?|—Sí. Ahora te espero|yo en la otra orilla.']
  ]},
  {id:'cohete',title:'Mi cohete',cover:'cohete',pages:[
-  ['caja',1,'Soy Pipa.|Mi hermano Chuchi|me trae una caja.'],
-  ['cohete',1,'Le pinto una ventana|y dos estrellas.|¡Ya tengo un cohete!'],
-  ['luna',1,'¡Tres, dos, uno!|¡A la Luna!|Toc, toc… ¿Quién llama|a la puerta?'],
-  ['pera',1,'¡Es Chuchi!|Trae dos peras.|¡Vamos a merendar|en la Luna!']
+  ['luna',1,'Soy Pipa. Anoche,|la Luna me siguió|hasta casa.'],
+  ['caja',1,'Mi hermano Chuchi|me dio una caja.|Hice un cohete con|una ventana redonda.'],
+  ['cohete',1,'—¿Adónde vamos?|—¡A la Luna! Hoy|me toca a mí|seguirla a ella.'],
+  ['luna',1,'Por la ventana vimos|una luz que venía|hacia nosotros.|—¿Otra nave?'],
+  ['pera',1,'Era mamá con su|linterna y dos peras.|—¿Hay sitio para mí?|Nos apretamos un poco.']
  ]},
  {id:'tesoro',title:'El tesoro',cover:'cofre',pages:[
-  ['mapa',1,'Una mañana, Pipa vio|un mapa en el jardín.|Corrió a enseñárselo|a su hermano.'],
-  ['rana',0,'Chuchi leyó en voz alta.|«Da tres saltos|como una rana».'],
-  ['rana',2,'—¡Uno, dos y tres!|Al caer, Pipa oyó|un ruido. ¡Clin!'],
-  ['llave',1,'Entre las hojas|brillaba una llave.|¿Qué podría abrir?'],
-  ['mapa',0,'Detrás del mapa,|Chuchi vio dos sílabas.|¿Las juntas?|me · sa'],
-  ['mesa',2,'—¡Mesa! —dijo Pipa.|Los dos corrieron|a la cocina.'],
-  ['cofre',1,'Pipa levantó el mantel.|¡Había un cofre|bajo la mesa!'],
-  ['cofre',2,'Pipa giró la llave.|Chuchi abrió la tapa|muy despacio…'],
-  ['tesoro',2,'Dentro había una foto|de los dos de bebés|y una nota de mamá.'],
-  ['foto',2,'«Chuchi y Pipa,|mis dos tesoros.|Con amor, mamá».'],
-  ['mapa',2,'Los dos dibujaron|otro mapa esa tarde.|¡Esta vez le tocaba|a mamá!']
+  ['mapa',1,'Soy Pipa. Esta mañana|encontré medio mapa|dentro de mi zapato.'],
+  ['rana',0,'Soy Chuchi. En el mío|había una rana verde.|De papel, por suerte.'],
+  ['mapa',1,'¡Era la otra mitad!|Juntamos los trozos.|«Da tres saltos|como una rana».'],
+  ['rana',0,'Salté con mi hermana.|¡Uno, dos y tres!|Al caer oí un ruido|bajo una hoja. ¡Clin!'],
+  ['llave',1,'¡Una llave dorada!|¿Juntas las sílabas|que lleva en la cinta?|me · sa'],
+  ['mesa',0,'—¡Mesa! —grité.|Buscamos bajo la mesa|de la cocina.|Ni una miga.'],
+  ['caja',1,'—Chuchi, ¿y la mesa|de nuestra nave?|Le dimos la vuelta|a la caja del cohete.'],
+  ['cofre',0,'¡Allí estaba el cofre!|Giré la llave y Pipa|levantó la tapa.'],
+  ['foto',1,'¡Una foto nuestra|de bebés!|—Mira, Chuchi.|Me agarras la mano.'],
+  ['foto',0,'Detrás, mamá escribió|«Mis dos tesoros».|Volví a darle la mano|a mi hermana.'],
+  ['tesoro',1,'Papá nos hizo|otra foto así.|Guardamos las dos|en el cofre.'],
+  ['mapa',0,'Esta vez le dejamos|a mamá medio mapa|en cada zapato.']
  ]}
 ].map(book=>({...book,pages:book.pages.map(([picture,pet,print])=>({
  picture,pet,lines:print.split('|'),text:print.replaceAll('|',' ')

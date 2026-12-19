@@ -52,18 +52,19 @@ function hugScene(t){
 function drawGarden(p,t,home,garden,done,happy){
  const bloom=count(s)===3?3+(s.day-1)%3:count(s);
  draw('pot'+bloom,206,108);
- const cx=[126,354],social=home&&s.buddy<0&&!s.glow&&tick%112>=88,which=(tick>>4)%2;
+ const talking=home||garden?greetingPet():-1;
+ const cx=[126,354],social=talking<0&&home&&s.buddy<0&&!s.glow&&tick%112>=88,which=(tick>>4)%2;
  for(let i=0;i<2;i++){
    const x=cx[i],active=(s.glow&&s.pet===i)||(p==='memory'&&(role(s,s.act)^(s.act===2?1:0))===i);
    let pose=tick%8<4?'idle':'up';
    if((tick+i*23)%41===1)pose='blink';
    if(social)pose=i===which?'wave':'joy';
-   if(active)pose='wave';
+   if(active||talking===i)pose='wave';
    if(happy)pose='joy';
    const lift=(active&&s.glow>2||happy&&t%6<3)?6:0;
    petSprite(i,pose,x,lift);
    draw(pets[i],x-44,183);
-   if((active&&(home||garden))||happy||social)draw('small',x-10,46-(tick%4)*2);
+   if(talking===i||(active&&(home||garden))||happy||social)draw('small',x-10,46-(tick%4)*2);
    if(s.buddy===1-i&&!s.glow)draw('small',x-10,46-(tick%4)*2);
    if(p==='pick'||(s.turn===i&&['share','catch'].includes(p)))draw('arrow',x-14,45+(tick%4<2?0:4));
    if(home&&(s.mask===7||tick%28<7))draw('star',x+(i?66:-80),88+(tick%4)*2);
@@ -168,40 +169,54 @@ function drawMenu(){
  return 'Mi ordenador. Página '+(menuPage+1)+' de '+menuPages+'. '+names.join('. ')
 }
 
-// Only fixed passages from the game are sent to the browser's optional voice.
-let speech=null,voiceHint='';
+// A single combined clip lets both siblings speak on one tap, including on iOS.
+const clips=VOICE_BANK,changeAt=VOICE_CHANGE;
+let speech=null,voiceHint='',needsWelcome=false;
 function stopReading(){
  if(speech){
-  speech.onerror=speech.onend=null;
-  speech=null;
-  window.speechSynthesis.cancel()
+  speech.onerror=speech.onended=null;
+  speech.pause();speech=null
  }
+ $('hello').removeAttribute('data-active');
  voiceHint=''
 }
-function readAloud(){
+function playClip(id,autoplay=false){
  stopReading();
  if(mute){voiceHint='Activa el sonido';return}
- const synth=window.speechSynthesis;
- const unavailable=()=>{
-  speech=null;voiceHint='Sin voz en español';
-  if(readingApp())render()
- };
- if(!synth||!window.SpeechSynthesisUtterance)return unavailable();
- const state=reader.view();
- const voices=synth.getVoices();
- const spanish=voices.filter(v=>/^es([-_]|$)/i.test(v.lang));
- if(voices.length&&!spanish.length)return unavailable();
- const voice=spanish.find(v=>v.localService&&v.lang==='es-ES')||
-             spanish.find(v=>v.localService)||spanish.find(v=>v.lang==='es-ES')||spanish[0];
- const text=app==='stories'?library.view().page.text:(state.solved?state.sentence:state.word);
- const utterance=new SpeechSynthesisUtterance(text.replaceAll(' · ',', '));
- utterance.lang=voice?.lang||'es-ES';
- if(voice)utterance.voice=voice;
- utterance.rate=.78;
- utterance.onerror=()=>{if(speech===utterance)unavailable()};
- utterance.onend=()=>{if(speech===utterance)speech=null};
- speech=utterance;
- try{synth.speak(utterance)}catch{unavailable()}
+ needsWelcome=false;
+ const clip=new Audio('data:audio/mpeg;base64,'+clips[id]);
+ speech=clip;
+ clip.dataset.clip=id;
+ if(id==='welcome')$('hello').setAttribute('data-active','');
+ function finish(error){
+  if(clip!==speech)return;
+  speech=null;
+  if(error&&autoplay){
+   needsWelcome=true
+  }else{
+   $('hello').removeAttribute('data-active');
+   if(error)voiceHint='Sin voz'
+  }
+  render()
+ }
+ clip.onended=()=>finish(false);
+ clip.onerror=()=>finish(true);
+ try{clip.play()?.catch(()=>finish(true))}catch{finish(true)}
+}
+function greetingPet(){
+ const id=speech?.dataset.clip;
+ if(id==='welcome')return Number(speech.currentTime>=changeAt);
+ if(id==='hello-0'||id==='hello-1')return Number(id.at(-1));
+ return -1
+}
+function readAloud(){
+ if(app==='stories'){
+  const {book,number}=library.view();
+  playClip(book.id+'-'+(number+1))
+ }else{
+  const {solved,word}=reader.view();
+  playClip((solved?'phrase-':'word-')+word)
+ }
 }
 function useReader(key){
  if(key==='listen'){readAloud();return render()}
@@ -344,9 +359,18 @@ function drawGame(){
  const {phase:p,age:t}=s,home=p==='home',garden=p==='garden',done=p==='win',happy=done||p==='duet'||(garden&&s.glow);
  const msg=promptText(s);
  draw('meadow',0,0);
- drawDay();
- draw('p'+msg,121,7);draw('hearts',378,7);
- for(let i=0;i<3;i++)draw(s.mask&(1<<i)?'full':'empty',386+i*27,11);
+ const talking=home||garden?greetingPet():-1;
+ if(talking>=0||needsWelcome&&(home||garden)){
+   miniature('prompt',59,7,410,32);
+   ctx.save();ctx.textBaseline='middle';ctx.textAlign='center';ctx.font=font(18);
+   ctx.fillStyle=talking===0?'#80284f':'#51305f';
+   ctx.fillText(greetings[talking]||'Toca para oír el saludo',264,22,386);
+   ctx.restore()
+ }else{
+   drawDay();
+   draw('p'+msg,121,7);draw('hearts',378,7);
+   for(let i=0;i<3;i++)draw(s.mask&(1<<i)?'full':'empty',386+i*27,11)
+ }
  if(p==='hug')hugScene(t);
  else drawGarden(p,t,home,garden,done,happy);
  const labels=row(s);
@@ -400,10 +424,9 @@ function render(){
  })
 }
 function switchApp(next){
- if(readingApp())stopReading();
+ stopReading();
  if(app==='stories')library.close();
  clearTimeout(pending);pending=null;held=null;app=next;
- if(readingApp())window.speechSynthesis?.getVoices();
  $('screen').setAttribute('aria-label',appNames[app]);
  render()
 }
@@ -423,7 +446,14 @@ function act(k){
    calc.press(key);play(key==='='?'ding':key==='C'?'hint':0);return render()
  }
  const prev=s.day+'-'+s.mask;
- play(tap(s,k));if(prev!==s.day+'-'+s.mask)save();render()
+ const greeting=k<2&&(s.phase==='home'||s.phase==='garden');
+ const note=tap(s,k);
+ stopReading();
+ if(greeting&&note===k){
+  if(!needsWelcome&&!mute)playClip('hello-'+k)
+ }
+ else play(note);
+ if(prev!==s.day+'-'+s.mask)save();render()
 }
 function soundOn(){
  if(mute)return;
@@ -432,8 +462,13 @@ function soundOn(){
 function submit(k){
  if(!available(k)||pending!==null)return;
  soundOn();
- if(!delay)return act(k);
- pending=setTimeout(()=>{pending=null;act(k)},delay)
+ const firstTap=needsWelcome;
+ function run(){
+  pending=null;act(k);
+  if(firstTap&&!mute){playClip('welcome');render()}
+ }
+ if(!delay)return run();
+ pending=setTimeout(run,delay)
 }
 const buttons=rects.map(([x,y,w,h],k)=>{
  const b=document.createElement('button');b.className='hit';b.hidden=true;b.type='button';
@@ -452,6 +487,9 @@ $('screen').addEventListener('pointerdown',e=>{
  held={id:e.pointerId,k};$('screen').setPointerCapture(e.pointerId);e.preventDefault();soundOn();render()
 });
 function release(e){
+ if(e.type==='pointerup'&&e.isPrimary&&!held&&needsWelcome&&at(e)===-1){
+  playClip('welcome');return render()
+ }
  if(!held||held.id!==e.pointerId)return;
  const k=held.k;held=null;
  if(e.type==='pointerup'&&at(e)===k)submit(k);
@@ -482,9 +520,11 @@ document.addEventListener('keydown',e=>{
  if(n<0)return;
  e.preventDefault();submit(firstDigit+n)
 });
+$('hello').onclick=()=>{playClip('welcome');render()};
 $('audio').onclick=()=>{
  mute=!mute;$('audio').setAttribute('aria-pressed',String(!mute));$('audioname').textContent=mute?'Silencio':'Sonido';
- stopReading();if(readingApp())render();
+ $('hello').disabled=mute;
+ needsWelcome=false;stopReading();render();
  if(!mute){soundOn();play('ding')}
 };
 $('zoom').onclick=()=>{
@@ -498,4 +538,12 @@ $('boxes').onchange=render;
 $('delay').onchange=e=>delay=+e.target.value;
 $('speed').onchange=e=>stepMs=+e.target.value;
 $('reset').onclick=()=>{clearTimeout(pending);pending=null;held=null;s=fresh();save();switchApp('game');$('testpanel').close()};
-sheet.onload=()=>{render();loop()};sheet.src='data:image/png;base64,BASE64';
+sheet.onload=()=>{
+ if(document.hidden)needsWelcome=true;
+ else playClip('welcome',true);
+ render();loop()
+};
+sheet.src='data:image/png;base64,BASE64';
+if('serviceWorker' in navigator&&window.isSecureContext&&location.pathname.startsWith('/chuchi-y-pipa/')){
+ navigator.serviceWorker.register('./sw.js?v=VERSION_KEY',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+}

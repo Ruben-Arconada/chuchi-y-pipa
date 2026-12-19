@@ -3,6 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff5df">
+<meta name="apple-mobile-web-app-title" content="Chuchi y Pipa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="data:image/png;base64,ICON_DATA">
 <title>Chuchi y Pipa · Mi ordenador</title>
 <style>
@@ -31,6 +36,9 @@ nav button{font-weight:650;font-size:clamp(12px,1.7cqw,16px);min-height:44px;pad
 nav button:hover{background:#fffcf2;box-shadow:0 2px 0 #decaaf}
 nav svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #audio[aria-pressed=false] svg path:last-child{display:none}
+#hello svg{fill:#ff9ab6}
+#hello[data-active]{background:#ffdeed;color:var(--ink);box-shadow:0 2px 0 #de9ab3}
+#hello:disabled{opacity:.55}
 dialog{max-width:min(440px,93vw);max-height:90svh;padding:24px;color:var(--ink);background:#fffaf0;border:3px solid var(--line);border-radius:26px;box-shadow:0 5px var(--line);font-family:system-ui,sans-serif;font-size:15px}
 dialog::backdrop{background:#33243f88}
 h2{font-size:22px;margin:0 0 14px}
@@ -53,11 +61,16 @@ input{width:22px;height:22px;accent-color:#7850a8}
  .shell .stamp{width:6.4cqw;height:6.4cqw;top:auto;bottom:3.75cqw}
  .paw{left:10cqw}.flower{right:10cqw}
  h1{font-size:5.15cqw;bottom:2.45cqw}
- nav button{flex-direction:column;gap:4px;padding:6px;min-width:19vw}nav{gap:1vw}body{background-size:14px 14px}
+ nav button{flex-direction:column;gap:4px;padding:4px 2px;min-width:16vw;font-size:clamp(11px,3vw,13px)}nav{gap:1vw}body{background-size:14px 14px}
 }
 @media(max-height:540px) and (orientation:landscape){
- main{width:min(93vw,calc((100svh - 65px)*1.21));margin:0}
- nav{margin-top:2.6cqw}nav button{font-size:12px;flex-direction:row;min-width:0;padding:4px}
+ body{padding-bottom:env(safe-area-inset-bottom,0px)}
+ main{width:min(93vw,calc((100svh - 65px - env(safe-area-inset-bottom,0px))*1.21));margin:0}
+ .zoom main{width:min(calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),calc((100svh - 54px - env(safe-area-inset-bottom,0px))*1.7647))}
+ nav{margin-top:2.6cqw;gap:1cqw}nav button{font-size:12px;flex-direction:row;min-width:0;padding:4px;gap:4px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ nav button{font-size:11px;flex-direction:column;padding:2px;gap:3px;flex:1}
 }
 </style>
 <main>
@@ -104,6 +117,7 @@ input{width:22px;height:22px;accent-color:#7850a8}
 <div class="sr" id="status" role="status"></div>
 </div></div></section>
 <nav aria-label="Simulador">
+<button id="hello"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 13C-3 5.6 6.8-.5 12 6.1 17.2-.5 27 5.6 20.2 13Z"/></svg>Saludo</button>
 <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 2.5M12 17v.1"/></svg>Cómo jugar</button>
 <button id="audio" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg><span id="audioname">Sonido</span></button>
 <button id="test"><svg viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Pruebas</button>
@@ -116,7 +130,8 @@ input{width:22px;height:22px;accent-color:#7850a8}
 <p>Toca la casita de la izquierda para abrir el menú. Usa las flechas de los lados para ver más aplicaciones. El jardín te espera donde lo dejaste.</p>
 <p><b>A leer.</b> Lee la palabra y toca su dibujo. Si necesitas ayuda, toca <b>Sílabas</b> o <b>Letras</b>. Con <b>Aa</b> cambias entre mayúsculas y minúsculas. Cuando aciertes, aparecerá una frase cortita.</p>
 <p><b>Cuentos.</b> Toca una portada. Chuchi te cuenta <b>El barco</b> y su hermana Pipa te cuenta <b>Mi cohete</b>. En <b>El tesoro</b> hay una pista para ti. Puedes usar <b>Aa</b> también aquí. Cada cuento recuerda tu página. Al tocar <b>Fin</b> podrás leerlo de nuevo desde el principio.</p>
-<p><b>Oír</b> lee la palabra, la frase o la página con la voz en español del navegador, si está disponible. Con la flecha vuelves atrás. Toca <b>Siguiente</b> cuando quieras avanzar.</p>
+<p>Con <b>Oír</b>, Chuchi o Pipa te leen la palabra, la frase o la página. Puedes escucharla tantas veces como quieras. Con la flecha vuelves atrás. Toca <b>Siguiente</b> cuando quieras avanzar.</p>
+<p>Toca el corazón de <b>Saludo</b> para escuchar a los dos. En el jardín puedes tocar a cada uno para oír su voz. Con <b>Sonido</b> puedes jugar en silencio.</p>
 <p><b>Calculadora.</b> Toca un número, el signo, otro número y luego <b>=</b>. Con la flecha borras la última cifra y con <b>C</b> empiezas de nuevo. También puedes usar el teclado.</p>
 <h3>El jardín de los dos</h3>
 <p>Chuchi es un conejito rosa y Pipa es su hermana gatita. Ayúdales a conseguir tres corazones para que florezca su planta. Puedes empezar por el juego que quieras.</p>

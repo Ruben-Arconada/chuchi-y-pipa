@@ -1,6 +1,12 @@
 # Chuchi y Pipa · El jardín de los dos
 
-Abre [el juego en el móvil](https://ruben-arconada.github.io/chuchi-y-pipa/) o usa [index.html](index.html) en un navegador moderno. El archivo funciona solo, incluso sin red. En un teléfono, gira la pantalla y elige **Ampliar**. Para una web estática basta con publicar ese archivo en la raíz del sitio. El resto del proyecto sirve para editar, probar y preparar la adaptación a la DWIN.
+Abre [el juego en el móvil](https://ruben-arconada.github.io/chuchi-y-pipa/) o usa [index.html](index.html) en un navegador moderno. Gira el teléfono y toca **Ampliar** para leer con la letra más grande.
+
+## En el iPhone
+
+En Safari, toca **Compartir → Añadir a pantalla de inicio**, activa **Abrir como app web** y pulsa **Añadir**. Abre el nuevo icono con conexión la primera vez para que se guarden el juego y las voces. Luego podrás jugar sin red mientras el dispositivo conserve esa copia. Cada teléfono guarda su propia partida. [Guía de Apple](https://support.apple.com/es-es/guide/iphone/iphea86e5236/ios).
+
+Chuchi y Pipa saludan al abrir el juego. Si el navegador espera un toque, pulsa el corazón **Saludo** para oír a los dos. En el jardín puedes tocar a cada hermano para escuchar su voz. **Sonido** activa el silencio y detiene la lectura.
 
 ## Mi ordenador
 
@@ -16,13 +22,13 @@ El marco reproduce las dos orejas de Chuchi a la izquierda y las dos de Pipa a l
 
 Lee la palabra y toca uno de los dos dibujos. Si dudas, **Sílabas** separa la palabra en colores, como **lu · na**. En las palabras de una sola sílaba, **Letras** permite ver cada letra. Toca **Juntar** para volver a la palabra entera. **Aa** cambia entre mayúsculas y minúsculas.
 
-Puedes probar todas las veces que quieras. Al acertar, Chuchi y Pipa aparecen con una frase corta. **Oír** lee la palabra o la frase despacio si el navegador dispone de voz en español. Algunas voces necesitan conexión. Toda la actividad se puede completar en silencio.
+Puedes probar todas las veces que quieras. Al acertar, Chuchi y Pipa aparecen con una frase corta. Toca **Oír** para que uno de los hermanos te lea la palabra o la frase despacio. Puedes repetirla o jugar en silencio.
 
 La flecha izquierda y **Siguiente** permiten recorrer las 18 palabras sin reloj ni puntuación. El navegador recuerda la última palabra y cómo te gusta verla. La partida del jardín se guarda por separado.
 
 ## Cuentos
 
-Toca una portada para empezar. Chuchi cuenta **El barco** en tres páginas y su hermana Pipa cuenta **Mi cohete** en cuatro. En **El tesoro**, de once páginas, los hermanitos buscan una pista y te piden ayuda para leerla.
+Toca una portada para empezar. En **El barco**, Chuchi tiene miedo de soltar su barco de papel. En **Mi cohete**, Pipa va tras la Luna hasta que una luz se acerca a su nave. Cada uno cuenta su aventura en cinco páginas. En **El tesoro** se turnan durante doce páginas para descifrar un mapa con tu ayuda.
 
 Cada página tiene un dibujo y un párrafo. **Aa** cambia el tipo de letra tanto en los cuentos como en las palabras. **Oír** lee solo la página abierta. Toca **Siguiente** para avanzar o la flecha para volver atrás. **Cuentos** te devuelve a las portadas. Cada historia recuerda su página en este navegador. Al tocar **Fin** vuelve a estar lista para leer desde el principio.
 
@@ -55,4 +61,12 @@ El navegador guarda el día, los corazones y los papeles de cada hermano al term
 
 Para regenerar los archivos hacen falta Node.js, Python 3 con Pillow y una tipografía redondeada local. Ejecuta `python3 src/build.py` desde esta carpeta. De forma predeterminada usa Arial Rounded Bold en macOS. Se puede indicar otra fuente TTF mediante la variable de entorno `PIPA_FONT`. Jugar no requiere instalar nada.
 
-Para repetir las comprobaciones en Chrome, sirve la página en localhost y ábrela con Playwright CLI en una sesión nueva. Crea la carpeta `output/playwright` y ejecuta `playwright-cli run-code --filename tests/reading.js`, `playwright-cli run-code --filename tests/desktop.js`, `playwright-cli run-code --filename tests/hug.js`, `playwright-cli run-code --filename tests/round.js` y después `playwright-cli run-code --filename tests/touch.js`. Empieza con una partida nueva. Los recorridos utilizan la emulación táctil de Chromium. La prueba de lectura simula la voz para comprobar el texto y cuándo se detiene.
+El HTML incluye todas las ilustraciones y voces y puede abrirse como archivo. La instalación web en GitHub Pages también usa `manifest.webmanifest`, `icons/` y `sw.js` bajo `/chuchi-y-pipa/`. Al compilar, `src/app_icon.py` dibuja el icono y `src/worker.js` recibe una versión nueva si cambia el contenido.
+
+Para repetir las comprobaciones de pantalla, sirve la carpeta superior en localhost y abre la ruta `/chuchi-y-pipa/` con Playwright CLI en una sesión nueva de Chrome. Crea `output/playwright` y ejecuta `playwright-cli run-code --filename tests/install.js`. Repite con `stories.js`, `reading.js`, `desktop.js`, `hug.js`, `round.js` y `touch.js` de la misma carpeta. La prueba de instalación decodifica cada MP3, simula el bloqueo inicial del sonido y abre el juego sin conexión. Las pruebas de lectura comprueban qué audio se reproduce y cuándo se detiene.
+
+## Voces de los personajes
+
+Los 61 MP3 de `voices/` se generan localmente. Son interpretaciones sintéticas en castellano con ritmo, tono, formantes y pausas ajustados para los dos personajes. Se usaron [Piper, modelo es_ES-sharvard-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium) y Praat. El [corpus Sharvard](https://datashare.ed.ac.uk/handle/10283/574) de Vincent Aubanel, María Luisa García Lecumberri y Martin Cooke se distribuye con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Referencia del corpus](https://doi.org/10.3109/14992027.2014.907507).
+
+Para cambiar un texto, edita `src/dialogue.js`, `src/reading.js` o `src/stories.js`. Para generar nuevos audios usa Python 3.12 con `piper-tts==1.9.2`, `praat-parselmouth==0.4.7`, NumPy, SciPy y FFmpeg. Coloca el modelo y su configuración en `output/voices/sharvard.onnx` y `output/voices/sharvard.onnx.json`. Ejecuta `python3 src/make_voices.py barco-2` para regenerar una página u omite el identificador para regenerar todo. Escucha el resultado y ejecuta `python3 src/build.py`. El montaje comprueba el texto y el narrador de cada clip contra `voices/lines.json`. Para abrir la web o recompilarla con los MP3 incluidos no hace falta el modelo.
