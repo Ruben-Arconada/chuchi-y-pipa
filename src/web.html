@@ -47,6 +47,9 @@ form{margin-top:20px;display:flex;justify-content:end}
 summary{cursor:pointer}details{margin-top:16px}details button{background:#ffded2}
 label{display:flex;justify-content:space-between;align-items:center;margin:14px 0;gap:8px}select{background:white;border:1px solid #937697;border-radius:10px;padding:5px}
 input{width:22px;height:22px;accent-color:#7850a8}
+#freespace{width:109px;height:36px;border:1px solid #937697;border-radius:8px;font-size:16px;padding:5px}
+#capacity{padding:10px 12px;border-radius:13px;background:#efe8ff;line-height:1.4}
+#balance{font-weight:bold;color:#53436c}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .zoom{background:#201a27;color:#fff5da}
 .zoom main{width:min(100vw,calc((100svh - 54px)*1.7647));margin:0}
@@ -182,16 +185,20 @@ input{width:22px;height:22px;accent-color:#7850a8}
 </main>
 <dialog id="helppanel" aria-labelledby="how">
 <h2 id="how">Mi ordenador</h2>
-<p>Toca la casita de la izquierda para abrir el menú. Usa las flechas de los lados para ver más aplicaciones. El jardín te espera donde lo dejaste.</p>
+<p>La casita de la izquierda abre el menú. En la primera página puedes jugar y entrar en <b>Mi casa</b>. Una flecha a la derecha te lleva a las palabras y los cuentos. Una a la izquierda te lleva a los números y la calculadora.</p>
+<p>La puerta verde <b>Casa</b> te lleva de una habitación a otra. Puedes jugar en el <b>Salón</b> o en el <b>Jardín</b>.</p>
+<p>En <b>Ropa</b>, toca el nombre de Chuchi o de Pipa. Elige un conjunto, un color para la ropa y otro para el pelo. ¡Mira el espejo!</p>
+<p>En <b>Dormir</b>, toca el osito de cada cama para darles a Tito y a Lola o para guardarlos. Toca <b>Dormir</b> para arroparlos. Seguirán dormidos hasta que pulses <b>Despertar</b>, aunque cierres el juego.</p>
+<p>En la <b>Cocina</b> toca a uno de los dos y elige qué darle de comer. En el <b>Baño</b> elige quién va y qué necesita. Después, tira de la cadena y ayúdale a lavarse las manos.</p>
 <p>Al ampliar en horizontal, toca las tres rayas de la derecha para abrir <b>Opciones</b>. Desde ahí puedes cambiar el sonido o salir de la vista ampliada.</p>
 <p><b>A contar.</b> Cuenta los dibujos y toca uno de los dos números. Para sumar, cuenta los dos grupos juntos. Para restar, cuenta solo los dibujos sin tachar. Usa las flechas cuando quieras cambiar de ejercicio.</p>
 <p><b>A leer.</b> Lee la palabra y toca su dibujo. Si necesitas ayuda, toca <b>Sílabas</b> o <b>Letras</b>. Con <b>Aa</b> cambias entre mayúsculas y minúsculas. Cuando aciertes, aparecerá una frase cortita.</p>
-<p><b>Cuentos.</b> Toca una portada. Chuchi te cuenta <b>El barco</b> y su hermana Pipa te cuenta <b>Mi cohete</b>. En <b>El tesoro</b> hay una pista para ti. Puedes usar <b>Aa</b> también aquí. Cada cuento recuerda tu página. Al tocar <b>Fin</b> podrás leerlo de nuevo desde el principio.</p>
+<p>En <b>Cuentos</b> toca una portada. Las flechas de arriba te llevan a otro estante. Allí están <b>Dos pipas</b>, <b>El faro</b> y <b>La mancha</b>. Usa <b>Aa</b> para cambiar las letras. Cada cuento recuerda tu página. Al tocar <b>Fin</b> podrás leerlo de nuevo desde el principio.</p>
 <p>Con <b>Oír</b>, Chuchi o Pipa te leen la palabra, la frase o la página. Puedes escucharla tantas veces como quieras. Con la flecha vuelves atrás. Toca <b>Siguiente</b> cuando quieras avanzar.</p>
 <p>Toca el corazón de <b>Saludo</b> para escuchar a los dos. En el jardín puedes tocar a cada uno para oír su voz. Con <b>Sonido</b> puedes jugar en silencio.</p>
 <p><b>Calculadora.</b> Toca un número, el signo, otro número y luego <b>=</b>. Con la flecha borras la última cifra y con <b>C</b> empiezas de nuevo. También puedes usar el teclado.</p>
 <h3>El jardín de los dos</h3>
-<p>Chuchi es un conejito rosa y Pipa es su hermana gatita. Ayúdales a conseguir tres corazones para que florezca su planta. Puedes empezar por el juego que quieras.</p>
+<p>Chuchi es un conejito y Pipa es su hermana gatita. Ayúdales a conseguir tres corazones para que florezca su planta. Puedes empezar por el juego que quieras.</p>
 <p><b>Abrazo.</b> En el jardín toca primero a uno y después al otro. ¡Se dan un achuchón! Puedes hacerlo cuando quieras, incluso después de que florezca la planta.</p>
 <p><b>Merienda.</b> Elige quién reparte las fresas. Toca al otro para darle la suya.</p>
 <p><b>Pelota.</b> Elige quién lanza y toca a quien recibe la pelota. Haz tres pases sin prisa.</p>
@@ -206,7 +213,12 @@ input{width:22px;height:22px;accent-color:#7850a8}
 <label>Cadencia de animación<select id="speed"><option value="120">120 ms · 8,3 fps</option><option value="160">160 ms · 6,25 fps</option><option value="200">200 ms · 5 fps</option></select></label>
 <label>Retardo al soltar<select id="delay"><option value="0">Sin añadir</option><option value="40">+40 ms</option><option value="120">+120 ms</option><option value="240">+240 ms</option></select></label>
 <label>Mostrar zonas táctiles<input id="boxes" type="checkbox"></label>
-<p>Se guardan el día, los corazones y los recuerdos en este navegador. Los ajustes de prueba se restablecen al recargar.</p>
+<p>Este navegador recuerda el día, los corazones, la ropa, los colores, la última comida, el sueño y los peluches. Los ajustes de prueba se restablecen al recargar.</p>
+<details id="capacity"><summary>Espacio en la DWIN y la microSD</summary>
+<p>SPACE_DATA</p>
+<p>La tarjeta sirve para instalar. La memoria interna y la reproducción quedan pendientes de comprobar en la pantalla.</p>
+<label>MiB libres en la tarjeta<input id="freespace" inputmode="decimal" placeholder="Opcional" autocomplete="off"></label>
+<div id="balance" aria-live="polite"></div></details>
 <details><summary>Reiniciar la partida</summary><p>Se perderán el día y los corazones actuales.</p><button id="reset">Borrar y volver al día 1</button></details>
 <form method="dialog"><button>Volver al juego</button></form>
 </dialog>

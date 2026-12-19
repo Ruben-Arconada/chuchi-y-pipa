@@ -52,9 +52,11 @@ def record(lines, keys, seed):
     for pet, (speaker, transcript) in enumerate(SPEAKERS):
         reference = subprocess.check_output(['ffmpeg','-loglevel','error','-i',
             str(ROOT/'src/speakers'/f'{speaker}.flac'),'-ar',str(RATE),'-ac','1','-f','f32le','pipe:1'])
-        for group, (prefix, limit) in enumerate([(('barco','cohete','tesoro'),139),
+        short_lines = ('phrase-', 'word-', 'hello-')
+        for group, (prefix, limit) in enumerate([(None,139),
                                                  ('phrase-',65),('word-',41),('hello-',70)]):
-            ids = [k for k in keys if k.startswith(prefix) and lines[k]['pet']==pet]
+            ids = [k for k in keys if lines[k]['pet']==pet and
+                   (k.startswith(prefix) if prefix else not k.startswith(short_lines))]
             if not ids:
                 continue
             mx.random.seed(seed + group + pet*13)

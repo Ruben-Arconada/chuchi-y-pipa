@@ -242,5 +242,85 @@
   "welcome": {
     "text": "¡Hola! ¿Jugamos un ratito? ¡Yo quiero leer un cuento contigo!",
     "change": 2.825
+  },
+  "pipas-1": {
+    "text": "El abuelo me dio dos pipas de girasol. Una para mí y otra para Chuchi.",
+    "pet": 1
+  },
+  "pipas-2": {
+    "text": "Las plantamos en dos macetas. En la mía asomaron dos hojas verdes.",
+    "pet": 0
+  },
+  "pipas-3": {
+    "text": "En la mía solo había tierra. Cada mañana me asomaba a mirar.",
+    "pet": 1
+  },
+  "pipas-4": {
+    "text": "Quise darle mi planta. —Gracias, Chuchi. ¿Te sientas conmigo a esperar?",
+    "pet": 0
+  },
+  "pipas-5": {
+    "text": "Contamos hormigas. Aprendimos a silbar. Y una mañana… ¡Dos hojas!",
+    "pet": 1
+  },
+  "pipas-6": {
+    "text": "Al final del verano, Pipa y yo recogimos un puñado de pipas. ¿Quieres una?",
+    "pet": 0
+  },
+  "faro-1": {
+    "text": "Desde mi cama veía el faro. Cada noche le decía adiós con mi linterna.",
+    "pet": 0
+  },
+  "faro-2": {
+    "text": "Yo dormía al lado. Una noche la niebla se tragó su luz.",
+    "pet": 1
+  },
+  "faro-3": {
+    "text": "—Pipa, ¿y si el faro se ha perdido? Mi voz sonó muy pequeña.",
+    "pet": 0
+  },
+  "faro-4": {
+    "text": "Saqué mi linterna. —Podemos enseñarle el camino de vuelta.",
+    "pet": 1
+  },
+  "faro-5": {
+    "text": "Una luz corta y dos largas. Era nuestra forma de decir «Estamos aquí».",
+    "pet": 0
+  },
+  "faro-6": {
+    "text": "Al amanecer volvió a brillar el faro. —¿Nos habrá visto?",
+    "pet": 1
+  },
+  "faro-7": {
+    "text": "Una luz corta. Dos largas. Pipa y yo nos miramos y sonreímos.",
+    "pet": 0
+  },
+  "mancha-1": {
+    "text": "Pinté el mar para la abuela. Me llevó toda la tarde.",
+    "pet": 1
+  },
+  "mancha-2": {
+    "text": "Al pasar, derramé la pintura negra sobre el dibujo de mi hermana.",
+    "pet": 0
+  },
+  "mancha-3": {
+    "text": "—¡Lo has estropeado! Me ardían las orejas. No quería mirarlo.",
+    "pet": 1
+  },
+  "mancha-4": {
+    "text": "—Lo siento, Pipa. ¿Quieres otra hoja? —Ahora quiero estar sola.",
+    "pet": 0
+  },
+  "mancha-5": {
+    "text": "Al rato vi algo en la mancha. —Chuchi, ¿me traes la pintura blanca?",
+    "pet": 1
+  },
+  "mancha-6": {
+    "text": "Pipa pintó un ojo y una sonrisa. —¿Le haces tú el chorro de agua?",
+    "pet": 0
+  },
+  "mancha-7": {
+    "text": "La abuela colgó nuestra ballena en la cocina. La llamamos Mancha.",
+    "pet": 1
   }
 }

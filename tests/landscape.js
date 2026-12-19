@@ -47,7 +47,7 @@ async page=>{
   await tap('Opciones');await shot('options');await p.touchscreen.tap(26,146);await expanded(false);
   await tap('Opciones');await tap('Sonido');await expanded(false);
   await tap('Opciones');await tap('Inicio');await expanded(false);
-  await tap('Calculadora');await tap('8');await tap('Multiplicar');
+  await tap('Aplicaciones anteriores');await tap('Calculadora');await tap('8');await tap('Multiplicar');
   await tap('Opciones');await tap('9');await expanded(false);await tap('Igual');
   check(await p.getByRole('status').textContent()==='8 × 9 = 72','a tap was lost on dismissal');
   await tap('Opciones');await tap('Cómo jugar');await p.locator('#helppanel[open]').waitFor({timeout:3000});

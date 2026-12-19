@@ -192,4 +192,162 @@ def story_art():
     for x,y in [(5,11),(50,7),(44,19),(11,19)]:
         shine(x,y,yellow if 6<x<49 else gold)
     save('tesoro')
+
+    # Dos pipas. The same heart-shaped tile identifies the pot as the plant grows.
+    leaf, moss, light = '#60c975', '#297862', '#bbe861'
+    for side in (-1, 1):
+        def seed(points, color, edge=None):
+            poly(color,[(28+side*x,y) for x,y in points],edge)
+        seed([(17,5),(21,20),(21,30),(18,36),(12,39),(6,37),
+              (2,32),(2,25),(8,15)], '#786984', ink)
+        seed([(16,9),(16,19),(12,29),(6,34),(4,30),(5,23)], '#af98ac')
+        seed([(17,11),(14,25),(8,33),(6,31),(10,22)], milk)
+        seed([(19,20),(19,29),(16,34),(13,35),(16,30)], tape)
+        seed([(14,11),(17,8),(18,13)], honey)
+    shine(28,9)
+    shine(4,17)
+    shine(52,17)
+    save('pipas')
+
+    def pot():
+        poly(toast,[(11,25),(44,25),(41,43),(14,43)], ink)
+        poly(orange,[(14,27),(39,27),(37,40),(17,40)])
+        line(honey, [(17,30),(18,37)], 2)
+        rect(kraft, 9,21,38,8,2,ink)
+        rect(honey, 11,23,30,3,1)
+        oval(toast, 9,18,38,8,ink)
+        oval(ink, 13,20,30,5)
+        line(kraft,[(16,22),(20,21),(23,22)])
+        rect(kraft,33,21,3,1)
+        poly(milk,[(23,33),(25,31),(27,31),(28,33),(30,31),
+                   (32,31),(33,33),(33,35),(28,39),(23,35)])
+
+    pot()
+    for x,y in [(12,15),(16,15),(20,14)]:
+        oval(ink,x,y,4,4)
+        line(ink,[(x+2,y+2),(x,y+5)])
+    line(ink,[(20,15),(19,12),(17,11)])
+    line(ink,[(20,16),(22,12),(24,12)])
+    for x,y in [(36,12),(43,7),(29,14)]:
+        poly(aqua,[(x,y-4),(x+2,y),(x+1,y+2),(x-1,y+2),(x-2,y)],sea,1)
+        rect(white,x,y,1,1)
+    save('maceta')
+
+    pot()
+    line(ink,[(28,22),(28,16),(32,13)],5)
+    line(leaf,[(28,22),(28,16),(32,13)],2)
+    poly(leaf,[(7,6),(15,5),(23,7),(28,12),(28,17),(17,17),(11,14)],ink)
+    poly(light,[(10,8),(17,7),(22,9),(25,12),(15,11)])
+    line(moss,[(18,12),(25,15)],2)
+    poly(leaf,[(29,15),(30,9),(35,5),(41,3),(50,4),(48,11),
+               (44,15),(39,17),(32,17)],ink)
+    poly(light,[(32,12),(35,8),(41,5),(47,5),(44,9),(36,10)])
+    line(moss,[(32,15),(40,11)],2)
+    shine(25,6)
+    shine(49,18)
+    save('brote')
+
+    for side in (-1, 1):
+        poly(leaf,[(28+side*x,y) for x,y in
+                   [(0,39),(11,29),(24,29),(20,39),(15,42),(7,42)]],ink)
+        line(light,[(28+side*9,39),(28+side*19,33)],2)
+    rect(leaf,25,26,6,19,1,ink)
+    for color, pad in [(ink,0),(orange,2),(yellow,3)]:
+        for x,y in [(22,1),(32,4),(37,12),(37,21),(31,28),
+                    (21,29),(12,25),(7,17),(9,9),(14,3)]:
+            oval(color,x+pad,y+pad,12-2*pad,12-2*pad)
+    oval(toast,14,7,28,28,ink)
+    oval('#963f40',17,12,22,21)
+    for y in range(13,31,4):
+        for x in range(18+y%3,39,5):
+            if (x-28)**2+(y-21)**2<94:
+                rect(honey,x,y,2,2)
+    shine(5,9)
+    shine(51,5)
+    save('girasol')
+
+    # El faro. A single coastal view in clear weather and in the fog.
+    blue, violet, foam = '#43509d', '#857bc7', '#d2f3ff'
+    def coast(fog):
+        rect(violet if fog else blue,1,1,54,44,9,ink)
+        for x,y in [(9,7),(21,8),(46,10),(25,18),(36,6),(7,21)]:
+            rect(milk,x,y,1,1)
+        rect(sea,3,28,50,12)
+        rect(sea,6,39,44,3,2)
+        for x,y,w in [(4,29,9),(16,29,8),(9,32,8),(5,35,6),(16,34,11),
+                      (22,38,9),(10,39,6),(35,40,9),(42,37,8),(34,31,18)]:
+            rect(aqua,x,y,w,1)
+            rect(foam,x+2,y,3,1)
+        poly('#645076',[(20,35),(24,29),(39,27),(47,33),(42,35)],ink)
+        if not fog:
+            poly('#ffbf56',[(28,13),(4,8),(4,21),(28,16)])
+            poly(milk,[(29,14),(4,12),(4,18),(29,15)])
+        poly(milk,[(24,30),(27,14),(37,14),(40,30)],ink)
+        poly(wood,[(26,28),(27,23),(36,19),(37,24)])
+        poly(coral,[(27,27),(28,23),(34,20),(35,24)])
+        rect(ink,30,25,4,5,1)
+        rect(milk if fog else yellow,26,11,12,8,1,ink)
+        rect(ink,24,17,16,2)
+        poly(red,[(23,12),(32,4),(41,12)],ink)
+        rect(coral,30,9,4,2)
+        if fog:
+            for x,y,w in [(27,8,21),(6,12,28),(13,16,37),(6,21,22),
+                          (22,23,27),(8,26,29),(24,29,23),(5,32,15)]:
+                rect('#bcb7e1',x,y,w,5,2)
+                rect(foam,x+1,y,w-3,3,1)
+        else:
+            shine(12,23,milk)
+            shine(46,17,yellow)
+    coast(False)
+    save('faro')
+    coast(True)
+    save('niebla')
+
+    poly(yellow,[(29,12),(51,2),(53,24),(41,29)])
+    poly(milk,[(32,17),(50,7),(51,18),(40,25)])
+    poly(blue,[(4,33),(21,18),(33,29),(14,43),(9,42),(4,37)],ink)
+    poly(aqua,[(7,33),(21,21),(27,27),(10,39)])
+    line(white,[(8,34),(18,26)],2)
+    oval(red,15,27,7,6,ink,1)
+    poly(blue,[(17,19),(20,12),(27,8),(41,23),(38,30),(29,32)],ink)
+    poly(aqua,[(19,19),(22,13),(28,12),(34,21),(25,25)])
+    poly(gold,[(23,9),(27,5),(31,6),(44,19),(44,23),(40,27)],ink)
+    poly(milk,[(26,9),(28,7),(30,8),(40,18),(36,19)])
+    shine(11,11)
+    shine(45,34)
+    shine(48,9,orange)
+    save('linterna')
+
+    # La mancha. Keep the ink outline intact when the whale comes to life.
+    def painting(stage):
+        rect(milk,1,4,54,38,3,ink)
+        rect(sky,5,8,46,30,1)
+        oval(yellow,7,10,9,9)
+        rect(aqua,5,25,46,13)
+        for x in (4,16,28,38):
+            oval(aqua,x+1,22,12,8)
+            line(white,[(x+2,25),(x+5,23),(x+8,23)])
+        for x,y in [(6,31),(15,34),(26,31),(35,35),(43,31)]:
+            rect(sea,x,y,6,2,1)
+            rect(foam,x+1,y,4,1)
+        if not stage:
+            return
+        oval(ink,10,15,29,18)
+        poly(ink,[(30,24),(38,24),(42,21),(44,22),(40,29),(32,31)])
+        poly(ink,[(42,24),(36,19),(35,14),(40,15),(43,19),
+                  (45,14),(50,12),(49,19),(45,23)])
+        for x,y in [(12,16),(16,13),(8,19),(33,13)]:
+            oval(ink,x,y,3,3)
+        if stage==2:
+            oval(white,16,20,6,6)
+            oval(ink,17,21,3,3)
+            oval(coral,22,25,5,3)
+            line(white,[(11,26),(14,28),(18,28),(20,27)])
+            line(white,[(23,15),(23,9),(20,6),(18,7)],2)
+            line(white,[(24,12),(26,7),(29,7),(30,9)],2)
+            oval(white,30,10,3,3)
+            shine(44,32,white)
+    for stage,name in enumerate(('mar','mancha','ballena')):
+        painting(stage)
+        save(name)
     return art

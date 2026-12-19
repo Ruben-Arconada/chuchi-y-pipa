@@ -10,11 +10,11 @@ async page=>{
  await page.reload();await btn('Inicio').waitFor();
  await click('Pelota');await click('Pipa');await click('Inicio');
  await expect('Mi ordenador');await shot('ordenador');
- await click('Calculadora');await expect('0');
+ await click('Aplicaciones anteriores');await click('Calculadora');await expect('0');
  for(const k of ['2','Sumar','3','Igual'])await click(k);
  await expect('2 + 3 = 5');await shot('calculadora');
- await click('Inicio');await click('Chuchi y Pipa');await page.getByRole('status').filter({hasText:'¡Toca a Chuchi'}).waitFor({state:'attached',timeout:2000});
- await click('Inicio');await click('Calculadora');await expect('2 + 3 = 5');
+ await click('Inicio');await click('Más aplicaciones');await click('Chuchi y Pipa');await page.getByRole('status').filter({hasText:'¡Toca a Chuchi'}).waitFor({state:'attached',timeout:2000});
+ await click('Inicio');await click('Aplicaciones anteriores');await click('Calculadora');await expect('2 + 3 = 5');
  await click('Borrar todo');
  await page.keyboard.type('12.6/3=');await expect('12,6 ÷ 3 = 4,2');
  await click('Dividir');await click('0');await click('Igual');await expect('No se divide por cero');
@@ -37,10 +37,10 @@ async page=>{
  try {
   await p.goto(page.url());
   const tap=async name=>p.getByRole('button',{name,exact:true}).tap({timeout:3000});
-  for(const name of ['Ampliar','Inicio','Calculadora','9','Multiplicar','7','Igual'])await tap(name);
+  for(const name of ['Ampliar','Inicio','Aplicaciones anteriores','Calculadora','9','Multiplicar','7','Igual'])await tap(name);
   if(await p.getByRole('status').textContent()!=='9 × 7 = 63')throw Error('touch');
   await p.screenshot({path:'output/playwright/cuentas-movil.png'});
-  await tap('Inicio');await tap('Chuchi y Pipa');await tap('Mimos');await tap('Opciones');await tap('Salir')
+  await tap('Inicio');await tap('Más aplicaciones');await tap('Chuchi y Pipa');await tap('Mimos');await tap('Opciones');await tap('Salir')
  }finally{await p.close()}
  return {sizes,errors}
 }

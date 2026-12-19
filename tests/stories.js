@@ -77,18 +77,33 @@ async page=>{
   await expect('Esta vez le dejamos a mamá medio mapa en cada zapato.');
   await tap('Fin');await tap('El tesoro');await expect('Página 1 de 12');
   await tap('Mis cuentos');
+  await tap('Cuentos anteriores');
+  await expect('Dos pipas');
+  if(await btn('El barco').isVisible())throw Error('Hidden shelf is interactive');
+  await tap('Más cuentos');await expect('El barco');
   let audioPages=0;
-  for(const [title,id,count] of [['El barco','barco',5],['Mi cohete','cohete',5],['El tesoro','tesoro',12]]){
+  for(const [title,id,count] of [
+   ['El barco','barco',5],['Mi cohete','cohete',5],['El tesoro','tesoro',12],
+   ['Dos pipas','pipas',6],['El faro','faro',7],['La mancha','mancha',7]
+  ]){
+   if(id==='pipas'){
+    await tap('Más cuentos');await expect('Dos pipas');await shot('portadas-2');
+   }
    await tap(title);
    for(let i=1;i<=count;i++){
+    if(i===2&&id==='faro'){
+     await tap('Mis cuentos');await tap('Cuentos anteriores');await expect('El barco');
+     await tap('Más cuentos');await tap(title)
+    }
     await expect('Página '+i+' de '+count);
+    if(i===count&&['pipas','faro','mancha'].includes(id))await shot(id);
     await tap('Usar mayúsculas');await tap('Usar minúsculas');
     await tap('Oír la página');await tap(i===count?'Fin':'Página siguiente');
     await checkAudio(id+'-'+i,'stop:'+id+'-'+i);
     audioPages++
    }
   }
-  await tap('Inicio');await tap('Aplicaciones anteriores');await expect('Calculadora');
+  await tap('Inicio');await tap('Aplicaciones anteriores');await expect('Mi casa');
   const lines=await p.evaluate(()=>window.lines);
   const clipped=lines.filter(l=>l.size<18||l.width>328||l.y<76||l.y>185);
   if(!lines.length||clipped.length)throw Error('text fit '+JSON.stringify(clipped.slice(0,3)));

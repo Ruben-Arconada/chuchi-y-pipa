@@ -23,8 +23,7 @@ function draw(k,x,y){
  const [a,b,w,h]=atlas[k];ctx.drawImage(sheet,a,b,w,h,x,y,w,h)
 }
 function petSprite(i,pose,x,lift){
- const id=i+pose;
- draw(id,x-64,184-atlas[id][3]-lift)
+ dressPet(i,pose,x,184-lift)
 }
 function hugScene(t){
  // Fixed steps shared by the approach and the return. The pose changes at contact.
@@ -32,10 +31,10 @@ function hugScene(t){
  const dx=[0,5,16,32,49,61,68][n],lift=[0,4,8,10,8,4,0][n];
  const together=n===6;
  const bounce=together&&t%6<3?2:0;
- draw('grass',64,172);
+ if(!care.inside)draw('grass',64,172);
  for(let i=0;i<2;i++){
    const x=i?354-dx:126+dx;
-   draw('shadow',x-58,174)
+   if(!care.inside)draw('shadow',x-58,174)
    petSprite(i,together?'joy':n>2?'wave':'up',x,lift+bounce);
    draw(pets[i],x-44,185)
  }
@@ -63,6 +62,10 @@ function drawGarden(p,t,home,garden,done,happy){
    if(happy)pose='joy';
    const lift=(active&&s.glow>2||happy&&t%6<3)?6:0;
    petSprite(i,pose,x,lift);
+   if((home||garden)&&care.siblings[i].toy){
+    const close=s.buddy===i;
+    place('toy'+i,x+(i?1:-1)*(close?32:63),close?149-lift:158,50,56)
+   }
    draw(pets[i],x-44,183);
    if(talking===i||(active&&(home||garden))||happy||social)draw('small',x-10,46-(tick%4)*2);
    if(s.buddy===1-i&&!s.glow)draw('small',x-10,46-(tick%4)*2);
@@ -98,14 +101,18 @@ function drawGarden(p,t,home,garden,done,happy){
  }
 }
 const calc=createCalculator();
-let app='game',menuPage=0;
+let app=care.anySleeping()?'house':'game',menuPage=0;
+if(app==='game')care.enter('play');
 const homeKey=zones.length, firstApp=homeKey+1, firstArrow=firstApp+shortcuts.length;
 const firstDigit=firstArrow+menuArrows.length,firstRead=firstDigit+keypad.length;
 const firstCover=firstRead+readingControls.length;
 const firstCount=firstCover+covers.length;
+const firstShelf=firstCount+countControls.length,firstCare=firstShelf+shelfArrows.length;
 const rects=[...zones,homeZone,...shortcuts.map(e=>e[2]),...menuArrows.map(e=>e[1]),
- ...keypad.map(e=>e[1]),...readingControls.map(e=>e[1]),...covers.map(e=>e[1]),...countControls.map(e=>e[1])];
-const appNames={game:'El jardín de los dos',menu:'Mi ordenador',calc:'Calculadora',read:'A leer',stories:'Cuentos',count:'A contar'};
+ ...keypad.map(e=>e[1]),...readingControls.map(e=>e[1]),...covers.map(e=>e[1]),...countControls.map(e=>e[1]),
+ ...shelfArrows.map(e=>e[1]),...careZones.map(e=>e[1])];
+const appNames={game:'Chuchi y Pipa',house:'Mi casa',menu:'Mi ordenador',calc:'Calculadora',read:'A leer',stories:'Cuentos',count:'A contar'};
+$('screen').setAttribute('aria-label',appNames[app]);
 const countKey='chuchi.pipa.contar.v1';
 let lastTask;
 try{lastTask=Number(localStorage.getItem(countKey))}catch{}
@@ -121,19 +128,24 @@ const readingApp=()=>app==='read'||app==='stories';
 const onPage=i=>Math.floor(i/appsPerPage)===menuPage;
 function visible(k){
  if(k===homeKey)return app!=='menu';
- if(k<homeKey)return app==='game';
+ if(k<homeKey)return app==='game'&&!care.anySleeping();
  if(k<firstArrow)return app==='menu'&&onPage(k-firstApp);
  if(k<firstDigit)return app==='menu'&&menuPages>1;
  if(k<firstRead)return app==='calc';
+ if(k>=firstCare){
+  if(app==='game'&&!['home','garden'].includes(s.phase))return false;
+  return (app==='game'||app==='house')&&care.controls().includes(careZones[k-firstCare][0])
+ }
+ if(k>=firstShelf)return app==='stories'&&!library.view()&&books.length>3;
  if(k>=firstCount)return app==='count';
- if(k>=firstCover)return app==='stories'&&!library.view();
+ if(k>=firstCover)return app==='stories'&&!library.view()&&Math.floor((k-firstCover)/3)===library.shelf;
  const key=readingControls[k-firstRead][0];
  if(app==='stories')return !!library.view()&&!['left','right'].includes(key);
  if(app!=='read')return false;
  return !['left','right'].includes(key)||!reader.view().solved
 }
 function available(k){
- if(k>=firstCount&&k<rects.length&&counting.view().solved&&['left','right'].includes(countControls[k-firstCount][0]))return false;
+ if(k>=firstCount&&k<firstShelf&&counting.view().solved&&['left','right'].includes(countControls[k-firstCount][0]))return false;
  return k>=0 && k<rects.length && visible(k) && (k>=homeKey||enabled(s,k))
 }
 function offset(k){return held?.k===k?3:0}
@@ -150,8 +162,10 @@ function drawMenu(){
   names.push(label);
   draw('app'+name,x,y);
   if(name==='game'){
-   miniature('0wave',x+5,y+22,84,89);miniature('1joy',x+82,y+22,84,89);
+   for(let j=0;j<2;j++)dressPet(j,care.siblings[j].asleep?'blink':j?'joy':'wave',x+47+j*77,y+111,.66);
    draw('small',x+73,y+13)
+  }else if(name==='house'){
+   draw('cottage',x+24,y+12);draw('star',x+16,y+33);draw('star',x+139,y+21)
   }else if(name==='calc'){
    draw('pocket',x+46,y+13);draw('star',x+18,y+28);draw('star',x+134,y+70)
   }else if(name==='read'){
@@ -300,16 +314,21 @@ function drawReading(){
 function drawStories(){
  const current=library.view();
  if(!current){
-  draw('meadow',0,0);draw('libraryTitle',125,10);draw('star',100,17);draw('star',364,17);
+  draw('meadow',0,0);draw('libraryTitle',125,10);
+  miniature('menuBack',60,2+offset(firstShelf),50,50);
+  miniature('menuArrow',418,2+offset(firstShelf+1),50,50);
+  miniature('counter',361,11,49,32);
+  roomText((library.shelf+1)+'/'+Math.ceil(books.length/3),386,26,16,43);
   ctx.save();ctx.fillStyle='#452e49';ctx.textBaseline='middle';ctx.textAlign='center';ctx.font=font(16);
   for(const [i,{id,cover,pages}] of books.entries()){
+   if(Math.floor(i/3)!==library.shelf)continue;
    const [x,top]=covers[i][1],y=top+offset(firstCover+i);
    draw('book'+i,x,y);miniature('pic_'+cover,x+27,y+30,104,86);
    const mark=library.marks[id];
    ctx.fillText(mark?'Pág. '+(mark+1)+' de '+pages.length:pages.length+' páginas',x+79,y+171,95)
   }
   ctx.restore();
-  return 'Mis cuentos. '+books.map(b=>b.title).join('. ')
+  return 'Mis cuentos. '+books.slice(library.shelf*3,library.shelf*3+3).map(b=>b.title).join('. ')
  }
  const {book,number,page,last}=current;
  const lines=reader.view().upper?page.lines.map(line=>line.toUpperCase()):page.lines;
@@ -428,20 +447,20 @@ function drawDay(){
  ctx.drawImage(sheet,c+30,d,58,32,59,7,58,32)
 }
 function drawGame(){
+ if(care.anySleeping())return drawSolo();
  const {phase:p,age:t}=s,home=p==='home',garden=p==='garden',done=p==='win',happy=done||p==='duet'||(garden&&s.glow);
  const msg=promptText(s);
- draw('meadow',0,0);
+ draw(care.inside?'salon':'meadow',0,0);
  const talking=home||garden?greetingPet():-1;
  if(talking>=0||needsWelcome&&(home||garden)){
-   miniature('prompt',59,7,410,32);
-   ctx.save();ctx.textBaseline='middle';ctx.textAlign='center';ctx.font=font(18);
-   ctx.fillStyle=talking===0?'#80284f':'#51305f';
-   ctx.fillText(greetings[talking]||'Toca para oír el saludo',264,22,386);
-   ctx.restore()
+   header(greetings[talking]||'Toca para oír el saludo')
  }else{
    drawDay();
-   draw('p'+msg,121,7);draw('hearts',378,7);
-   for(let i=0;i<3;i++)draw(s.mask&(1<<i)?'full':'empty',386+i*27,11)
+   draw('p'+msg,121,7);
+   if(home||garden)careButton('casa','green','Casa','door');
+   const x=home||garden?193:378,y=home||garden?44:7;
+   draw('hearts',x,y);
+   for(let i=0;i<3;i++)draw(s.mask&(1<<i)?'full':'empty',x+8+i*27,y+4)
  }
  if(p==='hug')hugScene(t);
  else drawGarden(p,t,home,garden,done,happy);
@@ -466,6 +485,8 @@ function labelFor(k){
  if(k===homeKey)return 'Inicio';
  if(k<firstArrow)return shortcuts[k-firstApp][1];
  if(k<firstDigit)return menuArrows[k-firstArrow][0];
+ if(k>=firstCare)return care.label(careZones[k-firstCare][0]);
+ if(k>=firstShelf)return shelfArrows[k-firstShelf][0];
  if(k>=firstCount){
   const {choices}=counting.view();
   return {left:String(choices[0]),right:String(choices[1]),back:'Ejercicio anterior',next:'Ejercicio siguiente'}[countControls[k-firstCount][0]]
@@ -479,6 +500,7 @@ function render(){
  if(!sheet.naturalWidth)return;
  let announcement;
  if(app==='game')announcement=drawGame();
+ if(app==='house')announcement=drawCare();
  if(app==='menu')announcement=drawMenu();
  if(app==='read')announcement=drawReading();
  if(app==='stories')announcement=drawStories();
@@ -512,10 +534,20 @@ function act(k){
  if(k===homeKey){play('hint');return switchApp('menu')}
  if(app==='menu'){
    play('ding');
-   if(k<firstArrow)return switchApp(shortcuts[k-firstApp][0]);
+   if(k<firstArrow){
+    let dest=shortcuts[k-firstApp][0];
+    if(dest==='house')care.enter('map');
+    if(dest==='game'){
+     care.enter('play');
+     if(care.room!=='play')dest='house'
+    }
+    return switchApp(dest)
+   }
    menuPage=(menuPage+(k===firstArrow?-1:1)+menuPages)%menuPages;
    return render()
  }
+ if(k>=firstCare)return useCare(careZones[k-firstCare][0]);
+ if(k>=firstShelf){library.turn(k===firstShelf?-1:1);play('ding');return render()}
  if(k>=firstCount)return useCounting(countControls[k-firstCount][0]);
  if(k>=firstCover){library.open(k-firstCover);play('ding');return render()}
  if(readingApp())return useReader(readingControls[k-firstRead][0]);
@@ -575,9 +607,12 @@ function release(e){
 }
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('screen').addEventListener(ev,release);
 function loop(){
- if(app==='game'&&!document.hidden&&!document.querySelector('dialog[open]')){
+ if((app==='game'||app==='house')&&!document.hidden&&!document.querySelector('dialog[open]')){
   tick++;const mask=s.mask;
-  play(advance(s));if(mask!==s.mask||(s.phase==='win'&&!s.age))save();
+  care.advance();
+  if(app==='game'&&!care.anySleeping()){
+   play(advance(s));if(mask!==s.mask||(s.phase==='win'&&!s.age))save()
+  }
   render()
  }
  setTimeout(loop,stepMs)
@@ -587,10 +622,11 @@ document.addEventListener('keydown',e=>{
  if(app==='count'&&['ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault();submit(firstCount+(e.key==='ArrowLeft'?0:3));return
  }
- if((app==='menu'||app==='read'||app==='stories'&&library.view())&&['ArrowLeft','ArrowRight'].includes(e.key)){
+ if((app==='menu'||readingApp())&&['ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault();
   const back=e.key==='ArrowLeft';
   if(app==='menu')submit(firstArrow+(back?0:1));
+  else if(app==='stories'&&!library.view())submit(firstShelf+(back?0:1));
   else submit(firstRead+readingControls.findIndex(([k])=>k===(back?'back':'next')));
   return
  }
@@ -654,10 +690,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReading
 $('boxes').onchange=render;
 $('delay').onchange=e=>delay=+e.target.value;
 $('speed').onchange=e=>stepMs=+e.target.value;
-$('reset').onclick=()=>{clearTimeout(pending);pending=null;held=null;s=fresh();save();switchApp('game');$('testpanel').close()};
+$('freespace').oninput=e=>{
+ const value=e.target.value.trim().replace(',','.');
+ const diff=Number(value)-SD_REFERENCE_BYTES/1048576;
+ const size=Math.abs(diff).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+ $('balance').textContent=!value?'':!/^\d+(\.\d+)?$/.test(value)||!Number.isFinite(diff)?'Escribe una cantidad en MiB.':
+   (diff<0?'Faltarían unos ':'Quedarían unos ')+size+' MiB con los recursos estimados.'
+};
+$('reset').onclick=()=>{clearTimeout(pending);pending=null;held=null;s=fresh();save();care.enter('play');switchApp(care.room==='play'?'game':'house');$('testpanel').close()};
 sheet.onload=()=>{
- if(document.hidden)needsWelcome=true;
- else playClip('welcome',true);
+ if(!care.anySleeping()){
+  if(document.hidden)needsWelcome=true;
+  else playClip('welcome',true)
+ }
  render();loop()
 };
 sheet.src='data:image/png;base64,BASE64';

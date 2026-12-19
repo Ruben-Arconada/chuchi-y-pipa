@@ -55,8 +55,8 @@
       ]
     ],
     [
-      "calc",
-      "Calculadora",
+      "house",
+      "Mi casa",
       [
         250,
         60,
@@ -88,7 +88,17 @@
       "count",
       "A contar",
       [
-        154,
+        58,
+        60,
+        172,
+        174
+      ]
+    ],
+    [
+      "calc",
+      "Calculadora",
+      [
+        250,
         60,
         172,
         174
@@ -491,6 +501,658 @@
       "sentence": "Me ato el zapato."
     }
   ],
+  "casa_xywh": [
+    [
+      "casa",
+      [
+        373,
+        2,
+        104,
+        48
+      ]
+    ],
+    [
+      "salon",
+      [
+        10,
+        54,
+        148,
+        100
+      ]
+    ],
+    [
+      "cocina",
+      [
+        166,
+        54,
+        148,
+        100
+      ]
+    ],
+    [
+      "dormitorio",
+      [
+        322,
+        54,
+        148,
+        100
+      ]
+    ],
+    [
+      "jardin",
+      [
+        10,
+        160,
+        148,
+        100
+      ]
+    ],
+    [
+      "bano",
+      [
+        166,
+        160,
+        148,
+        100
+      ]
+    ],
+    [
+      "ropa",
+      [
+        322,
+        160,
+        148,
+        100
+      ]
+    ],
+    [
+      "pet0",
+      [
+        10,
+        52,
+        226,
+        159
+      ]
+    ],
+    [
+      "bed0",
+      [
+        8,
+        213,
+        162,
+        55
+      ]
+    ],
+    [
+      "toy0",
+      [
+        174,
+        213,
+        60,
+        55
+      ]
+    ],
+    [
+      "select0",
+      [
+        6,
+        164,
+        163,
+        51
+      ]
+    ],
+    [
+      "wc0",
+      [
+        8,
+        211,
+        228,
+        56
+      ]
+    ],
+    [
+      "pet1",
+      [
+        242,
+        52,
+        226,
+        159
+      ]
+    ],
+    [
+      "bed1",
+      [
+        240,
+        213,
+        162,
+        55
+      ]
+    ],
+    [
+      "toy1",
+      [
+        406,
+        213,
+        60,
+        55
+      ]
+    ],
+    [
+      "select1",
+      [
+        6,
+        218,
+        163,
+        51
+      ]
+    ],
+    [
+      "wc1",
+      [
+        244,
+        211,
+        228,
+        56
+      ]
+    ],
+    [
+      "style0",
+      [
+        180,
+        73,
+        55,
+        50
+      ]
+    ],
+    [
+      "style1",
+      [
+        239,
+        73,
+        55,
+        50
+      ]
+    ],
+    [
+      "style2",
+      [
+        298,
+        73,
+        55,
+        50
+      ]
+    ],
+    [
+      "style3",
+      [
+        357,
+        73,
+        55,
+        50
+      ]
+    ],
+    [
+      "style4",
+      [
+        416,
+        73,
+        55,
+        50
+      ]
+    ],
+    [
+      "fabric0",
+      [
+        180,
+        145,
+        55,
+        50
+      ]
+    ],
+    [
+      "fabric1",
+      [
+        239,
+        145,
+        55,
+        50
+      ]
+    ],
+    [
+      "fabric2",
+      [
+        298,
+        145,
+        55,
+        50
+      ]
+    ],
+    [
+      "fabric3",
+      [
+        357,
+        145,
+        55,
+        50
+      ]
+    ],
+    [
+      "fabric4",
+      [
+        416,
+        145,
+        55,
+        50
+      ]
+    ],
+    [
+      "fur0",
+      [
+        180,
+        217,
+        55,
+        50
+      ]
+    ],
+    [
+      "fur1",
+      [
+        239,
+        217,
+        55,
+        50
+      ]
+    ],
+    [
+      "fur2",
+      [
+        298,
+        217,
+        55,
+        50
+      ]
+    ],
+    [
+      "fur3",
+      [
+        357,
+        217,
+        55,
+        50
+      ]
+    ],
+    [
+      "fur4",
+      [
+        416,
+        217,
+        55,
+        50
+      ]
+    ],
+    [
+      "food0",
+      [
+        6,
+        213,
+        152,
+        55
+      ]
+    ],
+    [
+      "food1",
+      [
+        164,
+        213,
+        152,
+        55
+      ]
+    ],
+    [
+      "food2",
+      [
+        322,
+        213,
+        152,
+        55
+      ]
+    ],
+    [
+      "flush",
+      [
+        86,
+        211,
+        308,
+        56
+      ]
+    ],
+    [
+      "wash",
+      [
+        86,
+        211,
+        308,
+        56
+      ]
+    ],
+    [
+      "beds",
+      [
+        6,
+        213,
+        152,
+        55
+      ]
+    ],
+    [
+      "ball",
+      [
+        164,
+        213,
+        152,
+        55
+      ]
+    ],
+    [
+      "eat",
+      [
+        322,
+        213,
+        152,
+        55
+      ]
+    ]
+  ],
+  "habitaciones": [
+    [
+      "salon",
+      "Salón"
+    ],
+    [
+      "cocina",
+      "Cocina"
+    ],
+    [
+      "dormitorio",
+      "Dormir"
+    ],
+    [
+      "jardin",
+      "Jardín"
+    ],
+    [
+      "bano",
+      "Baño"
+    ],
+    [
+      "ropa",
+      "Ropa"
+    ]
+  ],
+  "prendas_xy": {
+    "wear000": [
+      46,
+      76
+    ],
+    "wear010": [
+      28,
+      0
+    ],
+    "wear020": [
+      22,
+      2
+    ],
+    "wear030": [
+      24,
+      0
+    ],
+    "wear040": [
+      14,
+      0
+    ],
+    "wear100": [
+      46,
+      74
+    ],
+    "wear110": [
+      28,
+      0
+    ],
+    "wear120": [
+      22,
+      2
+    ],
+    "wear130": [
+      24,
+      0
+    ],
+    "wear140": [
+      14,
+      0
+    ],
+    "wear001": [
+      46,
+      76
+    ],
+    "wear011": [
+      28,
+      0
+    ],
+    "wear021": [
+      22,
+      2
+    ],
+    "wear031": [
+      24,
+      0
+    ],
+    "wear041": [
+      14,
+      0
+    ],
+    "wear101": [
+      46,
+      74
+    ],
+    "wear111": [
+      28,
+      0
+    ],
+    "wear121": [
+      22,
+      2
+    ],
+    "wear131": [
+      24,
+      0
+    ],
+    "wear141": [
+      14,
+      0
+    ],
+    "wear002": [
+      46,
+      76
+    ],
+    "wear012": [
+      28,
+      0
+    ],
+    "wear022": [
+      22,
+      2
+    ],
+    "wear032": [
+      24,
+      0
+    ],
+    "wear042": [
+      14,
+      0
+    ],
+    "wear102": [
+      46,
+      74
+    ],
+    "wear112": [
+      28,
+      0
+    ],
+    "wear122": [
+      22,
+      2
+    ],
+    "wear132": [
+      24,
+      0
+    ],
+    "wear142": [
+      14,
+      0
+    ],
+    "wear003": [
+      46,
+      76
+    ],
+    "wear013": [
+      28,
+      0
+    ],
+    "wear023": [
+      22,
+      2
+    ],
+    "wear033": [
+      24,
+      0
+    ],
+    "wear043": [
+      14,
+      0
+    ],
+    "wear103": [
+      46,
+      74
+    ],
+    "wear113": [
+      28,
+      0
+    ],
+    "wear123": [
+      22,
+      2
+    ],
+    "wear133": [
+      24,
+      0
+    ],
+    "wear143": [
+      14,
+      0
+    ],
+    "wear004": [
+      46,
+      76
+    ],
+    "wear014": [
+      28,
+      0
+    ],
+    "wear024": [
+      22,
+      2
+    ],
+    "wear034": [
+      24,
+      0
+    ],
+    "wear044": [
+      14,
+      0
+    ],
+    "wear104": [
+      46,
+      74
+    ],
+    "wear114": [
+      28,
+      0
+    ],
+    "wear124": [
+      22,
+      2
+    ],
+    "wear134": [
+      24,
+      0
+    ],
+    "wear144": [
+      14,
+      0
+    ]
+  },
+  "cuidados": {
+    "outfits": [
+      "De siempre",
+      "De rayas",
+      "Peto",
+      "Vestido",
+      "Pijama"
+    ],
+    "fabrics": [
+      "Turquesa",
+      "Rosa",
+      "Azul",
+      "Amarillo",
+      "Violeta"
+    ],
+    "furs": [
+      [
+        "Rosa",
+        "Crema",
+        "Canela",
+        "Menta",
+        "Lila"
+      ],
+      [
+        "Lila",
+        "Crema",
+        "Canela",
+        "Menta",
+        "Rosa"
+      ]
+    ],
+    "meals": [
+      "Pera",
+      "Sopa",
+      "Bocadillo"
+    ],
+    "toys": [
+      "Tito",
+      "Lola"
+    ]
+  },
+  "estantes_xywh": [
+    [
+      "Cuentos anteriores",
+      [
+        60,
+        2,
+        52,
+        50
+      ]
+    ],
+    [
+      "Más cuentos",
+      [
+        418,
+        2,
+        52,
+        50
+      ]
+    ]
+  ],
+  "libros_por_estante": 3,
   "portadas_xywh": [
     [
       "El barco",
@@ -512,6 +1174,33 @@
     ],
     [
       "El tesoro",
+      [
+        324,
+        57,
+        148,
+        204
+      ]
+    ],
+    [
+      "Dos pipas",
+      [
+        8,
+        57,
+        148,
+        204
+      ]
+    ],
+    [
+      "El faro",
+      [
+        166,
+        57,
+        148,
+        204
+      ]
+    ],
+    [
+      "La mancha",
       [
         324,
         57,
@@ -775,6 +1464,241 @@
             "en cada zapato."
           ],
           "text": "Esta vez le dejamos a mamá medio mapa en cada zapato."
+        }
+      ]
+    },
+    {
+      "id": "pipas",
+      "title": "Dos pipas",
+      "cover": "girasol",
+      "pages": [
+        {
+          "picture": "pipas",
+          "pet": 1,
+          "lines": [
+            "El abuelo me dio",
+            "dos pipas de girasol.",
+            "Una para mí y otra",
+            "para Chuchi."
+          ],
+          "text": "El abuelo me dio dos pipas de girasol. Una para mí y otra para Chuchi."
+        },
+        {
+          "picture": "brote",
+          "pet": 0,
+          "lines": [
+            "Las plantamos en",
+            "dos macetas.",
+            "En la mía asomaron",
+            "dos hojas verdes."
+          ],
+          "text": "Las plantamos en dos macetas. En la mía asomaron dos hojas verdes."
+        },
+        {
+          "picture": "maceta",
+          "pet": 1,
+          "lines": [
+            "En la mía solo había",
+            "tierra. Cada mañana",
+            "me asomaba a mirar."
+          ],
+          "text": "En la mía solo había tierra. Cada mañana me asomaba a mirar."
+        },
+        {
+          "picture": "brote",
+          "pet": 0,
+          "lines": [
+            "Quise darle mi planta.",
+            "—Gracias, Chuchi.",
+            "¿Te sientas conmigo",
+            "a esperar?"
+          ],
+          "text": "Quise darle mi planta. —Gracias, Chuchi. ¿Te sientas conmigo a esperar?"
+        },
+        {
+          "picture": "brote",
+          "pet": 1,
+          "lines": [
+            "Contamos hormigas.",
+            "Aprendimos a silbar.",
+            "Y una mañana…",
+            "¡Dos hojas!"
+          ],
+          "text": "Contamos hormigas. Aprendimos a silbar. Y una mañana… ¡Dos hojas!"
+        },
+        {
+          "picture": "girasol",
+          "pet": 0,
+          "lines": [
+            "Al final del verano,",
+            "Pipa y yo recogimos",
+            "un puñado de pipas.",
+            "¿Quieres una?"
+          ],
+          "text": "Al final del verano, Pipa y yo recogimos un puñado de pipas. ¿Quieres una?"
+        }
+      ]
+    },
+    {
+      "id": "faro",
+      "title": "El faro",
+      "cover": "faro",
+      "pages": [
+        {
+          "picture": "faro",
+          "pet": 0,
+          "lines": [
+            "Desde mi cama veía",
+            "el faro. Cada noche",
+            "le decía adiós con",
+            "mi linterna."
+          ],
+          "text": "Desde mi cama veía el faro. Cada noche le decía adiós con mi linterna."
+        },
+        {
+          "picture": "niebla",
+          "pet": 1,
+          "lines": [
+            "Yo dormía al lado.",
+            "Una noche la niebla",
+            "se tragó su luz."
+          ],
+          "text": "Yo dormía al lado. Una noche la niebla se tragó su luz."
+        },
+        {
+          "picture": "niebla",
+          "pet": 0,
+          "lines": [
+            "—Pipa, ¿y si el faro",
+            "se ha perdido?",
+            "Mi voz sonó",
+            "muy pequeña."
+          ],
+          "text": "—Pipa, ¿y si el faro se ha perdido? Mi voz sonó muy pequeña."
+        },
+        {
+          "picture": "linterna",
+          "pet": 1,
+          "lines": [
+            "Saqué mi linterna.",
+            "—Podemos enseñarle",
+            "el camino de vuelta."
+          ],
+          "text": "Saqué mi linterna. —Podemos enseñarle el camino de vuelta."
+        },
+        {
+          "picture": "linterna",
+          "pet": 0,
+          "lines": [
+            "Una luz corta y dos",
+            "largas. Era nuestra",
+            "forma de decir",
+            "«Estamos aquí»."
+          ],
+          "text": "Una luz corta y dos largas. Era nuestra forma de decir «Estamos aquí»."
+        },
+        {
+          "picture": "faro",
+          "pet": 1,
+          "lines": [
+            "Al amanecer volvió",
+            "a brillar el faro.",
+            "—¿Nos habrá visto?"
+          ],
+          "text": "Al amanecer volvió a brillar el faro. —¿Nos habrá visto?"
+        },
+        {
+          "picture": "faro",
+          "pet": 0,
+          "lines": [
+            "Una luz corta.",
+            "Dos largas.",
+            "Pipa y yo nos miramos",
+            "y sonreímos."
+          ],
+          "text": "Una luz corta. Dos largas. Pipa y yo nos miramos y sonreímos."
+        }
+      ]
+    },
+    {
+      "id": "mancha",
+      "title": "La mancha",
+      "cover": "ballena",
+      "pages": [
+        {
+          "picture": "mar",
+          "pet": 1,
+          "lines": [
+            "Pinté el mar para",
+            "la abuela. Me llevó",
+            "toda la tarde."
+          ],
+          "text": "Pinté el mar para la abuela. Me llevó toda la tarde."
+        },
+        {
+          "picture": "mancha",
+          "pet": 0,
+          "lines": [
+            "Al pasar, derramé",
+            "la pintura negra",
+            "sobre el dibujo",
+            "de mi hermana."
+          ],
+          "text": "Al pasar, derramé la pintura negra sobre el dibujo de mi hermana."
+        },
+        {
+          "picture": "mancha",
+          "pet": 1,
+          "lines": [
+            "—¡Lo has estropeado!",
+            "Me ardían las orejas.",
+            "No quería mirarlo."
+          ],
+          "text": "—¡Lo has estropeado! Me ardían las orejas. No quería mirarlo."
+        },
+        {
+          "picture": "mancha",
+          "pet": 0,
+          "lines": [
+            "—Lo siento, Pipa.",
+            "¿Quieres otra hoja?",
+            "—Ahora quiero",
+            "estar sola."
+          ],
+          "text": "—Lo siento, Pipa. ¿Quieres otra hoja? —Ahora quiero estar sola."
+        },
+        {
+          "picture": "mancha",
+          "pet": 1,
+          "lines": [
+            "Al rato vi algo",
+            "en la mancha.",
+            "—Chuchi, ¿me traes",
+            "la pintura blanca?"
+          ],
+          "text": "Al rato vi algo en la mancha. —Chuchi, ¿me traes la pintura blanca?"
+        },
+        {
+          "picture": "ballena",
+          "pet": 0,
+          "lines": [
+            "Pipa pintó un ojo",
+            "y una sonrisa.",
+            "—¿Le haces tú",
+            "el chorro de agua?"
+          ],
+          "text": "Pipa pintó un ojo y una sonrisa. —¿Le haces tú el chorro de agua?"
+        },
+        {
+          "picture": "ballena",
+          "pet": 1,
+          "lines": [
+            "La abuela colgó",
+            "nuestra ballena",
+            "en la cocina.",
+            "La llamamos Mancha."
+          ],
+          "text": "La abuela colgó nuestra ballena en la cocina. La llamamos Mancha."
         }
       ]
     }
@@ -2815,6 +3739,930 @@
     {
       "bmp": "299.bmp",
       "id": "appcount",
+      "w": 172,
+      "h": 174
+    },
+    {
+      "bmp": "300.bmp",
+      "id": "pic_pipas",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "301.bmp",
+      "id": "pic_maceta",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "302.bmp",
+      "id": "pic_brote",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "303.bmp",
+      "id": "pic_girasol",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "304.bmp",
+      "id": "pic_faro",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "305.bmp",
+      "id": "pic_niebla",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "306.bmp",
+      "id": "pic_linterna",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "307.bmp",
+      "id": "pic_mar",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "308.bmp",
+      "id": "pic_mancha",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "309.bmp",
+      "id": "pic_ballena",
+      "w": 112,
+      "h": 92
+    },
+    {
+      "bmp": "310.bmp",
+      "id": "book3",
+      "w": 148,
+      "h": 204
+    },
+    {
+      "bmp": "311.bmp",
+      "id": "story3",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "312.bmp",
+      "id": "book4",
+      "w": 148,
+      "h": 204
+    },
+    {
+      "bmp": "313.bmp",
+      "id": "story4",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "314.bmp",
+      "id": "book5",
+      "w": 148,
+      "h": 204
+    },
+    {
+      "bmp": "315.bmp",
+      "id": "story5",
+      "w": 230,
+      "h": 32
+    },
+    {
+      "bmp": "316.bmp",
+      "id": "salon",
+      "w": 480,
+      "h": 272
+    },
+    {
+      "bmp": "317.bmp",
+      "id": "cocina",
+      "w": 480,
+      "h": 272
+    },
+    {
+      "bmp": "318.bmp",
+      "id": "dormitorio",
+      "w": 480,
+      "h": 272
+    },
+    {
+      "bmp": "319.bmp",
+      "id": "bano",
+      "w": 480,
+      "h": 272
+    },
+    {
+      "bmp": "320.bmp",
+      "id": "fur00",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "321.bmp",
+      "id": "fur01",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "322.bmp",
+      "id": "0idle1",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "323.bmp",
+      "id": "0up1",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "324.bmp",
+      "id": "0wave1",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "325.bmp",
+      "id": "0blink1",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "326.bmp",
+      "id": "0joy1",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "327.bmp",
+      "id": "fur02",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "328.bmp",
+      "id": "0idle2",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "329.bmp",
+      "id": "0up2",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "330.bmp",
+      "id": "0wave2",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "331.bmp",
+      "id": "0blink2",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "332.bmp",
+      "id": "0joy2",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "333.bmp",
+      "id": "fur03",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "334.bmp",
+      "id": "0idle3",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "335.bmp",
+      "id": "0up3",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "336.bmp",
+      "id": "0wave3",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "337.bmp",
+      "id": "0blink3",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "338.bmp",
+      "id": "0joy3",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "339.bmp",
+      "id": "fur04",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "340.bmp",
+      "id": "0idle4",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "341.bmp",
+      "id": "0up4",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "342.bmp",
+      "id": "0wave4",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "343.bmp",
+      "id": "0blink4",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "344.bmp",
+      "id": "0joy4",
+      "w": 128,
+      "h": 136
+    },
+    {
+      "bmp": "345.bmp",
+      "id": "fur10",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "346.bmp",
+      "id": "fur11",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "347.bmp",
+      "id": "1idle1",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "348.bmp",
+      "id": "1up1",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "349.bmp",
+      "id": "1wave1",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "350.bmp",
+      "id": "1blink1",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "351.bmp",
+      "id": "1joy1",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "352.bmp",
+      "id": "fur12",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "353.bmp",
+      "id": "1idle2",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "354.bmp",
+      "id": "1up2",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "355.bmp",
+      "id": "1wave2",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "356.bmp",
+      "id": "1blink2",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "357.bmp",
+      "id": "1joy2",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "358.bmp",
+      "id": "fur13",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "359.bmp",
+      "id": "1idle3",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "360.bmp",
+      "id": "1up3",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "361.bmp",
+      "id": "1wave3",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "362.bmp",
+      "id": "1blink3",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "363.bmp",
+      "id": "1joy3",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "364.bmp",
+      "id": "fur14",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "365.bmp",
+      "id": "1idle4",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "366.bmp",
+      "id": "1up4",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "367.bmp",
+      "id": "1wave4",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "368.bmp",
+      "id": "1blink4",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "369.bmp",
+      "id": "1joy4",
+      "w": 128,
+      "h": 112
+    },
+    {
+      "bmp": "370.bmp",
+      "id": "fabric0",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "371.bmp",
+      "id": "wear000",
+      "w": 36,
+      "h": 16
+    },
+    {
+      "bmp": "372.bmp",
+      "id": "wear010",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "373.bmp",
+      "id": "wear020",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "374.bmp",
+      "id": "wear030",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "375.bmp",
+      "id": "wear040",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "376.bmp",
+      "id": "wear100",
+      "w": 36,
+      "h": 18
+    },
+    {
+      "bmp": "377.bmp",
+      "id": "wear110",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "378.bmp",
+      "id": "wear120",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "379.bmp",
+      "id": "wear130",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "380.bmp",
+      "id": "wear140",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "381.bmp",
+      "id": "fabric1",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "382.bmp",
+      "id": "wear001",
+      "w": 36,
+      "h": 16
+    },
+    {
+      "bmp": "383.bmp",
+      "id": "wear011",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "384.bmp",
+      "id": "wear021",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "385.bmp",
+      "id": "wear031",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "386.bmp",
+      "id": "wear041",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "387.bmp",
+      "id": "wear101",
+      "w": 36,
+      "h": 18
+    },
+    {
+      "bmp": "388.bmp",
+      "id": "wear111",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "389.bmp",
+      "id": "wear121",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "390.bmp",
+      "id": "wear131",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "391.bmp",
+      "id": "wear141",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "392.bmp",
+      "id": "fabric2",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "393.bmp",
+      "id": "wear002",
+      "w": 36,
+      "h": 16
+    },
+    {
+      "bmp": "394.bmp",
+      "id": "wear012",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "395.bmp",
+      "id": "wear022",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "396.bmp",
+      "id": "wear032",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "397.bmp",
+      "id": "wear042",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "398.bmp",
+      "id": "wear102",
+      "w": 36,
+      "h": 18
+    },
+    {
+      "bmp": "399.bmp",
+      "id": "wear112",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "400.bmp",
+      "id": "wear122",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "401.bmp",
+      "id": "wear132",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "402.bmp",
+      "id": "wear142",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "403.bmp",
+      "id": "fabric3",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "404.bmp",
+      "id": "wear003",
+      "w": 36,
+      "h": 16
+    },
+    {
+      "bmp": "405.bmp",
+      "id": "wear013",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "406.bmp",
+      "id": "wear023",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "407.bmp",
+      "id": "wear033",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "408.bmp",
+      "id": "wear043",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "409.bmp",
+      "id": "wear103",
+      "w": 36,
+      "h": 18
+    },
+    {
+      "bmp": "410.bmp",
+      "id": "wear113",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "411.bmp",
+      "id": "wear123",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "412.bmp",
+      "id": "wear133",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "413.bmp",
+      "id": "wear143",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "414.bmp",
+      "id": "fabric4",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "415.bmp",
+      "id": "wear004",
+      "w": 36,
+      "h": 16
+    },
+    {
+      "bmp": "416.bmp",
+      "id": "wear014",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "417.bmp",
+      "id": "wear024",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "418.bmp",
+      "id": "wear034",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "419.bmp",
+      "id": "wear044",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "420.bmp",
+      "id": "wear104",
+      "w": 36,
+      "h": 18
+    },
+    {
+      "bmp": "421.bmp",
+      "id": "wear114",
+      "w": 72,
+      "h": 104
+    },
+    {
+      "bmp": "422.bmp",
+      "id": "wear124",
+      "w": 78,
+      "h": 102
+    },
+    {
+      "bmp": "423.bmp",
+      "id": "wear134",
+      "w": 80,
+      "h": 108
+    },
+    {
+      "bmp": "424.bmp",
+      "id": "wear144",
+      "w": 86,
+      "h": 104
+    },
+    {
+      "bmp": "425.bmp",
+      "id": "style0",
+      "w": 52,
+      "h": 46
+    },
+    {
+      "bmp": "426.bmp",
+      "id": "style1",
+      "w": 52,
+      "h": 46
+    },
+    {
+      "bmp": "427.bmp",
+      "id": "style2",
+      "w": 52,
+      "h": 46
+    },
+    {
+      "bmp": "428.bmp",
+      "id": "style3",
+      "w": 52,
+      "h": 46
+    },
+    {
+      "bmp": "429.bmp",
+      "id": "style4",
+      "w": 52,
+      "h": 46
+    },
+    {
+      "bmp": "430.bmp",
+      "id": "bed0",
+      "w": 196,
+      "h": 138
+    },
+    {
+      "bmp": "431.bmp",
+      "id": "quilt0",
+      "w": 184,
+      "h": 60
+    },
+    {
+      "bmp": "432.bmp",
+      "id": "toy0",
+      "w": 60,
+      "h": 68
+    },
+    {
+      "bmp": "433.bmp",
+      "id": "bed1",
+      "w": 196,
+      "h": 138
+    },
+    {
+      "bmp": "434.bmp",
+      "id": "quilt1",
+      "w": 184,
+      "h": 60
+    },
+    {
+      "bmp": "435.bmp",
+      "id": "toy1",
+      "w": 60,
+      "h": 68
+    },
+    {
+      "bmp": "436.bmp",
+      "id": "toilet",
+      "w": 104,
+      "h": 130
+    },
+    {
+      "bmp": "437.bmp",
+      "id": "curtain",
+      "w": 200,
+      "h": 154
+    },
+    {
+      "bmp": "438.bmp",
+      "id": "sink",
+      "w": 108,
+      "h": 68
+    },
+    {
+      "bmp": "439.bmp",
+      "id": "bubble",
+      "w": 18,
+      "h": 18
+    },
+    {
+      "bmp": "440.bmp",
+      "id": "door",
+      "w": 44,
+      "h": 44
+    },
+    {
+      "bmp": "441.bmp",
+      "id": "moon",
+      "w": 40,
+      "h": 40
+    },
+    {
+      "bmp": "442.bmp",
+      "id": "sandwich",
+      "w": 64,
+      "h": 54
+    },
+    {
+      "bmp": "443.bmp",
+      "id": "sofa",
+      "w": 88,
+      "h": 64
+    },
+    {
+      "bmp": "444.bmp",
+      "id": "wardrobe",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "bmp": "445.bmp",
+      "id": "mirror",
+      "w": 76,
+      "h": 84
+    },
+    {
+      "bmp": "446.bmp",
+      "id": "cottage",
+      "w": 124,
+      "h": 104
+    },
+    {
+      "bmp": "447.bmp",
+      "id": "roomCoral",
+      "w": 148,
+      "h": 100
+    },
+    {
+      "bmp": "448.bmp",
+      "id": "roomSky",
+      "w": 148,
+      "h": 100
+    },
+    {
+      "bmp": "449.bmp",
+      "id": "roomMint",
+      "w": 148,
+      "h": 100
+    },
+    {
+      "bmp": "450.bmp",
+      "id": "roomCream",
+      "w": 148,
+      "h": 100
+    },
+    {
+      "bmp": "451.bmp",
+      "id": "roomLilac",
+      "w": 148,
+      "h": 100
+    },
+    {
+      "bmp": "452.bmp",
+      "id": "roomPeach",
+      "w": 148,
+      "h": 100
+    },
+    {
+      "bmp": "453.bmp",
+      "id": "apphouse",
       "w": 172,
       "h": 174
     }
